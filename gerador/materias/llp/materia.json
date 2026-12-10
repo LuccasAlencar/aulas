@@ -137,6 +137,26 @@
     "Revisão e Tarefa",
     "Desafio de True e False e Tarefa na Sala do Futuro"
    ]
+  ],
+  "7": [
+   [
+    "s7a1",
+    "Aula 1",
+    "O programa toma a primeira decisão",
+    "A CPU compara e pula, do losango ao if, recuo"
+   ],
+   [
+    "s7a2",
+    "Aulas 2 e 3",
+    "Quiz e programas que decidem",
+    "Aprovado por média, desconto e laboratório com if"
+   ],
+   [
+    "s7a4",
+    "Aula 4",
+    "Revisão e Tarefa",
+    "Três ifs seguidos e Tarefa na Sala do Futuro"
+   ]
   ]
  }
 }

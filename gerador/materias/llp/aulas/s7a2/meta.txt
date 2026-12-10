@@ -1,0 +1,2 @@
+Semana 7, aulas 2 e 3: quiz e programas que decidem
+Quiz sobre quando um bloco de if executa e erros de indentação, seguido de prática guiada pelo pinguim Algo: aprovado por média, desconto acima de um valor e um laboratório de Python com input() e if que roda na própria página. Navega com setas como um deck de slides.

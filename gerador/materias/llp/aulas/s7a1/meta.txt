@@ -1,0 +1,2 @@
+Semana 7, aula 1: decisão simples com if
+Aula interativa sobre como a CPU compara e pula instruções, a passagem do losango do fluxograma para o if, a anatomia do if em Python, um tracer com controle deslizante da bateria, o papel do recuo e os erros mais comuns, guiada pelo pinguim Algo. Navega com setas como um deck de slides.

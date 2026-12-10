@@ -1,0 +1,115 @@
+<!-- 1 CAPA -->
+<section class="slide cover" id="capa">
+  <div class="berg" style="left:900px;bottom:0;width:420px;height:300px"></div>
+  <div class="berg" style="left:1250px;bottom:0;width:300px;height:420px;background:#c6e3ee"></div>
+  <div class="kicker">Semana 7 · Aulas 2 e 3</div>
+  <h1 style="max-width:980px">Quiz e programas que decidem</h1>
+  <p class="big">Primeiro um quiz de "esse bloco roda ou não?". Depois você escreve os seus primeiros programas com if.</p>
+  <div class="floe"></div>
+  <div class="algo" data-pose="wave"></div>
+</section>
+
+<!-- 2 REGRAS -->
+<section class="slide hot" id="regras">
+  <div class="kicker">Como funciona o quiz</div>
+  <h2>Olho no recuo!</h2>
+  <div class="steps">
+    <div class="stp" data-at="1"><div class="n">1</div><div><h3>Primeiro descobre se a condição é True ou False</h3><p>Troca as variáveis pelos valores e faz a conta de cabeça.</p></div></div>
+    <div class="stp" data-at="2"><div class="n">2</div><div><h3>Depois olha o recuo</h3><p>Linha recuada só roda se for True. Linha sem recuo roda sempre.</p></div></div>
+    <div class="stp" data-at="3"><div class="n">3</div><div><h3>Resposta com os dedos, no "já!"</h3><p>30 segundos por pergunta.</p></div></div>
+  </div>
+  <div class="algo" data-pose="think" data-poses="0:think,3:happy" style="position:absolute;right:110px;bottom:70px;width:210px"></div>
+</section>
+
+<!-- 3 QUIZ -->
+<section class="slide" id="quiz7"></section>
+
+<!-- 4 PRÁTICA -->
+<section class="slide alt" id="pratica">
+  <div class="kicker">Agora é hora da prática</div>
+  <h2 style="max-width:1150px">O professor resolve o primeiro, e você adapta os outros</h2>
+  <p class="big" style="max-width:1050px" data-at="1">Repara no jeito de pensar: <b>o que entra</b>, <b>qual é a pergunta do if</b>, e <b>o que acontece só quando a resposta é sim</b>. Depois é só trocar as peças.</p>
+  <div class="algo" data-pose="think" data-poses="0:think,1:happy" style="position:absolute;right:110px;bottom:70px;width:200px"></div>
+</section>
+
+<!-- 5 APROVADO (tracer) -->
+<section class="slide" id="aprov">
+  <div class="kicker">Exemplo resolvido: aprovado por média</div>
+  <h2>O boletim que comemora junto com você</h2>
+  <div class="tr-body">
+    <div class="code" data-code></div>
+    <div class="side">
+      <div class="panel"><h3>Memória</h3><div class="vars" data-vars></div></div>
+      <div class="panel" style="flex:1"><h3>Tela</h3><div class="term" data-term></div></div>
+    </div>
+  </div>
+  <div class="foot"><div class="narr" data-narr></div><div class="btns">
+    <button class="btn" data-act="back" aria-label="Passo anterior">‹</button>
+    <button class="btn main" data-act="next">Próximo passo</button>
+    <button class="btn" data-act="reset" aria-label="Recomeçar">↺</button></div></div>
+</section>
+
+<!-- 6 DESCONTO (tracer) -->
+<section class="slide alt" id="desc">
+  <div class="kicker">Exemplo 2: a loja dá desconto</div>
+  <h2>Compras acima de R$ 100 ganham 10%</h2>
+  <div class="tr-body">
+    <div class="code" data-code></div>
+    <div class="side">
+      <div class="panel"><h3>Memória</h3><div class="vars" data-vars></div></div>
+      <div class="panel" style="flex:1"><h3>Tela</h3><div class="term" data-term></div></div>
+    </div>
+  </div>
+  <div class="foot"><div class="narr" data-narr></div><div class="btns">
+    <button class="btn" data-act="back" aria-label="Passo anterior">‹</button>
+    <button class="btn main" data-act="next">Próximo passo</button>
+    <button class="btn" data-act="reset" aria-label="Recomeçar">↺</button></div></div>
+</section>
+
+<!-- 7 LAB -->
+<section class="slide" id="lab">
+  <div class="kicker">Agora no Colab de verdade</div>
+  <h2>Adapta e testa com vários valores</h2>
+  <div class="lab2-grid">
+    <div class="nb" data-lab style="align-self:start;width:100%">
+      <div class="nb-tools"><span>+ Código</span><span>+ Texto</span><span style="margin-left:auto;background:none;color:var(--ink2)">Shift + Enter executa · Tab recua</span></div>
+      <div class="nb-body"><div class="cell-c"><button class="run" aria-label="Executar">▶</button>
+        <textarea class="lab-area" spellcheck="false" aria-label="Célula de código">idade = int(input("Sua idade: "))
+if idade >= 18:
+    print("Você é maior de idade")
+print("Obrigado!")</textarea>
+        <div class="outp"></div></div></div>
+    </div>
+    <div class="chal">
+      <p class="small">Clica para testar aqui, depois faz no seu Colab:</p>
+      <div data-code='n1 = float(input("Nota 1: "))&#10;n2 = float(input("Nota 2: "))&#10;media = (n1 + n2) / 2&#10;print(f"Média: {media:.1f}")&#10;if media >= 6:&#10;    print("Aprovado! Parabéns!")'>1. Aprovado por média</div>
+      <div data-code='total = float(input("Valor da compra: "))&#10;if total > 100:&#10;    total = total * 0.9&#10;    print("Ganhou 10% de desconto!")&#10;print(f"Total: R$ {total:.2f}")'>2. Desconto acima de R$ 100</div>
+      <div data-code='senha = input("Senha: ")&#10;if senha == "peixe123":&#10;    print("Bem-vindo, Algo!")&#10;if senha != "peixe123":&#10;    print("Senha errada")'>3. Senha (com dois ifs)</div>
+      <div data-code='temp = float(input("Temperatura: "))&#10;if temp >= 30:&#10;    print("Dia de piscina!")&#10;if temp < 15:&#10;    print("Pega o casaco!")'>4. Previsão do tempo</div>
+      <div data-code='n = int(input("Um número: "))&#10;if n % 2 == 0&#10;print("É par!")'>5. Caça ao erro: dois problemas!</div>
+    </div>
+  </div>
+  <div class="bubble lab-bub" style="right:250px;bottom:150px;opacity:0"></div>
+  <div class="algo lab-algo" data-pose="neutral" style="position:absolute;right:70px;bottom:40px;width:150px"></div>
+</section>
+
+<!-- 8 DESAFIO -->
+<section class="slide hot" id="desafio">
+  <div class="kicker">Terminou tudo? Desafio extra</div>
+  <h2 style="max-width:1150px">Inventa decisões para um jogo</h2>
+  <div class="steps" style="max-width:1100px">
+    <div class="stp" data-at="1"><div class="n">1</div><div><h3>Recorde novo</h3><p>Pergunta os pontos da partida. Se passar de 1000, mostra "Novo recorde!".</p></div></div>
+    <div class="stp" data-at="2"><div class="n">2</div><div><h3>Vida baixa</h3><p>Pergunta a vida do personagem. Se for menor que 20, mostra um alerta.</p></div></div>
+    <div class="stp" data-at="3"><div class="n">3</div><div><h3>Bônus em dobro</h3><p>Se o jogador tiver mais de 50 moedas E mais de 10 de vida, dobra as moedas e mostra o novo total.</p></div></div>
+  </div>
+  <div class="algo" data-pose="think" data-poses="0:think,3:happy" style="position:absolute;right:110px;bottom:70px;width:200px"></div>
+</section>
+
+<!-- 9 FIM -->
+<section class="slide cover" id="fim">
+  <div class="kicker">Pra fechar</div>
+  <h2 style="font-size:60px;max-width:960px">Hoje os seus programas tomaram decisões de verdade: comemorar, dar desconto, avisar.</h2>
+  <p class="big" style="margin-top:30px;max-width:900px">Na próxima aula tem revisão rapidinha e depois a Tarefa da semana, lá na Sala do Futuro.</p>
+  <div class="floe"></div>
+  <div class="algo" data-pose="wave"></div>
+</section>

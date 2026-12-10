@@ -1,0 +1,125 @@
+<!-- 1 CAPA -->
+<section class="slide cover" id="capa">
+  <div class="berg" style="left:900px;bottom:0;width:420px;height:300px"></div>
+  <div class="berg" style="left:1250px;bottom:0;width:300px;height:420px;background:#c6e3ee"></div>
+  <div class="kicker">Semana 7 · Aula 1</div>
+  <h1 style="max-width:1000px">O programa toma a primeira decisão</h1>
+  <p class="big">Lembra do losango do fluxograma? Hoje ele vira código: chegou a hora do <b>if</b>.</p>
+  <div class="floe"></div>
+  <div class="algo" data-pose="wave"></div>
+</section>
+
+<!-- 2 GANCHO -->
+<section class="slide hot" id="gancho">
+  <div class="kicker">Repara no seu celular</div>
+  <h2 style="max-width:1150px;font-size:56px">A bateria chega em 19%, e do nada aparece: "Bateria fraca. Ative a economia de energia."</h2>
+  <p class="big" style="max-width:1000px" data-at="1">Em 80%, nenhum aviso. Em 19%, aviso. Alguém escreveu essa regra lá dentro do sistema.</p>
+  <div class="pills" data-at="2" style="margin-top:24px"><span class="pill mono">SE bateria &lt; 20 → mostra o aviso</span></div>
+  <p class="big" style="max-width:1050px;margin-top:24px" data-at="3">Essa é a cara de uma decisão em programação. Só que, em Python, o "se" se escreve em inglês: <b>if</b>.</p>
+  <div class="algo" data-pose="think" data-poses="0:think,3:happy" style="position:absolute;right:100px;bottom:60px;width:190px"></div>
+</section>
+
+<!-- 3 POR DENTRO: PULO -->
+<section class="slide" id="pulo">
+  <div class="kicker">Por dentro da CPU</div>
+  <h2 style="margin-bottom:12px">O processador só sabe comparar e pular</h2>
+  <div class="fl-body" style="grid-template-columns:760px 1fr">
+    <div class="flow" id="pulo-flow"></div>
+    <div class="fl-side">
+      <div class="panel"><h3>Bateria do celular</h3><div class="toggle" id="pulo-tg"><button class="btn sel" data-v="15">15%</button><button class="btn" data-v="80">80%</button></div></div>
+      <div class="narr" id="pulo-narr"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 LOSANGO -> IF -->
+<section class="slide alt" id="losango">
+  <div class="kicker">Do fluxograma para o código</div>
+  <h2 style="margin-bottom:12px">O losango vira if, e as setas viram recuo</h2>
+  <div class="fl-body" style="grid-template-columns:600px 1fr">
+    <div class="flow" id="los-flow"></div>
+    <div class="fl-side">
+      <div class="code" id="los-code" style="padding-left:24px;flex:none;font-size:27px"></div>
+      <div class="panel"><h3>Tela</h3><div class="term" id="los-term" style="min-height:80px"></div></div>
+      <div class="narr" id="los-narr"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 ANATOMIA -->
+<section class="slide" id="anatomia">
+  <div class="kicker">Anatomia de um if</div>
+  <h2>Quatro detalhes que não podem faltar</h2>
+  <div class="code" style="padding-left:40px;margin-bottom:24px;max-width:1100px"><div class="ln"><span class="no">1</span><span><span class="k">if</span> bateria &lt; <span class="nm">20</span>:</span></div><div class="ln"><span class="no">2</span><span>    <span class="f">print</span>(<span class="s">"Bateria fraca!"</span>)</span></div><div class="ln"><span class="no">3</span><span><span class="f">print</span>(<span class="s">"Bom uso!"</span>)</span></div></div>
+  <div class="g4">
+    <div class="kcard" data-at="1"><h3>if</h3><p>A palavra mágica, sempre em minúsculas.</p></div>
+    <div class="kcard" data-at="2"><h3>condição</h3><p>Uma pergunta que dá True ou False. Igual à semana passada!</p></div>
+    <div class="kcard" data-at="3"><h3>:</h3><p>Os dois-pontos avisam: "agora vem o bloco do if".</p></div>
+    <div class="kcard" data-at="4"><h3>recuo</h3><p>4 espaços (ou um Tab) na frente. Só roda se a condição for True.</p></div>
+  </div>
+</section>
+
+<!-- 6 TRACER COM SLIDER -->
+<section class="slide alt" id="bat">
+  <div class="kicker">Testa você: muda a bateria</div>
+  <h2>O Algo entra ou pula o bloco do if?</h2>
+  <div class="tr-body">
+    <div class="code" data-code></div>
+    <div class="side">
+      <div class="panel"><h3>Bateria</h3><div class="slider"><input type="range" min="0" max="100" value="15" id="bat-v" aria-label="Bateria"><output id="bat-o">15</output></div></div>
+      <div class="panel"><h3>Palpite da turma: o aviso aparece?</h3><div class="pred"><button class="btn" data-pred="1">Aparece</button><button class="btn" data-pred="0">Não aparece</button></div></div>
+      <div class="panel" style="flex:1"><h3>Tela</h3><div class="term" data-term></div></div>
+    </div>
+  </div>
+  <div class="foot"><div class="narr" data-narr></div><div class="btns">
+    <button class="btn" data-act="back" aria-label="Passo anterior">‹</button>
+    <button class="btn main" data-act="next">Próximo passo</button>
+    <button class="btn" data-act="reset" aria-label="Recomeçar">↺</button></div></div>
+</section>
+
+<!-- 7 DENTRO OU FORA -->
+<section class="slide" id="recuo">
+  <div class="kicker">O recuo muda tudo</div>
+  <h2>Mesmas linhas, resultados diferentes</h2>
+  <div class="g2" style="max-width:1400px">
+    <div class="panel"><h3>Versão A</h3><div class="code" style="padding:20px 20px 20px 30px;font-size:26px;line-height:48px;box-shadow:none"><div class="ln"><span class="no">1</span><span>nota = <span class="nm">4</span></span></div><div class="ln"><span class="no">2</span><span><span class="k">if</span> nota &gt;= <span class="nm">6</span>:</span></div><div class="ln"><span class="no">3</span><span>    <span class="f">print</span>(<span class="s">"Aprovado!"</span>)</span></div><div class="ln"><span class="no">4</span><span>    <span class="f">print</span>(<span class="s">"Parabéns!"</span>)</span></div></div>
+      <div class="term" data-at="2" style="margin-top:12px;min-height:60px"><div style="color:#8fb3c9">(nada aparece)</div></div></div>
+    <div class="panel" data-at="1"><h3>Versão B</h3><div class="code" style="padding:20px 20px 20px 30px;font-size:26px;line-height:48px;box-shadow:none"><div class="ln"><span class="no">1</span><span>nota = <span class="nm">4</span></span></div><div class="ln"><span class="no">2</span><span><span class="k">if</span> nota &gt;= <span class="nm">6</span>:</span></div><div class="ln"><span class="no">3</span><span>    <span class="f">print</span>(<span class="s">"Aprovado!"</span>)</span></div><div class="ln"><span class="no">4</span><span><span class="f">print</span>(<span class="s">"Parabéns!"</span>)</span></div></div>
+      <div class="term" data-at="3" style="margin-top:12px;min-height:60px"><div><span class="pr">&gt; </span>Parabéns!</div></div></div>
+  </div>
+  <p class="big" data-at="4" style="margin-top:22px;max-width:1300px">Na versão B, o "Parabéns!" está <b>fora</b> do if, então aparece sempre, até para quem tirou 4. Ops! O recuo é o que diz quem está dentro.</p>
+</section>
+
+<!-- 8 ERROS -->
+<section class="slide hot" id="erros">
+  <div class="kicker">Os três erros mais comuns com if</div>
+  <h2>Se aparecer um desses, já sabe o que é</h2>
+  <div class="g3">
+    <div class="kcard"><h3>Esqueceu o :</h3><div class="ex">if nota &gt;= 6</div><p>O Python reclama: <b class="mono">SyntaxError: expected ':'</b></p></div>
+    <div class="kcard" data-at="1"><h3>Esqueceu o recuo</h3><div class="ex">if nota &gt;= 6:<br>print("Oi")</div><p><b class="mono">IndentationError: expected an indented block</b></p></div>
+    <div class="kcard" data-at="2"><h3>Usou = no lugar de ==</h3><div class="ex">if nota = 10:</div><p>Um igual guarda, dois perguntam. Aqui precisa perguntar!</p></div>
+  </div>
+  <div class="algo" data-pose="confused" data-poses="0:confused,2:happy" style="position:absolute;right:90px;bottom:40px;width:150px"></div>
+</section>
+
+<!-- 9 TRADUZ -->
+<section class="slide" id="traduz">
+  <div class="kicker">Agora é a turma que traduz</div>
+  <h2>Do português para o Python</h2>
+  <div class="sortq" style="max-width:1400px">
+    <div class="sitem"><span style="flex:1">Se estiver chovendo, leva o guarda-chuva</span><span class="ans mono" data-r="1">if chovendo:</span></div>
+    <div class="sitem"><span style="flex:1">Se a nota for maior que 9, mostra "Parabéns!"</span><span class="ans mono" data-r="2">if nota &gt; 9:</span></div>
+    <div class="sitem"><span style="flex:1">Se o saldo for menor que o preço, avisa que falta dinheiro</span><span class="ans mono" data-r="3">if saldo &lt; preco:</span></div>
+    <div class="sitem"><span style="flex:1">Se a senha estiver errada, mostra "Tente de novo"</span><span class="ans mono" data-r="4">if senha != "peixe123":</span></div>
+  </div>
+  <div class="algo" data-pose="think" data-poses="0:think,4:happy" style="position:absolute;right:90px;bottom:50px;width:170px"></div>
+</section>
+
+<!-- 10 FIM -->
+<section class="slide cover" id="fim">
+  <div class="kicker">Pra fechar</div>
+  <h2 style="font-size:58px;max-width:980px">O if é o losango do fluxograma em forma de código: se a condição for True, o bloco recuado roda. Se não, o Algo pula.</h2>
+  <p class="big" style="margin-top:30px;max-width:900px">Na próxima aula tem quiz de "esse bloco roda ou não?" e depois a gente escreve os nossos primeiros programas que decidem.</p>
+  <div class="floe"></div>
+  <div class="algo" data-pose="wave"></div>
+</section>

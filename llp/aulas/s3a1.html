@@ -778,6 +778,8 @@ function parseF(s,ln){const parts=[];let i=0,lit='';
    parts.push({e:parseExpr(tokLine(ex,ln),ln),spec});i=j+1;continue}
   lit+=c;i++}
  if(lit)parts.push(lit);return parts}
+const toFixedPy=(v,d)=>{let s=v.toFixed(d);const ex=v.toFixed(Math.min(100,d+60)),tail=ex.slice(ex.indexOf('.')+1+d);
+ if(/^50*$/.test(tail)){const f=Math.pow(10,d),lo=Math.trunc(v*f+1e-9*0);const even=lo%2===0?lo:lo+1;s=(even/f).toFixed(d)}return s};
 function fmtSpec(x,spec){if(!spec)return pyStr(x);
  const m=/^(?:(.)?([<>^=]))?([+\- ])?(0)?(\d+)?([,_])?(?:\.(\d+))?([bcdeEfFgGnosxX%])?$/.exec(spec);if(!m)throw PyE('ValueError',"Invalid format specifier '"+spec+"'");
  let [,fill,al,sign,zero,w,grp,pr,ty]=m;let s;
@@ -786,9 +788,9 @@ function fmtSpec(x,spec){if(!spec)return pyStr(x);
   if(!isNum(x))throw PyE('ValueError',"Unknown format code '"+(ty||'f')+"' for object of type '"+x.t+"'");
   let v=numV(x);
   if(ty==='d'){if(x.t==='float')throw PyE('ValueError',"Unknown format code 'd' for object of type 'float'");s=String(Math.abs(v))}
-  else if(ty==='%'){s=(Math.abs(v)*100).toFixed(pr===undefined?6:+pr)+'%'}
+  else if(ty==='%'){s=toFixedPy(Math.abs(v)*100,pr===undefined?6:+pr)+'%'}
   else if(ty==='e'||ty==='E'){s=Math.abs(v).toExponential(pr===undefined?6:+pr).replace(/e([+-])(\d)$/,'e$10$2');if(ty==='E')s=s.toUpperCase()}
-  else if(ty==='f'||ty==='F'||pr!==undefined){s=Math.abs(v).toFixed(pr===undefined?6:+pr)}
+  else if(ty==='f'||ty==='F'||pr!==undefined){s=toFixedPy(Math.abs(v),pr===undefined?6:+pr)}
   else s=pyStr({t:x.t,v:Math.abs(v)});
   if(grp){const [a,b]=s.split('.');s=groupI(a,grp)+(b!==undefined?'.'+b:'')}
   if(v<0||Object.is(v,-0)&&ty)s='-'+s;else if(sign==='+')s='+'+s;else if(sign===' ')s=' '+s;
