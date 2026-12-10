@@ -1,0 +1,2 @@
+Semana 10, aulas 2 e 3: caça aos bugs e o projeto da lanchonete
+Quiz de depuração sobre o que está errado em cada trecho de código, seguido do projeto guiado da Lanchonete do Algo com o pinguim Algo: requisitos, a escada de preços, o caminho do lanche inválido, desconto e recibo, um laboratório de Python por etapas e a lista de testes. Navega com setas como um deck de slides.

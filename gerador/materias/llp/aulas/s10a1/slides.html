@@ -1,0 +1,122 @@
+<!-- 1 CAPA -->
+<section class="slide cover" id="capa">
+  <div class="berg" style="left:900px;bottom:0;width:420px;height:300px"></div>
+  <div class="berg" style="left:1250px;bottom:0;width:300px;height:420px;background:#c6e3ee"></div>
+  <div class="kicker">Semana 10 · Aula 1</div>
+  <h1 style="max-width:1000px">Projeto: a Lanchonete do Algo</h1>
+  <p class="big">Essa semana você junta tudo que aprendeu no bimestre num programa de verdade. Mas antes, uma história sobre o primeiro bug da história.</p>
+  <div class="floe"></div>
+  <div class="algo" data-pose="wave"></div>
+</section>
+
+<!-- 2 GANCHO -->
+<section class="slide hot" id="gancho">
+  <div class="kicker">Olha quanta coisa você já sabe</div>
+  <h2 style="max-width:1150px">Em nove semanas, você aprendeu a...</h2>
+  <div class="g3" style="max-width:1250px">
+    <div class="kcard" data-at="1"><h3>Guardar</h3><p>Variáveis e tipos: int, float, str e bool.</p></div>
+    <div class="kcard" data-at="2"><h3>Perguntar</h3><p>input() e as conversões int() e float().</p></div>
+    <div class="kcard" data-at="3"><h3>Mostrar bonito</h3><p>f-string, :.2f, sep e end.</p></div>
+    <div class="kcard" data-at="4"><h3>Comparar</h3><p>==, !=, &gt;, &lt;, and, or e not.</p></div>
+    <div class="kcard" data-at="5"><h3>Decidir</h3><p>if, else, elif e if dentro de if.</p></div>
+    <div class="kcard" data-at="6" style="background:#fff4e8;border:3px solid var(--orange)"><h3>Agora: juntar tudo!</h3><p>Num sistema de pedidos de verdade.</p></div>
+  </div>
+  <div class="algo" data-pose="think" data-poses="0:think,6:happy" style="position:absolute;right:80px;bottom:30px;width:150px"></div>
+</section>
+
+<!-- 3 HOPPER -->
+<section class="slide" id="hopper">
+  <div class="kicker">De onde vem: 9 de setembro de 1947</div>
+  <h2>O dia em que acharam um bug de verdade</h2>
+  <div class="tl-card" style="height:auto;grid-template-columns:560px 1fr">
+    <div class="tl-art" style="height:520px"><svg viewBox="0 0 560 520" aria-label="Página de um caderno de registros antigo com uma mariposa colada com fita">
+      <rect width="560" height="520" fill="#e6f3f8"/>
+      <g transform="translate(50 30) rotate(-2)"><rect width="460" height="460" fill="#f7efdc" stroke="#c9b48a" stroke-width="3"/>
+        <g stroke="#d9c9a3" stroke-width="2"><path d="M20 60h420M20 100h420M20 140h420M20 300h420M20 340h420M20 380h420M20 420h420"/></g>
+        <path d="M60 20 L60 450" stroke="#e4a0a0" stroke-width="2"/>
+        <g font-family="JetBrains Mono" font-size="17" fill="#3b3024"><text x="16" y="52">1525</text><text x="72" y="52">Started Mark II</text><text x="16" y="92">1545</text><text x="72" y="92">Relay #70 Panel F</text><text x="72" y="132">(moth) in relay.</text>
+          <text x="72" y="332" font-style="italic">First actual case of</text><text x="72" y="372" font-style="italic">bug being found.</text></g>
+        <g transform="translate(250 150)"><rect x="-90" y="30" width="200" height="56" fill="#fff8d0" opacity=".8" transform="rotate(-8)"/>
+          <g fill="#6b5a45"><ellipse cx="10" cy="60" rx="8" ry="34"/><path d="M6 40 Q-70 0 -80 60 Q-60 100 4 70Z" opacity=".85"/><path d="M14 40 Q90 0 100 60 Q80 100 16 70Z" opacity=".85"/><path d="M4 30 L-12 6 M16 30 L30 6" stroke="#6b5a45" stroke-width="3"/></g></g></g>
+    </svg></div>
+    <div class="tl-txt">
+      <div class="yr">Grace Hopper e a equipe do Mark II</div><h3>Uma mariposa no relé</h3>
+      <p>Na Universidade de Harvard, um computador gigante chamado Mark II começou a dar resultados errados. A equipe abriu a máquina e encontrou o culpado: uma <b>mariposa</b> presa num dos interruptores.</p>
+      <p style="margin-top:12px" data-at="1">Eles tiraram o inseto e colaram no caderno de registros com a anotação: "primeiro caso real de bug encontrado". Bug, em inglês, quer dizer inseto!</p>
+      <p class="why" data-at="2">Engenheiros já chamavam defeitos de "bug" antes disso, mas a cientista Grace Hopper adorava contar essa história, e ela ficou famosa. Por isso, consertar um programa até hoje se chama <b>depurar</b>, ou "debugar". O caderno com a mariposa está num museu em Washington!</p>
+    </div>
+  </div>
+</section>
+
+<!-- 4 COMO CAÇAR BUGS -->
+<section class="slide alt" id="cacar">
+  <div class="kicker">Hoje os bugs não têm asas, mas ainda aparecem</div>
+  <h2>Quatro passos para caçar qualquer bug</h2>
+  <div class="steps" style="max-width:1150px">
+    <div class="stp" data-at="1"><div class="n">1</div><div><h3>Lê a mensagem de erro inteira</h3><p>Ela diz o tipo do erro e a linha. NameError, TypeError, IndentationError... você já conhece todos!</p></div></div>
+    <div class="stp" data-at="2"><div class="n">2</div><div><h3>Vai até a linha e olha em volta</h3><p>Às vezes o erro é na linha de cima: um parêntese que não fechou, um dois-pontos esquecido.</p></div></div>
+    <div class="stp" data-at="3"><div class="n">3</div><div><h3>Testa com valores diferentes</h3><p>Não deu erro, mas a resposta saiu errada? Testa um valor de cada caminho do if.</p></div></div>
+    <div class="stp" data-at="4"><div class="n">4</div><div><h3>Explica o código em voz alta para o Algo</h3><p>Programadores fazem isso de verdade, com um patinho de borracha. Explicando linha por linha, o bug aparece!</p></div></div>
+  </div>
+  <div class="algo" data-pose="think" data-poses="0:think,4:happy" style="position:absolute;right:90px;bottom:50px;width:170px"></div>
+</section>
+
+<!-- 5 O PROJETO -->
+<section class="slide hot" id="projeto">
+  <div class="kicker">O projeto da semana</div>
+  <h2>O sistema de pedidos da Lanchonete do Algo</h2>
+  <div class="g3" style="max-width:1300px">
+    <div class="kcard" data-at="1"><h3>Entrada</h3><p>O nome do cliente, o número do lanche no cardápio, a quantidade e se ele é estudante.</p></div>
+    <div class="kcard" data-at="2"><h3>Processamento</h3><p>Descobrir o preço com elif, calcular o total e dar 10% de desconto para estudante.</p></div>
+    <div class="kcard" data-at="3"><h3>Saída</h3><p>Um recibo caprichado com f-string. E uma mensagem de erro se o lanche não existir.</p></div>
+  </div>
+  <div class="panel" data-at="4" style="margin-top:24px;max-width:1300px;font-size:26px"><b>Cardápio:</b> 1. Peixe empanado, R$ 12.00 · 2. Sanduíche de atum, R$ 9.50 · 3. Picolé de gelo, R$ 4.00</div>
+  <div class="algo" data-pose="happy" style="position:absolute;right:80px;bottom:30px;width:150px"></div>
+</section>
+
+<!-- 6 FLUXOGRAMA -->
+<section class="slide" id="fluxo">
+  <div class="kicker">Antes do código, o desenho</div>
+  <h2 style="margin-bottom:12px">O fluxograma da lanchonete</h2>
+  <div class="fl-body" style="grid-template-columns:1060px 1fr">
+    <div class="flow" id="lan-flow"></div>
+    <div class="fl-side">
+      <div class="narr" id="lan-narr"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 DO DESENHO AO CÓDIGO -->
+<section class="slide alt" id="ponte">
+  <div class="kicker">Do fluxograma para o código</div>
+  <h2>Cada bloco do desenho vira um pedaço do programa</h2>
+  <div class="sortq" style="max-width:1400px">
+    <div class="sitem"><span style="flex:1">Paralelogramo "ler o nome"</span><span class="ans mono" data-r="1">nome = input("Seu nome: ")</span></div>
+    <div class="sitem"><span style="flex:1">Losango "lanche é 1?", "é 2?", "é 3?"</span><span class="ans mono" data-r="2">if / elif / elif / else</span></div>
+    <div class="sitem"><span style="flex:1">Retângulo "total = preço × quantidade"</span><span class="ans mono" data-r="3">total = preco * qtd</span></div>
+    <div class="sitem"><span style="flex:1">Losango "é estudante?"</span><span class="ans mono" data-r="4">if estudante == "s":</span></div>
+    <div class="sitem"><span style="flex:1">Paralelogramo "mostrar recibo"</span><span class="ans mono" data-r="5">print(f"Total: R$ {total:.2f}")</span></div>
+  </div>
+</section>
+
+<!-- 8 ETAPAS -->
+<section class="slide" id="etapas">
+  <div class="kicker">Como vai ser a semana</div>
+  <h2>O projeto em quatro etapas</h2>
+  <div class="week">
+    <div class="wk"><div class="wn">Hoje</div><h3>Planejar</h3><p>Copia o fluxograma no caderno e escreve, do lado, a linha de código de cada bloco.</p></div>
+    <div class="wk" data-at="1"><div class="wn">Aulas 2 e 3</div><h3>Programar</h3><p>Etapa por etapa no Colab, testando a cada passo. O professor passa de mesa em mesa.</p></div>
+    <div class="wk" data-at="2"><div class="wn">Aulas 2 e 3</div><h3>Depurar</h3><p>Testa todos os caminhos: cada lanche, estudante e não estudante, lanche que não existe.</p></div>
+    <div class="wk" data-at="3"><div class="wn">Aula 4</div><h3>Entregar</h3><p>Mostra o programa rodando, apresenta em 1 minuto e depois faz a Tarefa da semana.</p></div>
+  </div>
+  <div class="algo" data-pose="think" data-poses="0:think,3:happy" style="position:absolute;right:90px;bottom:50px;width:160px"></div>
+</section>
+
+<!-- 9 FIM -->
+<section class="slide cover" id="fim">
+  <div class="kicker">Pra fechar</div>
+  <h2 style="font-size:58px;max-width:980px">Bug é normal, até a Grace Hopper achou um com asas. O segredo é planejar antes e testar sempre.</h2>
+  <p class="big" style="margin-top:30px;max-width:900px">Na próxima aula tem um quiz rápido de caça aos erros e depois mão na massa no projeto.</p>
+  <div class="floe"></div>
+  <div class="algo" data-pose="wave"></div>
+</section>

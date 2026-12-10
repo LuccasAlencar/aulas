@@ -197,6 +197,26 @@
     "Revisão e Tarefa",
     "Desafio do frete e Tarefa na Sala do Futuro"
    ]
+  ],
+  "10": [
+   [
+    "s10a1",
+    "Aula 1",
+    "Projeto: a Lanchonete do Algo",
+    "O primeiro bug da história e o fluxograma do projeto"
+   ],
+   [
+    "s10a2",
+    "Aulas 2 e 3",
+    "Caça aos bugs e mão no projeto",
+    "Quiz de depuração e o projeto etapa por etapa"
+   ],
+   [
+    "s10a4",
+    "Aula 4",
+    "Mostra o seu programa!",
+    "Apresentação em 1 minuto e a Tarefa"
+   ]
   ]
  }
 }

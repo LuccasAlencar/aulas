@@ -1,0 +1,2 @@
+Semana 10, aula 1: projeto guiado, a Lanchonete do Algo
+Aula interativa sobre o primeiro bug da história, com a mariposa da equipe de Grace Hopper, os passos para caçar bugs, a apresentação do projeto da Lanchonete do Algo e o fluxograma animado que vira programa, guiada pelo pinguim Algo. Navega com setas como um deck de slides.
