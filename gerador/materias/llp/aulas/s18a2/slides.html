@@ -1,0 +1,122 @@
+<!-- 1 CAPA -->
+<section class="slide cover" id="capa">
+  <div class="berg" style="left:900px;bottom:0;width:420px;height:300px"></div>
+  <div class="berg" style="left:1250px;bottom:0;width:300px;height:420px;background:#c6e3ee"></div>
+  <div class="kicker">Semana 18 · Aulas 2 e 3</div>
+  <h1 style="max-width:1000px">Oficina: Notas da Turma</h1>
+  <p class="big">Primeiro um quiz de busca: o que acontece quando o item não existe? Depois a oficina: um sistema que calcula a média, conta os aprovados, acha a maior nota e busca qualquer aluno.</p>
+  <div class="floe"></div>
+  <div class="algo" data-pose="wave"></div>
+</section>
+
+<!-- 2 REGRAS -->
+<section class="slide hot" id="regras">
+  <div class="kicker">Como funciona o quiz</div>
+  <h2>Percorre, compara, decide</h2>
+  <div class="steps">
+    <div class="stp" data-at="1"><div class="n">1</div><div><h3>Segue o for item por item</h3><p>Em cada volta, o que o if pergunta? Deu True ou False?</p></div></div>
+    <div class="stp" data-at="2"><div class="n">2</div><div><h3>E se não achar?</h3><p>Repara no valor que a variável tinha antes do for. É ele que sobra no fim.</p></div></div>
+    <div class="stp" data-at="3"><div class="n">3</div><div><h3>Resposta com os dedos, no "já!"</h3><p>30 segundos por pergunta.</p></div></div>
+  </div>
+  <div class="algo" data-pose="think" data-poses="0:think,3:happy" style="position:absolute;right:110px;bottom:70px;width:210px"></div>
+</section>
+
+<!-- 3 QUIZ -->
+<section class="slide" id="quiz18"></section>
+
+<!-- 4 PRÁTICA -->
+<section class="slide alt" id="pratica">
+  <div class="kicker">Agora é hora da prática</div>
+  <h2 style="max-width:1150px">O sistema da oficina</h2>
+  <div class="code" style="max-width:1400px;padding:14px 30px;font-size:28px;margin-bottom:18px;white-space:pre">nomes = [<span class="s">"Ana"</span>, <span class="s">"Bia"</span>, <span class="s">"Caio"</span>, <span class="s">"Davi"</span>, <span class="s">"Eva"</span>]
+notas = [<span class="nm">7.5</span>, <span class="nm">5</span>, <span class="nm">9</span>, <span class="nm">6</span>, <span class="nm">4</span>]</div>
+  <div class="g4" style="max-width:1400px">
+    <div class="kcard" data-at="1"><h3>Média</h3><p>sum e len.</p></div>
+    <div class="kcard" data-at="2"><h3>Aprovados</h3><p>for, if e contador.</p></div>
+    <div class="kcard" data-at="3"><h3>Maior nota</h3><p>max e index, e o nome na mesma posição.</p></div>
+    <div class="kcard" data-at="4"><h3>Buscar aluno</h3><p>Pede o nome, acha a posição e mostra a nota.</p></div>
+  </div>
+  <div class="algo" data-pose="think" data-poses="0:think,4:happy" style="position:absolute;right:60px;bottom:30px;width:150px"></div>
+</section>
+
+<!-- 5 TRACER CONTAGEM -->
+<section class="slide" id="parte1">
+  <div class="kicker">Exemplo resolvido: partes 1 e 2</div>
+  <h2>Média e aprovados</h2>
+  <div class="tr-body">
+    <div class="code" data-code></div>
+    <div class="side">
+      <div class="panel"><h3>Memória</h3><div class="vars" data-vars></div></div>
+      <div class="panel" style="flex:1"><h3>Tela</h3><div class="term" data-term></div></div>
+    </div>
+  </div>
+  <div class="foot"><div class="narr" data-narr></div><div class="btns">
+    <button class="btn" data-act="back" aria-label="Passo anterior">‹</button>
+    <button class="btn main" data-act="next">Próximo passo</button>
+    <button class="btn" data-act="reset" aria-label="Recomeçar">↺</button></div></div>
+</section>
+
+<!-- 6 TRACER COFRINHO -->
+<section class="slide alt" id="parte4">
+  <div class="kicker">Exemplo 2: parte 4</div>
+  <h2>Buscando um aluno</h2>
+  <div class="tr-body">
+    <div class="code" data-code></div>
+    <div class="side">
+      <div class="panel"><h3>Memória</h3><div class="vars" data-vars></div></div>
+      <div class="panel" style="flex:1"><h3>Tela</h3><div class="term" data-term></div></div>
+    </div>
+  </div>
+  <div class="foot"><div class="narr" data-narr></div><div class="btns">
+    <button class="btn" data-act="back" aria-label="Passo anterior">‹</button>
+    <button class="btn main" data-act="next">Próximo passo</button>
+    <button class="btn" data-act="reset" aria-label="Recomeçar">↺</button></div></div>
+</section>
+
+<!-- 7 LAB -->
+<section class="slide" id="lab">
+  <div class="kicker">Agora no Colab de verdade</div>
+  <h2>Monta o sistema, parte por parte</h2>
+  <div class="lab2-grid">
+    <div class="nb" data-lab style="align-self:start;width:100%">
+      <div class="nb-tools"><span>+ Código</span><span>+ Texto</span><span style="margin-left:auto;background:none;color:var(--ink2)">Shift + Enter executa · Tab recua</span></div>
+      <div class="nb-body"><div class="cell-c"><button class="run" aria-label="Executar">▶</button>
+        <textarea class="lab-area" spellcheck="false" aria-label="Célula de código" style="min-height:330px">nomes = ["Ana", "Bia", "Caio", "Davi", "Eva"]
+notas = [7.5, 5, 9, 6, 4]
+for i in range(len(nomes)):
+    print(nomes[i], notas[i])</textarea>
+        <div class="outp"></div></div></div>
+    </div>
+    <div class="chal">
+      <p class="small">Clica para carregar cada parte:</p>
+      <div data-code="nomes = [&quot;Ana&quot;, &quot;Bia&quot;, &quot;Caio&quot;, &quot;Davi&quot;, &quot;Eva&quot;]&#10;notas = [7.5, 5, 9, 6, 4]&#10;media = sum(notas) / len(notas)&#10;print(f&quot;Média da turma: {media:.1f}&quot;)">1. Média da turma</div>
+      <div data-code="nomes = [&quot;Ana&quot;, &quot;Bia&quot;, &quot;Caio&quot;, &quot;Davi&quot;, &quot;Eva&quot;]&#10;notas = [7.5, 5, 9, 6, 4]&#10;aprovados = 0&#10;for n in notas:&#10;    if n &gt;= 6:&#10;        aprovados = aprovados + 1&#10;print(aprovados, &quot;aprovados&quot;)">2. Quantos aprovados</div>
+      <div data-code="nomes = [&quot;Ana&quot;, &quot;Bia&quot;, &quot;Caio&quot;, &quot;Davi&quot;, &quot;Eva&quot;]&#10;notas = [7.5, 5, 9, 6, 4]&#10;maior = max(notas)&#10;i = notas.index(maior)&#10;print(f&quot;Maior nota: {maior}, da {nomes[i]}&quot;)">3. Maior nota e de quem</div>
+      <div data-code="nomes = [&quot;Ana&quot;, &quot;Bia&quot;, &quot;Caio&quot;, &quot;Davi&quot;, &quot;Eva&quot;]&#10;notas = [7.5, 5, 9, 6, 4]&#10;alvo = input(&quot;Aluno: &quot;)&#10;if alvo in nomes:&#10;    i = nomes.index(alvo)&#10;    print(f&quot;{alvo} tirou {notas[i]}&quot;)&#10;else:&#10;    print(&quot;Aluno não encontrado&quot;)">4. Buscar aluno</div>
+      <div data-code="nomes = [&quot;Ana&quot;, &quot;Bia&quot;, &quot;Caio&quot;, &quot;Davi&quot;, &quot;Eva&quot;]&#10;notas = [7.5, 5, 9, 6, 4]&#10;print(&quot;Em recuperação:&quot;)&#10;for i in range(len(notas)):&#10;    if notas[i] &lt; 6:&#10;        print(&quot;-&quot;, nomes[i], notas[i])">5. Lista de recuperação</div>
+    </div>
+  </div>
+  <div class="bubble lab-bub" style="right:250px;bottom:150px;opacity:0"></div>
+  <div class="algo lab-algo" data-pose="neutral" style="position:absolute;right:70px;bottom:40px;width:150px"></div>
+</section>
+
+<!-- 8 DESAFIO -->
+<section class="slide hot" id="desafio">
+  <div class="kicker">Terminou tudo? Desafio extra</div>
+  <h2 style="max-width:1150px">Turbina a oficina</h2>
+  <div class="steps" style="max-width:1100px">
+    <div class="stp" data-at="1"><div class="n">1</div><div><h3>Notas digitadas</h3><p>Em vez da lista pronta, pede o nome e a nota de cada aluno com input e append.</p></div></div>
+    <div class="stp" data-at="2"><div class="n">2</div><div><h3>Um menu</h3><p>"1 média, 2 aprovados, 3 maior nota, 4 buscar, 0 sair", num while que repete até digitar 0.</p></div></div>
+    <div class="stp" data-at="3"><div class="n">3</div><div><h3>Porcentagem</h3><p>Mostra quantos por cento da turma foi aprovada, com f-string e :.0f.</p></div></div>
+  </div>
+  <div class="algo" data-pose="think" data-poses="0:think,3:happy" style="position:absolute;right:110px;bottom:70px;width:200px"></div>
+</section>
+
+<!-- 9 FIM -->
+<section class="slide cover" id="fim">
+  <div class="kicker">Pra fechar</div>
+  <h2 style="font-size:60px;max-width:980px">Hoje você montou um sistema de notas de verdade, igual aos que as escolas usam.</h2>
+  <p class="big" style="margin-top:30px;max-width:900px">Na próxima aula tem revisão rapidinha e depois a Tarefa da semana, lá na Sala do Futuro.</p>
+  <div class="floe"></div>
+  <div class="algo" data-pose="wave"></div>
+</section>

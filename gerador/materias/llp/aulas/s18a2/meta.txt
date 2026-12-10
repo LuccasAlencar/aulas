@@ -1,0 +1,2 @@
+Semana 18, aulas 2 e 3: quiz de busca e oficina Notas da Turma
+Quiz sobre o que uma busca devolve quando o item não existe, seguido da oficina Notas da Turma guiada pelo pinguim Algo: média, aprovados, maior nota e buscar aluno, com um laboratório de Python montado parte por parte. Navega com setas como um deck de slides.

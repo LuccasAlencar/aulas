@@ -1,0 +1,2 @@
+Semana 18, aula 1: busca e estatísticas em listas
+Aula interativa sobre como a agenda do celular acha um contato, busca linear e busca binária no dicionário, uma busca passo a passo com o nome que você digitar, a bandeirinha achou, a posição -1 com break, as quatro perguntas de toda planilha, contar aprovados e os atalhos in, index e count, guiada pelo pinguim Algo. Navega com setas como um deck de slides.

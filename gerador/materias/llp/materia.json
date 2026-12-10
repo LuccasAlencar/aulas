@@ -357,6 +357,26 @@
     "Revisão e Tarefa",
     "O vencedor com duas listas e o tempo da Tarefa"
    ]
+  ],
+  "18": [
+   [
+    "s18a1",
+    "Aula 1",
+    "Procurando na lista",
+    "Busca linear, posição -1, aprovados e atalhos"
+   ],
+   [
+    "s18a2",
+    "Aulas 2 e 3",
+    "Oficina: Notas da Turma",
+    "Quiz de busca e o sistema de notas"
+   ],
+   [
+    "s18a4",
+    "Aula 4",
+    "Revisão e Tarefa",
+    "Quem precisa de atenção e o tempo da Tarefa"
+   ]
   ]
  }
 }

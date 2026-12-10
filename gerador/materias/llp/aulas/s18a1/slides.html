@@ -1,0 +1,151 @@
+<!-- 1 CAPA -->
+<section class="slide cover" id="capa">
+  <div class="berg" style="left:900px;bottom:0;width:420px;height:300px"></div>
+  <div class="berg" style="left:1250px;bottom:0;width:300px;height:420px;background:#c6e3ee"></div>
+  <div class="kicker">Semana 18 · Aula 1</div>
+  <h1 style="max-width:1000px">Procurando na lista</h1>
+  <p class="big">Guardar dados é só metade do trabalho. A outra metade é <b>achar</b> o que você precisa e tirar conclusões: quem passou, qual a maior nota, quantos faltaram.</p>
+  <div class="floe"></div>
+  <div class="algo" data-pose="wave"></div>
+</section>
+
+<!-- 2 GANCHO -->
+<section class="slide hot" id="gancho">
+  <div class="kicker">No seu celular, agora</div>
+  <h2 style="max-width:1150px;font-size:56px">Você digita "Bi" na agenda e a Bianca aparece na hora. Como o celular achou ela no meio de 300 contatos?</h2>
+  <p class="big" data-at="1" style="max-width:1150px;margin-top:16px">Ele percorreu a lista comparando. Contato por contato: "começa com Bi? Não. E este? Não. E este? Sim!" Isso se chama <b>busca</b>, e você vai programar uma hoje.</p>
+  <div class="algo" data-pose="think" data-poses="0:think,1:happy" style="position:absolute;right:100px;bottom:50px;width:190px"></div>
+</section>
+
+<!-- 3 MUNDO REAL -->
+<section class="slide" id="mundo">
+  <div class="kicker">No mundo real: dois jeitos de procurar</div>
+  <h2>Um por um, ou abrindo no meio</h2>
+  <div class="tl-card" style="height:auto;grid-template-columns:560px 1fr">
+    <div class="tl-art" style="height:500px"><svg viewBox="0 0 560 500" aria-label="À esquerda, uma lista de contatos com uma lupa passando por cada nome; à direita, um dicionário aberto ao meio">
+      <rect width="560" height="500" fill="#e6f3f8"/>
+      <g transform="translate(40 50)">
+        <rect width="220" height="400" rx="28" fill="#0d2a44"/><rect x="14" y="40" width="192" height="320" rx="8" fill="#fff"/>
+        <g font-family="Nunito" font-size="20" fill="#0d2a44">
+          <text x="30" y="80">Ana</text><text x="30" y="130">Beto</text><text x="30" y="180" font-weight="800" fill="#ff8a2a">Bianca</text><text x="30" y="230">Caio</text><text x="30" y="280">Davi</text><text x="30" y="330">Elisa</text></g>
+        <g stroke="#cfe8f1" stroke-width="2"><path d="M24 98h172M24 148h172M24 198h172M24 248h172M24 298h172"/></g>
+        <g transform="translate(150 150)"><circle r="30" fill="none" stroke="#ff8a2a" stroke-width="8"/><path d="M21 21 L48 48" stroke="#ff8a2a" stroke-width="10" stroke-linecap="round"/></g></g>
+      <g transform="translate(300 160)">
+        <path d="M0 20 Q 55 0 110 20 L110 200 Q 55 180 0 200Z" fill="#f7efdc" stroke="#8a6a3a" stroke-width="3"/>
+        <path d="M110 20 Q 165 0 220 20 L220 200 Q 165 180 110 200Z" fill="#f7efdc" stroke="#8a6a3a" stroke-width="3"/>
+        <g stroke="#c9b48a" stroke-width="3"><path d="M18 50h76M18 75h76M18 100h76M18 125h60M128 50h76M128 75h76M128 100h76M128 125h60"/></g>
+        <text x="110" y="250" text-anchor="middle" font-family="Fredoka" font-size="20" fill="#0d2a44">abre no meio, e decide</text>
+        <text x="110" y="276" text-anchor="middle" font-family="Fredoka" font-size="20" fill="#0d2a44">se vai para a frente ou para trás</text></g>
+    </svg></div>
+    <div class="tl-txt">
+      <div class="yr">Busca linear e busca binária</div><h3>Do jeito simples ao jeito esperto</h3>
+      <p>O jeito mais simples é a <b>busca linear</b>: olhar um por um, do começo ao fim, até achar. Funciona sempre, com qualquer lista. É ela que você vai programar hoje.</p>
+      <p style="margin-top:12px" data-at="1">Agora pensa num dicionário de papel. Ninguém procura "pinguim" lendo da primeira página! Você abre no meio, vê que está no "M", e vai para a frente. Esse é o truque da <b>busca binária</b>, que só funciona se a lista estiver em <b>ordem</b>.</p>
+      <p class="why" data-at="2">Os buscadores da internet vão ainda mais longe: montam um índice gigante, igual ao do fim de um livro, antes de você digitar qualquer coisa. Por isso a resposta vem em menos de um segundo, no meio de bilhões de páginas.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 4 BUSCA INTERATIVA -->
+<section class="slide alt" id="busca">
+  <div class="kicker">O Algo procurando, um por um</div>
+  <h2>Busca linear</h2>
+  <div class="panel" style="max-width:1400px;display:flex;gap:20px;align-items:center">
+    <h3 style="margin:0">Procurar</h3>
+    <input id="bs-in" value="Caio" maxlength="10" aria-label="Nome para procurar" style="font:700 32px JetBrains Mono;padding:6px 16px;border:3px solid #cfe8f1;border-radius:12px;width:300px;color:#0d2a44">
+    <span class="small" style="color:var(--ink2)">tenta um nome que não está na lista!</span>
+  </div>
+  <div id="bs-row" style="display:flex;gap:14px;margin-top:34px;min-height:160px"></div>
+  <div class="narr" id="bs-narr" style="margin-top:24px;max-width:1300px"></div>
+  <div class="algo" id="bs-algo" data-pose="neutral" style="position:absolute;right:60px;bottom:30px;width:150px"></div>
+</section>
+
+<!-- 5 TRACER ACHOU -->
+<section class="slide" id="achou">
+  <div class="kicker">A bandeirinha "achou"</div>
+  <h2>Está ou não está na lista?</h2>
+  <div class="tr-body">
+    <div class="code" data-code></div>
+    <div class="side">
+      <div class="panel"><h3>Memória</h3><div class="vars" data-vars></div></div>
+      <div class="panel" style="flex:1"><h3>Tela</h3><div class="term" data-term></div></div>
+    </div>
+  </div>
+  <div class="foot"><div class="narr" data-narr></div><div class="btns">
+    <button class="btn" data-act="back" aria-label="Passo anterior">‹</button>
+    <button class="btn main" data-act="next">Próximo passo</button>
+    <button class="btn" data-act="reset" aria-label="Recomeçar">↺</button></div></div>
+</section>
+
+<!-- 6 TRACER POSIÇÃO -->
+<section class="slide alt" id="posicao">
+  <div class="kicker">E se não existir?</div>
+  <h2>Buscando a posição, com break</h2>
+  <div class="tr-body">
+    <div class="code" data-code></div>
+    <div class="side">
+      <div class="panel"><h3>Memória</h3><div class="vars" data-vars></div></div>
+      <div class="panel" style="flex:1"><h3>Tela</h3><div class="term" data-term></div></div>
+    </div>
+  </div>
+  <div class="foot"><div class="narr" data-narr></div><div class="btns">
+    <button class="btn" data-act="back" aria-label="Passo anterior">‹</button>
+    <button class="btn main" data-act="next">Próximo passo</button>
+    <button class="btn" data-act="reset" aria-label="Recomeçar">↺</button></div></div>
+</section>
+
+<!-- 7 ESTATÍSTICAS -->
+<section class="slide hot" id="estat">
+  <div class="kicker">Tirando conclusões da lista</div>
+  <h2>As quatro perguntas de toda planilha</h2>
+  <div class="g2" style="max-width:1350px">
+    <div class="kcard" data-at="1"><h3>Quanto, no total? E em média?</h3><div class="ex">sum(notas) / len(notas)</div></div>
+    <div class="kcard" data-at="2"><h3>Quantos atendem a uma condição?</h3><div class="ex">for n in notas:
+    if n &gt;= 6:
+        aprovados += 1</div></div>
+    <div class="kcard" data-at="3"><h3>Qual o maior e o menor?</h3><div class="ex">max(notas)   min(notas)</div></div>
+    <div class="kcard" data-at="4"><h3>Onde está?</h3><div class="ex">notas.index(10)</div><p style="margin-top:8px">Dá erro se não existir: confere antes com <b>in</b>.</p></div>
+  </div>
+  <div class="algo" data-pose="think" data-poses="0:think,4:happy" style="position:absolute;right:60px;bottom:30px;width:150px"></div>
+</section>
+
+<!-- 8 TRACER APROVADOS -->
+<section class="slide" id="aprov">
+  <div class="kicker">Contar com condição</div>
+  <h2>Quantos passaram?</h2>
+  <div class="tr-body">
+    <div class="code" data-code></div>
+    <div class="side">
+      <div class="panel"><h3>Memória</h3><div class="vars" data-vars></div></div>
+      <div class="panel" style="flex:1"><h3>Tela</h3><div class="term" data-term></div></div>
+    </div>
+  </div>
+  <div class="foot"><div class="narr" data-narr></div><div class="btns">
+    <button class="btn" data-act="back" aria-label="Passo anterior">‹</button>
+    <button class="btn main" data-act="next">Próximo passo</button>
+    <button class="btn" data-act="reset" aria-label="Recomeçar">↺</button></div></div>
+</section>
+
+<!-- 9 ATALHOS -->
+<section class="slide alt" id="atalhos">
+  <div class="kicker">O Python já tem uns atalhos prontos</div>
+  <h2>in, index e count</h2>
+  <div class="code" style="max-width:1400px;padding:14px 30px;font-size:30px;margin-bottom:18px">nomes = [<span class="s">"Ana"</span>, <span class="s">"Bia"</span>, <span class="s">"Caio"</span>, <span class="s">"Bia"</span>]</div>
+  <div class="sortq" style="max-width:1400px">
+    <div class="sitem"><span style="flex:1" class="mono">"Caio" in nomes</span><span class="ans mono" data-r="1">True</span></div>
+    <div class="sitem"><span style="flex:1" class="mono">"Zé" in nomes</span><span class="ans mono" data-r="2">False</span></div>
+    <div class="sitem"><span style="flex:1" class="mono">nomes.index("Bia")</span><span class="ans mono" data-r="3">1 (a primeira que achar)</span></div>
+    <div class="sitem"><span style="flex:1" class="mono">nomes.count("Bia")</span><span class="ans mono" data-r="4">2</span></div>
+  </div>
+  <p class="big" data-at="5" style="margin-top:20px;max-width:1300px">Por dentro, todos eles fazem uma busca linear, igualzinha à que você programou. Agora você sabe como funcionam!</p>
+  <div class="algo" data-pose="think" data-poses="0:think,5:happy" style="position:absolute;right:60px;bottom:30px;width:140px"></div>
+</section>
+
+<!-- 10 FIM -->
+<section class="slide cover" id="fim">
+  <div class="kicker">Pra fechar</div>
+  <h2 style="font-size:58px;max-width:980px">Buscar é percorrer e comparar. E contar, somar e achar o maior são as perguntas que toda lista responde.</h2>
+  <p class="big" style="margin-top:30px;max-width:900px">Na próxima aula tem quiz de busca e a oficina "Notas da Turma": média, aprovados, maior nota e buscar aluno.</p>
+  <div class="floe"></div>
+  <div class="algo" data-pose="wave"></div>
+</section>
