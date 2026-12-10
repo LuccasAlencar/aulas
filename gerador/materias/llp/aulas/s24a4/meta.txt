@@ -1,0 +1,2 @@
+Semana 24, aula 4: revisão e Tarefa
+Revisão rápida de nomes claros e do princípio DRY, um passo a passo do campeonato e o cronômetro para a Tarefa da semana, com o pinguim Algo. Navega com setas como um deck de slides.

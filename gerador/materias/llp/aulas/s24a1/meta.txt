@@ -1,0 +1,2 @@
+Semana 24, aula 1: nomes claros e não repetir código
+O código misterioso, por que código é lido mais do que escrito, um renomeador interativo, as regras de bons nomes e o princípio DRY, com passo a passo guiado pelo pinguim Algo. Navega com setas como um deck de slides.

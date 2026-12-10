@@ -471,6 +471,26 @@
     "Revisão e Tarefa",
     "O conversor de temperatura e o tempo da Tarefa"
    ]
+  ],
+  "24": [
+   [
+    "s24a1",
+    "Aula 1",
+    "Código que se explica sozinho",
+    "O código misterioso, o renomeador, as regras de nomes e o DRY"
+   ],
+   [
+    "s24a2",
+    "Aulas 2 e 3",
+    "Operação faxina no código",
+    "Quiz de bons nomes e refatoração de códigos bagunçados"
+   ],
+   [
+    "s24a4",
+    "Aula 4",
+    "Revisão e Tarefa",
+    "O campeonato em funções e o tempo da Tarefa"
+   ]
   ]
  }
 }

@@ -1,0 +1,121 @@
+<!-- CAPA -->
+<section class="slide cover" id="capa">
+  <div class="berg" style="left:900px;bottom:0;width:420px;height:300px"></div>
+  <div class="berg" style="left:1250px;bottom:0;width:300px;height:420px;background:#c6e3ee"></div>
+  <div class="kicker">Semana 24 · Aulas 2 e 3</div>
+  <h1 style="max-width:1000px">Operação faxina no código</h1>
+  <p class="big">Primeiro um quiz: qual o melhor nome? Onde está a repetição? Depois a turma vira equipe de limpeza e arruma códigos bagunçados até ficarem fáceis de ler.</p>
+  <div class="floe"></div>
+  <div class="algo" data-pose="wave"></div>
+</section>
+
+<!-- REGRAS -->
+<section class="slide hot" id="regras">
+  <div class="kicker">Como funciona o quiz</div>
+  <h2>Pensa como quem vai ler</h2>
+  <div class="steps">
+    <div class="stp" data-at="1"><div class="n">1</div><div><h3>Lê como se fosse a primeira vez</h3><p>Imagina um colega que nunca viu o código. Qual nome conta a história sem precisar de explicação?</p></div></div>
+    <div class="stp" data-at="2"><div class="n">2</div><div><h3>Procura o copia e cola</h3><p>Linhas quase iguais, só mudando um número? Ali cabe uma função.</p></div></div>
+    <div class="stp" data-at="3"><div class="n">3</div><div><h3>Resposta com os dedos, no "já!"</h3><p>30 segundos por pergunta.</p></div></div>
+  </div>
+  <div class="algo" data-pose="think" data-poses="0:think,3:happy" style="position:absolute;right:110px;bottom:70px;width:210px"></div>
+</section>
+
+<!-- QUIZ -->
+<section class="slide" id="quiz24"></section>
+
+<!-- PRÁTICA -->
+<section class="slide alt" id="pratica">
+  <div class="kicker">Agora é hora da prática</div>
+  <h2 style="max-width:1150px">O roteiro da faxina</h2>
+  <div class="steps" style="max-width:1200px">
+    <div class="stp" data-at="1"><div class="n">1</div><div><h3>Roda o código bagunçado</h3><p>Anota o que ele mostra. Depois da faxina, tem que mostrar exatamente a mesma coisa!</p></div></div>
+    <div class="stp" data-at="2"><div class="n">2</div><div><h3>Troca os nomes</h3><p>Um de cada vez. Variável diz o que guarda, função começa com verbo.</p></div></div>
+    <div class="stp" data-at="3"><div class="n">3</div><div><h3>Acaba com a repetição</h3><p>O que se repete vira função ou laço. Roda de novo e confere se a saída continua igual.</p></div></div>
+  </div>
+  <div class="algo" data-pose="think" data-poses="0:think,3:happy" style="position:absolute;right:60px;bottom:30px;width:150px"></div>
+</section>
+
+<section class="slide" id="tnotas">
+  <div class="kicker">Faxina resolvida 1</div>
+  <h2>Antes: a, b, c, d. Depois:</h2>
+  <div class="tr-body">
+    <div class="code" data-code></div>
+    <div class="side">
+      <div class="panel"><h3>Memória</h3><div class="vars" data-vars></div></div>
+      <div class="panel" style="flex:1"><h3>Tela</h3><div class="term" data-term></div></div>
+    </div>
+  </div>
+  <div class="foot"><div class="narr" data-narr></div><div class="btns">
+    <button class="btn" data-act="back" aria-label="Passo anterior">‹</button>
+    <button class="btn main" data-act="next">Próximo passo</button>
+    <button class="btn" data-act="reset" aria-label="Recomeçar">↺</button></div></div>
+</section>
+
+<section class="slide alt" id="tarea">
+  <div class="kicker">Faxina resolvida 2</div>
+  <h2>Uma função no lugar de três contas</h2>
+  <div class="tr-body">
+    <div class="code" data-code></div>
+    <div class="side">
+      <div class="panel"><h3>Memória</h3><div class="vars" data-vars></div></div>
+      <div class="panel" style="flex:1"><h3>Tela</h3><div class="term" data-term></div></div>
+    </div>
+  </div>
+  <div class="foot"><div class="narr" data-narr></div><div class="btns">
+    <button class="btn" data-act="back" aria-label="Passo anterior">‹</button>
+    <button class="btn main" data-act="next">Próximo passo</button>
+    <button class="btn" data-act="reset" aria-label="Recomeçar">↺</button></div></div>
+</section>
+
+<!-- LAB -->
+<section class="slide" id="lab">
+  <div class="kicker">Agora no Colab de verdade</div>
+  <h2>Hora da faxina</h2>
+  <div class="lab2-grid">
+    <div class="nb" data-lab style="align-self:start;width:100%">
+      <div class="nb-tools"><span>+ Código</span><span>+ Texto</span><span style="margin-left:auto;background:none;color:var(--ink2)">Shift + Enter executa · Tab recua</span></div>
+      <div class="nb-body"><div class="cell-c"><button class="run" aria-label="Executar">▶</button>
+        <textarea class="lab-area" spellcheck="false" aria-label="Célula de código" style="min-height:330px">a = 7
+b = 5.5
+c = 9
+d = (a + b + c) / 3
+if d &gt;= 6:
+    print("ok", d)
+else:
+    print("não", d)</textarea>
+        <div class="outp"></div></div></div>
+    </div>
+    <div class="chal">
+      <p class="small">Começa pelo código da célula. Clica para ver uma faxina possível:</p>
+      <div data-code="nota1 = 7&#10;nota2 = 5.5&#10;nota3 = 9&#10;media = (nota1 + nota2 + nota3) / 3&#10;if media &gt;= 6:&#10;    print(f&quot;Aprovado com média {media:.1f}&quot;)&#10;else:&#10;    print(f&quot;Recuperação com média {media:.1f}&quot;)">1. Faxina do boletim</div>
+      <div data-code="x = 3 * 4&#10;print(&quot;Sala:&quot;, x)&#10;y = 5 * 2&#10;print(&quot;Cozinha:&quot;, y)&#10;z = 2 * 2&#10;print(&quot;Banheiro:&quot;, z)">2. Bagunçado: áreas</div>
+      <div data-code="def area_retangulo(largura, comprimento):&#10;    return largura * comprimento&#10;&#10;print(&quot;Sala:&quot;, area_retangulo(3, 4))&#10;print(&quot;Cozinha:&quot;, area_retangulo(5, 2))&#10;print(&quot;Banheiro:&quot;, area_retangulo(2, 2))">3. Faxina das áreas</div>
+      <div data-code="p = 0&#10;p = p + 3&#10;print(&quot;Time A:&quot;, p)&#10;q = 0&#10;q = q + 1&#10;q = q + 1&#10;print(&quot;Time B:&quot;, q)">4. Bagunçado: placar</div>
+      <div data-code="def pontos(vitorias, empates):&#10;    return vitorias * 3 + empates&#10;&#10;print(&quot;Time A:&quot;, pontos(1, 0))&#10;print(&quot;Time B:&quot;, pontos(0, 2))">5. Faxina do placar</div>
+    </div>
+  </div>
+  <div class="bubble lab-bub" style="right:250px;bottom:150px;opacity:0"></div>
+  <div class="algo lab-algo" data-pose="neutral" style="position:absolute;right:70px;bottom:40px;width:150px"></div>
+</section>
+
+<!-- DESAFIO -->
+<section class="slide hot" id="desafio">
+  <div class="kicker">Terminou tudo? Desafio extra</div>
+  <h2 style="max-width:1150px">Faxina pesada</h2>
+  <div class="steps" style="max-width:1100px">
+    <div class="stp" data-at="1"><div class="n">1</div><div><h3>Ache um código seu antigo</h3><p>Abre um exercício das semanas passadas no Colab e renomeia tudo que estiver com uma letra só.</p></div></div>
+    <div class="stp" data-at="2"><div class="n">2</div><div><h3>Uma função para tudo que repete</h3><p>Procura duas partes parecidas no seu código e troca por uma função com parâmetros.</p></div></div>
+    <div class="stp" data-at="3"><div class="n">3</div><div><h3>Troca com o colega</h3><p>Seu colega lê o seu código sem você explicar nada e conta o que ele faz. Acertou? Faxina aprovada!</p></div></div>
+  </div>
+  <div class="algo" data-pose="think" data-poses="0:think,3:happy" style="position:absolute;right:110px;bottom:70px;width:200px"></div>
+</section>
+
+<!-- FIM -->
+<section class="slide cover" id="fim">
+  <div class="kicker">Pra fechar</div>
+  <h2 style="font-size:58px;max-width:1000px">Código limpo é aquele que um colega entende sem precisar perguntar nada para você.</h2>
+  <p class="big" style="margin-top:30px;max-width:900px">Na próxima aula tem revisão rapidinha e depois a Tarefa da semana, lá na Sala do Futuro.</p>
+  <div class="floe"></div>
+  <div class="algo" data-pose="wave"></div>
+</section>

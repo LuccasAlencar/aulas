@@ -1,0 +1,2 @@
+Semana 24, aulas 2 e 3: operação faxina no código
+Quiz sobre bons nomes e repetição e prática de refatoração: códigos bagunçados viram códigos limpos com nomes claros e funções, com passo a passo e laboratório guiados pelo pinguim Algo. Navega com setas como um deck de slides.
