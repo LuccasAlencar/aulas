@@ -1,0 +1,2 @@
+Semana 13, aula 1: laço infinito e acumuladores
+Aula interativa sobre por que um laço infinito trava o computador com a CPU a 100%, o Algo preso num laço, os três jeitos clássicos de criar esse bug e como caçá-lo, e os acumuladores de soma, contador, maior e menor, com o recorde do jogo, guiada pelo pinguim Algo. Navega com setas como um deck de slides.

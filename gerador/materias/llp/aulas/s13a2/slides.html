@@ -1,0 +1,120 @@
+<!-- 1 CAPA -->
+<section class="slide cover" id="capa">
+  <div class="berg" style="left:900px;bottom:0;width:420px;height:300px"></div>
+  <div class="berg" style="left:1250px;bottom:0;width:300px;height:420px;background:#c6e3ee"></div>
+  <div class="kicker">Semana 13 · Aulas 2 e 3</div>
+  <h1 style="max-width:1000px">Caça aos laços infinitos</h1>
+  <p class="big">Primeiro um quiz de "este laço termina?". Depois você conserta laços com bug e calcula a média, o maior e o menor de verdade.</p>
+  <div class="floe"></div>
+  <div class="algo" data-pose="wave"></div>
+</section>
+
+<!-- 2 REGRAS -->
+<section class="slide hot" id="regras">
+  <div class="kicker">Como funciona o quiz</div>
+  <h2>Olho na variável da condição</h2>
+  <div class="steps">
+    <div class="stp" data-at="1"><div class="n">1</div><div><h3>Acha a variável que controla o laço</h3><p>É a que aparece na condição do while.</p></div></div>
+    <div class="stp" data-at="2"><div class="n">2</div><div><h3>Ela muda? E vai na direção certa?</h3><p>Se não muda, ou se afasta do fim, é laço infinito.</p></div></div>
+    <div class="stp" data-at="3"><div class="n">3</div><div><h3>Resposta com os dedos, no "já!"</h3><p>30 segundos por pergunta.</p></div></div>
+  </div>
+  <div class="algo" data-pose="think" data-poses="0:think,3:happy" style="position:absolute;right:110px;bottom:70px;width:210px"></div>
+</section>
+
+<!-- 3 QUIZ -->
+<section class="slide" id="quiz13"></section>
+
+<!-- 4 PRÁTICA -->
+<section class="slide alt" id="pratica">
+  <div class="kicker">Agora é hora da prática</div>
+  <h2 style="max-width:1150px">Conserta antes de rodar</h2>
+  <div class="sortq" style="max-width:1400px">
+    <div class="sitem"><span style="flex:1" class="mono">while n &lt;= 10:  print(n)  # n nunca muda</span><span class="ans" data-r="1">n = n + 1 dentro do laço</span></div>
+    <div class="sitem"><span style="flex:1" class="mono">while x != 0:  x = x - 2  # x começa em 7</span><span class="ans" data-r="2">while x &gt; 0:</span></div>
+    <div class="sitem"><span style="flex:1" class="mono">soma = 0 dentro do laço</span><span class="ans" data-r="3">soma = 0 antes do laço</span></div>
+    <div class="sitem"><span style="flex:1" class="mono">n = input() só antes do laço</span><span class="ans" data-r="4">pedir de novo no fim do laço</span></div>
+  </div>
+  <div class="algo" data-pose="think" data-poses="0:confused,4:happy" style="position:absolute;right:60px;bottom:30px;width:150px"></div>
+</section>
+
+<!-- 5 TRACER CONTAGEM -->
+<section class="slide" id="media">
+  <div class="kicker">Exemplo resolvido: a média da turma</div>
+  <h2>Média com sentinela</h2>
+  <div class="tr-body">
+    <div class="code" data-code></div>
+    <div class="side">
+      <div class="panel"><h3>Memória</h3><div class="vars" data-vars></div></div>
+      <div class="panel" style="flex:1"><h3>Tela</h3><div class="term" data-term></div></div>
+    </div>
+  </div>
+  <div class="foot"><div class="narr" data-narr></div><div class="btns">
+    <button class="btn" data-act="back" aria-label="Passo anterior">‹</button>
+    <button class="btn main" data-act="next">Próximo passo</button>
+    <button class="btn" data-act="reset" aria-label="Recomeçar">↺</button></div></div>
+</section>
+
+<!-- 6 TRACER COFRINHO -->
+<section class="slide alt" id="temp">
+  <div class="kicker">Exemplo 2: o mais quente e o mais frio</div>
+  <h2>Maior e menor temperatura</h2>
+  <div class="tr-body">
+    <div class="code" data-code></div>
+    <div class="side">
+      <div class="panel"><h3>Memória</h3><div class="vars" data-vars></div></div>
+      <div class="panel" style="flex:1"><h3>Tela</h3><div class="term" data-term></div></div>
+    </div>
+  </div>
+  <div class="foot"><div class="narr" data-narr></div><div class="btns">
+    <button class="btn" data-act="back" aria-label="Passo anterior">‹</button>
+    <button class="btn main" data-act="next">Próximo passo</button>
+    <button class="btn" data-act="reset" aria-label="Recomeçar">↺</button></div></div>
+</section>
+
+<!-- 7 LAB -->
+<section class="slide" id="lab">
+  <div class="kicker">Agora no Colab de verdade</div>
+  <h2>Conserta e acumula</h2>
+  <div class="lab2-grid">
+    <div class="nb" data-lab style="align-self:start;width:100%">
+      <div class="nb-tools"><span>+ Código</span><span>+ Texto</span><span style="margin-left:auto;background:none;color:var(--ink2)">Shift + Enter executa · Tab recua</span></div>
+      <div class="nb-body"><div class="cell-c"><button class="run" aria-label="Executar">▶</button>
+        <textarea class="lab-area" spellcheck="false" aria-label="Célula de código" style="min-height:330px"># Esse laço tem um bug. Roda e conserta!
+i = 1
+while i &lt;= 5:
+    print(i)</textarea>
+        <div class="outp"></div></div></div>
+    </div>
+    <div class="chal">
+      <p class="small">Clica para carregar. Os 3 primeiros têm bug!</p>
+      <div data-code='# Bug: deveria contar de 10 até 0&#10;i = 10&#10;while i &gt;= 0:&#10;    print(i)&#10;    i = i + 1'>1. Bug: contagem regressiva</div>
+      <div data-code='# Bug: a soma sempre dá errado&#10;n = int(input("Número (0 para parar): "))&#10;while n != 0:&#10;    soma = 0&#10;    soma = soma + n&#10;    n = int(input("Número (0 para parar): "))&#10;print("Total:", soma)'>2. Bug: a soma que esquece</div>
+      <div data-code='# Bug: só deveria mostrar os ímpares até 9&#10;i = 1&#10;while i != 10:&#10;    print(i)&#10;    i = i + 2'>3. Bug: os ímpares</div>
+      <div data-code='soma = 0&#10;qtd = 0&#10;nota = float(input("Nota (-1 para parar): "))&#10;while nota != -1:&#10;    soma = soma + nota&#10;    qtd = qtd + 1&#10;    nota = float(input("Nota (-1 para parar): "))&#10;print(f"Média: {soma / qtd:.1f}")'>4. Média das notas</div>
+      <div data-code='n = int(input("Número (0 para parar): "))&#10;maior = n&#10;menor = n&#10;while n != 0:&#10;    if n &gt; maior:&#10;        maior = n&#10;    if n &lt; menor:&#10;        menor = n&#10;    n = int(input("Número (0 para parar): "))&#10;print("Maior:", maior, "Menor:", menor)'>5. Maior e menor</div>
+    </div>
+  </div>
+  <div class="bubble lab-bub" style="right:250px;bottom:150px;opacity:0"></div>
+  <div class="algo lab-algo" data-pose="neutral" style="position:absolute;right:70px;bottom:40px;width:150px"></div>
+</section>
+
+<!-- 8 DESAFIO -->
+<section class="slide hot" id="desafio">
+  <div class="kicker">Terminou tudo? Desafio extra</div>
+  <h2 style="max-width:1150px">Deixa o programa à prova de erro</h2>
+  <div class="steps" style="max-width:1100px">
+    <div class="stp" data-at="1"><div class="n">1</div><div><h3>E se ninguém digitar nota?</h3><p>Se a primeira for -1, a média divide por zero! Usa um if para avisar "nenhuma nota digitada".</p></div></div>
+    <div class="stp" data-at="2"><div class="n">2</div><div><h3>Quantos aprovados?</h3><p>Na média da turma, conta também quantas notas foram 6 ou mais.</p></div></div>
+    <div class="stp" data-at="3"><div class="n">3</div><div><h3>Nota inválida</h3><p>Se digitarem 15, avisa "nota inválida" e não soma. Nota vai de 0 a 10!</p></div></div>
+  </div>
+  <div class="algo" data-pose="think" data-poses="0:think,3:happy" style="position:absolute;right:110px;bottom:70px;width:200px"></div>
+</section>
+
+<!-- 9 FIM -->
+<section class="slide cover" id="fim">
+  <div class="kicker">Pra fechar</div>
+  <h2 style="font-size:60px;max-width:980px">Hoje você caçou laços infinitos e fez o laço lembrar da soma, do maior e do menor.</h2>
+  <p class="big" style="margin-top:30px;max-width:900px">Na próxima aula tem revisão rapidinha e depois a Tarefa da semana, lá na Sala do Futuro.</p>
+  <div class="floe"></div>
+  <div class="algo" data-pose="wave"></div>
+</section>

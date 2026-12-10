@@ -257,6 +257,26 @@
     "Revisão e Tarefa",
     "O treino de natação do Algo e o tempo da Tarefa"
    ]
+  ],
+  "13": [
+   [
+    "s13a1",
+    "Aula 1",
+    "O laço que não parava",
+    "CPU a 100%, laço infinito e acumuladores"
+   ],
+   [
+    "s13a2",
+    "Aulas 2 e 3",
+    "Caça aos laços infinitos",
+    "Quiz, bugs plantados, média, maior e menor"
+   ],
+   [
+    "s13a4",
+    "Aula 4",
+    "Revisão e Tarefa",
+    "Dias de calor e o tempo da Tarefa"
+   ]
   ]
  }
 }

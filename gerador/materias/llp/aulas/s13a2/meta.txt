@@ -1,0 +1,2 @@
+Semana 13, aulas 2 e 3: quiz e caça aos laços infinitos
+Quiz de este laço termina, seguido de prática guiada pelo pinguim Algo: consertar laços com bug, a média da turma com sentinela, a máxima e a mínima do dia e um laboratório de Python com bugs plantados e acumuladores. Navega com setas como um deck de slides.
