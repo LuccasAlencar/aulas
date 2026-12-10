@@ -277,6 +277,8 @@ b{font-weight:800}
 .checklist label{display:flex;gap:18px;align-items:center;background:#fff;border-radius:18px;padding:14px 22px;font-size:27px;cursor:pointer}
 .checklist input{width:32px;height:32px;accent-color:var(--teal)}
 /* ---------- semana 3 em diante ---------- */
+.var.long .vv{font-size:19px;line-height:58px;padding:0 6px}
+.tr-body .side{min-height:0;overflow:hidden}.tr-body .side .panel{min-height:0}.tr-body .term{overflow:hidden}
 .lab-in{font:inherit;color:var(--ink);background:#fff6ec;border:0;border-bottom:3px solid var(--orange);outline:none;width:260px;padding:0 6px;margin-left:4px}
 .lab-in:focus{background:#ffe9d2}
 .outp .err{background:#fdecea;border-radius:10px;padding:4px 12px;margin-top:6px}
@@ -498,7 +500,7 @@ function tracer(cfg){
     lines.forEach((l,i)=>l.classList.toggle('cur',i===t.l));
     a.style.top=(TOP+t.l*LH-6)+'px';setPose(a,t.p);a.style.opacity=t.hide?0:1;
     $$('.ghost',code).forEach((g,i)=>{const gl=cfg.ghosts[i];g.style.top=(TOP+(t.split?gl:t.l)*LH-6)+'px';g.style.opacity=t.split?.8:0});
-    const vb=$('[data-vars]',root);if(vb){vb.innerHTML=Object.entries(t.v).map(([k,v])=>'<div class="var'+(prevVars[k]!==v?' chg':'')+'"><div class="vn">'+k+'</div><div class="vv">'+v+'</div></div>').join('');prevVars=t.v}
+    const vb=$('[data-vars]',root);if(vb){vb.innerHTML=Object.entries(t.v).map(([k,v])=>'<div class="var'+(prevVars[k]!==v?' chg':'')+(String(v).length>9?' long':'')+'"><div class="vn">'+k+'</div><div class="vv">'+v+'</div></div>').join('');prevVars=t.v}
     $('[data-term]',root).innerHTML=t.o.map(x=>'<div><span class="pr">&gt; </span>'+esc(x)+'</div>').join('');
     const lp=$('[data-laps]',root);if(lp)lp.innerHTML=Array.from({length:t.c},(_,i)=>'<div><div class="algo" data-pose="'+(i===t.c-1&&t.p==='happy'?'happy':'neutral')+'"></div><div class="lapno">'+(i+1)+'ª</div></div>').join(''),mount(lp);
     $('[data-narr]',root).innerHTML=t.n;

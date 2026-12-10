@@ -1,0 +1,135 @@
+<!-- 1 CAPA -->
+<section class="slide cover" id="capa">
+  <div class="berg" style="left:900px;bottom:0;width:420px;height:300px"></div>
+  <div class="berg" style="left:1250px;bottom:0;width:300px;height:420px;background:#c6e3ee"></div>
+  <div class="kicker">Semana 5 · Aula 1</div>
+  <h1 style="max-width:1000px">Deixando a resposta bonita</h1>
+  <p class="big">Hoje você descobre por que o comando se chama "print", e aprende a montar mensagens caprichadas, com números arredondados e tudo no lugar.</p>
+  <div class="floe"></div>
+  <div class="algo" data-pose="wave"></div>
+</section>
+
+<!-- 2 GANCHO -->
+<section class="slide hot" id="gancho">
+  <div class="kicker">Lembra da média da semana passada?</div>
+  <h2 style="max-width:1100px;font-size:58px">O programa respondeu: "Sua média é 7.166666666666667".</h2>
+  <p class="big" style="max-width:1000px" data-at="1">Tá certo? Tá. Mas você confiaria num app de banco que mostrasse o seu saldo assim?</p>
+  <div class="pills" data-at="2" style="margin-top:26px"><span class="pill mono" style="text-decoration:line-through;opacity:.6">Saldo: 1234.5</span><span class="pill mono" style="border-color:var(--teal)">Saldo: R$ 1234.50</span></div>
+  <p class="big" style="max-width:1000px;margin-top:26px" data-at="3">A saída é a única parte do programa que a pessoa vê. Então ela precisa ser <b>clara</b> e <b>caprichada</b>.</p>
+  <div class="algo" data-pose="confused" data-poses="0:confused,2:think,3:happy" style="position:absolute;right:110px;bottom:70px;width:210px"></div>
+</section>
+
+<!-- 3 HISTÓRIA: CARTÕES -->
+<section class="slide" id="cartoes">
+  <div class="kicker">De onde vem: antes da tela existir</div>
+  <h2>Por que o comando se chama print?</h2>
+  <div class="tl-card" style="height:auto;grid-template-columns:560px 1fr">
+    <div class="tl-art" style="height:500px"><svg viewBox="0 0 560 500" aria-label="Cartão perfurado e uma máquina de teletipo imprimindo em papel">
+      <rect width="560" height="500" fill="#e6f3f8"/>
+      <g transform="translate(40 40) rotate(-6)"><path d="M0 0 L300 0 L300 150 L20 150 L0 130Z" fill="#f7e7b4" stroke="#c9a94f" stroke-width="3"/>
+        <g fill="#0d2a44"><rect x="30" y="20" width="8" height="16"/><rect x="60" y="50" width="8" height="16"/><rect x="90" y="30" width="8" height="16"/><rect x="120" y="90" width="8" height="16"/><rect x="150" y="20" width="8" height="16"/><rect x="180" y="70" width="8" height="16"/><rect x="210" y="40" width="8" height="16"/><rect x="240" y="110" width="8" height="16"/><rect x="270" y="60" width="8" height="16"/><rect x="45" y="100" width="8" height="16"/><rect x="105" y="120" width="8" height="16"/><rect x="195" y="100" width="8" height="16"/></g></g>
+      <g transform="translate(150 220)"><rect x="40" y="0" width="230" height="150" fill="#fff" stroke="#0d2a44" stroke-width="3"/>
+        <g font-family="JetBrains Mono" font-weight="700" font-size="18" fill="#0d2a44"><text x="56" y="34">MEDIA = 7.17</text><text x="56" y="64">APROVADO</text><text x="56" y="94">_</text></g>
+        <rect x="0" y="130" width="310" height="120" rx="16" fill="#3c5a74"/><rect x="20" y="150" width="270" height="18" rx="6" fill="#0d2a44"/>
+        <g fill="#e6f3f8"><circle cx="40" cy="200" r="10"/><circle cx="70" cy="200" r="10"/><circle cx="100" cy="200" r="10"/><circle cx="130" cy="200" r="10"/><circle cx="160" cy="200" r="10"/><circle cx="190" cy="200" r="10"/><circle cx="220" cy="200" r="10"/><circle cx="250" cy="200" r="10"/><circle cx="55" cy="228" r="10"/><circle cx="85" cy="228" r="10"/><circle cx="115" cy="228" r="10"/><circle cx="145" cy="228" r="10"/><circle cx="175" cy="228" r="10"/><circle cx="205" cy="228" r="10"/><circle cx="235" cy="228" r="10"/></g></g>
+    </svg></div>
+    <div class="tl-txt">
+      <div class="yr">de 1890 aos anos 1970</div><h3>Primeiro furos, depois papel</h3>
+      <p>Lá em 1890, o censo dos Estados Unidos foi contado com <b>cartões perfurados</b>: cada furo era uma resposta. As máquinas liam os furos, mas o resultado precisava ser escrito em algum lugar.</p>
+      <p style="margin-top:12px" data-at="1">Por muitos anos, os computadores nem tinham tela. A saída saía <b>impressa em papel</b>, numa espécie de máquina de escrever elétrica chamada teletipo.</p>
+      <p class="why" data-at="2">É por isso que até hoje o comando de mostrar se chama <b>print</b>, que quer dizer "imprimir". A tela chegou depois, mas o nome ficou!</p>
+    </div>
+  </div>
+</section>
+
+<!-- 4 SEP e END -->
+<section class="slide alt" id="sepend">
+  <div class="kicker">Dois segredos do print</div>
+  <h2>Você pode escolher o que vai entre e depois das coisas</h2>
+  <div class="g2" style="max-width:1300px">
+    <div class="kcard"><h3>sep: o separador</h3><p>Normalmente o print coloca um espaço entre cada coisa. Com sep, você escolhe outro.</p><div class="ex">print(15, 3, 2027, sep="/")</div><div class="ex" style="background:#0d2a44;color:#d9f3ea">15/3/2027</div></div>
+    <div class="kcard" data-at="1"><h3>end: o final</h3><p>Normalmente o print pula de linha no final. Com end, você troca isso por outra coisa.</p><div class="ex">print("Carregando", end="...")<br>print("pronto!")</div><div class="ex" style="background:#0d2a44;color:#d9f3ea">Carregando...pronto!</div></div>
+  </div>
+  <div class="algo" data-pose="think" data-poses="0:think,1:happy" style="position:absolute;right:100px;bottom:60px;width:160px"></div>
+</section>
+
+<!-- 5 F-STRING (tracer) -->
+<section class="slide" id="fstr">
+  <div class="kicker">A ferramenta mais útil da semana</div>
+  <h2>f-string: um texto com buracos para as variáveis</h2>
+  <div class="tr-body">
+    <div class="code" data-code></div>
+    <div class="side">
+      <div class="panel"><h3>Memória</h3><div class="vars" data-vars></div></div>
+      <div class="panel" style="flex:1"><h3>Tela</h3><div class="term" data-term></div></div>
+    </div>
+  </div>
+  <div class="foot"><div class="narr" data-narr></div><div class="btns">
+    <button class="btn" data-act="back" aria-label="Passo anterior">‹</button>
+    <button class="btn main" data-act="next">Próximo passo</button>
+    <button class="btn" data-act="reset" aria-label="Recomeçar">↺</button></div></div>
+</section>
+
+<!-- 6 ARREDONDAR (tracer) -->
+<section class="slide alt" id="arred">
+  <div class="kicker">Chega de 7.166666666666667</div>
+  <h2>Dois jeitos de arredondar</h2>
+  <div class="tr-body">
+    <div class="code" data-code></div>
+    <div class="side">
+      <div class="panel"><h3>Memória</h3><div class="vars" data-vars></div></div>
+      <div class="panel" style="flex:1"><h3>Tela</h3><div class="term" data-term></div></div>
+    </div>
+  </div>
+  <div class="foot"><div class="narr" data-narr></div><div class="btns">
+    <button class="btn" data-act="back" aria-label="Passo anterior">‹</button>
+    <button class="btn main" data-act="next">Próximo passo</button>
+    <button class="btn" data-act="reset" aria-label="Recomeçar">↺</button></div></div>
+</section>
+
+<!-- 7 COLA -->
+<section class="slide" id="cola">
+  <div class="kicker">Cola para guardar no caderno</div>
+  <h2>O que vai depois dos dois-pontos dentro das chaves</h2>
+  <div class="g3">
+    <div class="kcard"><h3>:.2f</h3><p>Duas casas depois do ponto. Perfeito para dinheiro.</p><div class="ex">f"{5:.2f}" → 5.00</div></div>
+    <div class="kcard" data-at="1"><h3>:.1f</h3><p>Uma casa só. Bom para nota e temperatura.</p><div class="ex">f"{7.17:.1f}" → 7.2</div></div>
+    <div class="kcard" data-at="2"><h3>:.0f</h3><p>Nenhuma casa: arredonda para inteiro.</p><div class="ex">f"{86.4:.0f}" → 86</div></div>
+  </div>
+  <p class="big" data-at="3" style="margin-top:28px;max-width:1150px">Repara que o f-string arredonda só na hora de <b>mostrar</b>. A variável continua com todas as casas guardadas lá na memória.</p>
+</section>
+
+<!-- 8 PREVER -->
+<section class="slide hot" id="prever">
+  <div class="kicker">Treino relâmpago</div>
+  <h2>O que aparece na tela? Fala antes de eu mostrar!</h2>
+  <div class="sortq" style="max-width:1200px">
+    <div class="sitem"><span class="val">f"{10 / 4:.1f}"</span><span class="ans mono" data-r="1">2.5</span></div>
+    <div class="sitem"><span class="val">f"R$ {7:.2f}"</span><span class="ans mono" data-r="2">R$ 7.00</span></div>
+    <div class="sitem"><span class="val">round(9.876, 1)</span><span class="ans mono" data-r="3">9.9</span></div>
+    <div class="sitem"><span class="val">print("a", "b", sep="-")</span><span class="ans mono" data-r="4">a-b</span></div>
+    <div class="sitem"><span class="val">f"{2 + 3} gatos"</span><span class="ans mono" data-r="5">5 gatos</span></div>
+  </div>
+  <div class="algo" data-pose="think" data-poses="0:think,5:happy" style="position:absolute;right:90px;bottom:60px;width:180px"></div>
+</section>
+
+<!-- 9 PLANEJAR -->
+<section class="slide alt" id="planejar">
+  <div class="kicker">Antes de sair digitando</div>
+  <h2>Como planejar um programa do zero</h2>
+  <div class="steps" style="max-width:1150px">
+    <div class="stp" data-at="1"><div class="n">E</div><div><h3>Que informações eu preciso pedir?</h3><p>Exemplo da conta do restaurante: o valor da conta e quantas pessoas vão dividir.</p></div></div>
+    <div class="stp" data-at="2"><div class="n">P</div><div><h3>Que conta eu faço com elas?</h3><p>Soma 10% do garçom e divide pelo número de pessoas.</p></div></div>
+    <div class="stp" data-at="3"><div class="n">S</div><div><h3>Como a resposta vai aparecer?</h3><p>"Cada um paga R$ 23.65". Escreve a frase no caderno antes de escrever o código!</p></div></div>
+  </div>
+  <div class="algo" data-pose="think" data-poses="0:think,3:happy" style="position:absolute;right:100px;bottom:70px;width:190px"></div>
+</section>
+
+<!-- 10 FIM -->
+<section class="slide cover" id="fim">
+  <div class="kicker">Pra fechar</div>
+  <h2 style="font-size:58px;max-width:980px">O print nasceu imprimindo em papel, e o f-string deixa qualquer resposta caprichada.</h2>
+  <p class="big" style="margin-top:30px;max-width:900px">Na próxima aula tem quiz de "o que aparece na tela?" e depois a gente faz programas completos: troco, conta do restaurante e conversor de moedas.</p>
+  <div class="floe"></div>
+  <div class="algo" data-pose="wave"></div>
+</section>

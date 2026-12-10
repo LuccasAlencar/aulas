@@ -1,0 +1,2 @@
+Semana 5, aula 1: saída formatada
+Aula interativa sobre a história da saída, dos cartões perfurados ao teletipo e à tela, os parâmetros sep e end do print, f-strings, arredondamento com round e :.2f e como planejar um programa de entrada, processamento e saída, guiada pelo pinguim Algo. Navega com setas como um deck de slides.

@@ -1,0 +1,112 @@
+<!-- 1 CAPA -->
+<section class="slide cover" id="capa">
+  <div class="berg" style="left:900px;bottom:0;width:420px;height:300px"></div>
+  <div class="berg" style="left:1250px;bottom:0;width:300px;height:420px;background:#c6e3ee"></div>
+  <div class="kicker">Semana 5 · Aulas 2 e 3</div>
+  <h1 style="max-width:980px">Quiz e programas completos</h1>
+  <p class="big">Primeiro um quiz de "o que aparece na tela?". Depois você junta tudo que aprendeu até agora em programas de verdade.</p>
+  <div class="floe"></div>
+  <div class="algo" data-pose="wave"></div>
+</section>
+
+<!-- 2 REGRAS -->
+<section class="slide hot" id="regras">
+  <div class="kicker">Como funciona o quiz</div>
+  <h2>Hoje o desafio é ser o computador</h2>
+  <div class="steps">
+    <div class="stp" data-at="1"><div class="n">1</div><div><h3>Lê o código linha por linha</h3><p>Igual o Algo faz: de cima para baixo, guardando os valores de cabeça ou no caderno.</p></div></div>
+    <div class="stp" data-at="2"><div class="n">2</div><div><h3>Escolhe a saída exata</h3><p>Cada espaço, ponto e casa decimal conta. Mostra a letra com os dedos no "já!".</p></div></div>
+    <div class="stp" data-at="3"><div class="n">3</div><div><h3>30 segundos por pergunta</h3><p>Errou? Olha a explicação com atenção, ela vale mais que o ponto.</p></div></div>
+  </div>
+  <div class="algo" data-pose="think" data-poses="0:think,3:happy" style="position:absolute;right:110px;bottom:70px;width:210px"></div>
+</section>
+
+<!-- 3 QUIZ -->
+<section class="slide" id="quiz5"></section>
+
+<!-- 4 PRÁTICA -->
+<section class="slide alt" id="pratica">
+  <div class="kicker">Agora é hora da prática</div>
+  <h2 style="max-width:1150px">Programas completos: pergunta, calcula e responde bonito</h2>
+  <p class="big" style="max-width:1050px" data-at="1">Antes de cada exercício, planeja no caderno: o que entra, que conta faz e qual frase vai aparecer no final. Depois o Algo mostra uma solução possível.</p>
+  <div class="algo" data-pose="think" data-poses="0:think,1:happy" style="position:absolute;right:110px;bottom:70px;width:200px"></div>
+</section>
+
+<!-- 5 TROCO (tracer) -->
+<section class="slide" id="troco">
+  <div class="kicker">Exemplo 1: o caixa da cantina</div>
+  <h2>Calculando o troco</h2>
+  <div class="tr-body">
+    <div class="code" data-code></div>
+    <div class="side">
+      <div class="panel"><h3>Memória</h3><div class="vars" data-vars></div></div>
+      <div class="panel" style="flex:1"><h3>Tela</h3><div class="term" data-term></div></div>
+    </div>
+  </div>
+  <div class="foot"><div class="narr" data-narr></div><div class="btns">
+    <button class="btn" data-act="back" aria-label="Passo anterior">‹</button>
+    <button class="btn main" data-act="next">Próximo passo</button>
+    <button class="btn" data-act="reset" aria-label="Recomeçar">↺</button></div></div>
+</section>
+
+<!-- 6 RESTAURANTE (tracer) -->
+<section class="slide alt" id="rest">
+  <div class="kicker">Exemplo 2: pizza com os amigos</div>
+  <h2>Conta com os 10% do garçom, dividida</h2>
+  <div class="tr-body">
+    <div class="code" data-code></div>
+    <div class="side">
+      <div class="panel"><h3>Memória</h3><div class="vars" data-vars></div></div>
+      <div class="panel" style="flex:1"><h3>Tela</h3><div class="term" data-term></div></div>
+    </div>
+  </div>
+  <div class="foot"><div class="narr" data-narr></div><div class="btns">
+    <button class="btn" data-act="back" aria-label="Passo anterior">‹</button>
+    <button class="btn main" data-act="next">Próximo passo</button>
+    <button class="btn" data-act="reset" aria-label="Recomeçar">↺</button></div></div>
+</section>
+
+<!-- 7 LAB -->
+<section class="slide" id="lab">
+  <div class="kicker">Agora no Colab de verdade</div>
+  <h2>Faz os seus e deixa a saída caprichada</h2>
+  <div class="lab2-grid">
+    <div class="nb" data-lab style="align-self:start;width:100%">
+      <div class="nb-tools"><span>+ Código</span><span>+ Texto</span><span style="margin-left:auto;background:none;color:var(--ink2)">Shift + Enter executa</span></div>
+      <div class="nb-body"><div class="cell-c"><button class="run" aria-label="Executar">▶</button>
+        <textarea class="lab-area" spellcheck="false" aria-label="Célula de código">nome = input("Seu nome: ")
+print(f"Bem-vindo, {nome}!")</textarea>
+        <div class="outp"></div></div></div>
+    </div>
+    <div class="chal">
+      <p class="small">Clica para testar aqui, depois faz no seu Colab:</p>
+      <div data-code='compra = float(input("Valor da compra: "))&#10;pago = float(input("Valor pago: "))&#10;troco = pago - compra&#10;print(f"Troco: R$ {troco:.2f}")'>1. Troco</div>
+      <div data-code='conta = float(input("Valor da conta: "))&#10;pessoas = int(input("Quantas pessoas? "))&#10;total = conta * 1.10&#10;cada = total / pessoas&#10;print(f"Total com 10%: R$ {total:.2f}")&#10;print(f"Cada um paga: R$ {cada:.2f}")'>2. Conta do restaurante</div>
+      <div data-code='reais = float(input("Quantos reais? "))&#10;cotacao = 5.40&#10;dolares = reais / cotacao&#10;print(f"R$ {reais:.2f} = US$ {dolares:.2f}")'>3. Conversor de reais para dólar</div>
+      <div data-code='nome = input("Nome: ")&#10;n1 = float(input("Nota 1: "))&#10;n2 = float(input("Nota 2: "))&#10;media = (n1 + n2) / 2&#10;print(f"{nome}, sua média é {media:.1f}")'>4. Boletim caprichado</div>
+    </div>
+  </div>
+  <div class="bubble lab-bub" style="right:250px;bottom:170px;opacity:0"></div>
+  <div class="algo lab-algo" data-pose="neutral" style="position:absolute;right:70px;bottom:40px;width:150px"></div>
+</section>
+
+<!-- 8 DESAFIO -->
+<section class="slide hot" id="desafio">
+  <div class="kicker">Terminou tudo? Desafio extra</div>
+  <h2 style="max-width:1150px">Planeja e programa sozinho</h2>
+  <div class="steps" style="max-width:1100px">
+    <div class="stp" data-at="1"><div class="n">1</div><div><h3>Combustível da viagem</h3><p>Pergunta a distância e quantos km o carro faz por litro. Mostra quantos litros vai gastar, com uma casa decimal.</p></div></div>
+    <div class="stp" data-at="2"><div class="n">2</div><div><h3>Desconto da loja</h3><p>Pergunta o preço e a porcentagem de desconto. Mostra o preço final em reais, com duas casas.</p></div></div>
+    <div class="stp" data-at="3"><div class="n">3</div><div><h3>Recibo bonitão</h3><p>Usa sep e end para montar um recibo com linhas de tracinhos.</p></div></div>
+  </div>
+  <div class="algo" data-pose="think" data-poses="0:think,3:happy" style="position:absolute;right:110px;bottom:70px;width:200px"></div>
+</section>
+
+<!-- 9 FIM -->
+<section class="slide cover" id="fim">
+  <div class="kicker">Pra fechar</div>
+  <h2 style="font-size:60px;max-width:960px">Hoje você fez programas completos, do começo ao fim, com saída de gente grande.</h2>
+  <p class="big" style="margin-top:30px;max-width:900px">Na próxima aula tem revisão rapidinha e depois a Tarefa da semana, lá na Sala do Futuro.</p>
+  <div class="floe"></div>
+  <div class="algo" data-pose="wave"></div>
+</section>

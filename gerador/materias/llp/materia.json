@@ -97,6 +97,26 @@
     "Revisão e Tarefa",
     "Caça ao erro e Tarefa na Sala do Futuro"
    ]
+  ],
+  "5": [
+   [
+    "s5a1",
+    "Aula 1",
+    "Deixando a resposta bonita",
+    "Do teletipo ao print, sep, end, f-string e arredondamento"
+   ],
+   [
+    "s5a2",
+    "Aulas 2 e 3",
+    "Quiz e programas completos",
+    "Troco, conta do restaurante e conversor de moedas"
+   ],
+   [
+    "s5a4",
+    "Aula 4",
+    "Revisão e Tarefa",
+    "Desafio do câmbio e Tarefa na Sala do Futuro"
+   ]
   ]
  }
 }

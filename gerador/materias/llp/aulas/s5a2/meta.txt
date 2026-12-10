@@ -1,0 +1,2 @@
+Semana 5, aulas 2 e 3: quiz e programas completos
+Quiz de prever exatamente o que o programa imprime, seguido de prática guiada pelo pinguim Algo com troco, conta do restaurante com gorjeta e conversor de moedas, e um laboratório de Python com input() que roda na própria página. Navega com setas como um deck de slides.
