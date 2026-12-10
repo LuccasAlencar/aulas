@@ -1,0 +1,2 @@
+Semana 8, aula 1: decisão composta com if e else
+Aula interativa sobre os primeiros diagramas de fluxo de Goldstine e von Neumann, o fluxograma de par ou ímpar, a anatomia do if/else, um tracer em que o pinguim Algo se divide para escolher um caminho conforme a nota, a comparação entre dois ifs e if/else e os erros mais comuns. Navega com setas como um deck de slides.

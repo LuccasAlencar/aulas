@@ -1,0 +1,2 @@
+Semana 8, aulas 2 e 3: quiz e programas de dois caminhos
+Quiz de qual mensagem o programa mostra com if/else, seguido de prática guiada pelo pinguim Algo: maior de dois números, senha certa ou errada, par ou ímpar e um laboratório de Python com input() que roda na própria página. Navega com setas como um deck de slides.

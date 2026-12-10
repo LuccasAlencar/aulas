@@ -274,4 +274,4 @@ function autoTrace(code,inputs,notes){const T=[];let prevOut=[];
 
 /* encolhe a fonte do código quando alguma linha é comprida demais para o quadro */
 setTimeout(()=>$$('.tr-body .code[data-code]').forEach(c=>{const n=Math.max(...$$('.ln',c).map(l=>l.textContent.length-String($('.no',l)?.textContent||'').length));
- const fs=Math.min(31,Math.floor(678/(n*0.6)));if(fs<31)c.style.fontSize=Math.max(20,fs)+'px'}),0);
+ const fs=Math.min(31,Math.floor(678/(n*0.6)));if(fs<31)c.style.fontSize=Math.max(20,fs)+'px';const nl=$$('.ln',c).length;if(nl>=8){c._lh=nl>=9?46:52;c.style.lineHeight=c._lh+'px'}}),0);

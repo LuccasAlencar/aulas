@@ -1,0 +1,139 @@
+<!-- 1 CAPA -->
+<section class="slide cover" id="capa">
+  <div class="berg" style="left:900px;bottom:0;width:420px;height:300px"></div>
+  <div class="berg" style="left:1250px;bottom:0;width:300px;height:420px;background:#c6e3ee"></div>
+  <div class="kicker">Semana 8 · Aula 1</div>
+  <h1 style="max-width:1000px">Dois caminhos: if e else</h1>
+  <p class="big">Semana passada o programa decidia se fazia uma coisa ou não. Hoje ele aprende a escolher entre <b>duas</b> coisas.</p>
+  <div class="floe"></div>
+  <div class="algo" data-pose="wave"></div>
+</section>
+
+<!-- 2 GANCHO -->
+<section class="slide hot" id="gancho">
+  <div class="kicker">Na catraca do metrô</div>
+  <h2 style="max-width:1150px;font-size:56px">Você encosta o cartão. Ou a catraca libera, ou ela bloqueia. Nunca fica parada sem responder.</h2>
+  <div class="g2" style="max-width:1100px;margin-top:10px">
+    <div class="kcard" data-at="1"><h3>SE tem saldo</h3><p>Luz verde, desconta a passagem e libera.</p></div>
+    <div class="kcard" data-at="2"><h3>SENÃO</h3><p>Luz vermelha e a mensagem "saldo insuficiente".</p></div>
+  </div>
+  <p class="big" data-at="3" style="margin-top:24px;max-width:1150px">Sempre acontece <b>um</b> dos dois caminhos, nunca os dois e nunca nenhum. Em Python, o "senão" se chama <b>else</b>.</p>
+  <div class="algo" data-pose="think" data-poses="0:think,3:happy" style="position:absolute;right:100px;bottom:50px;width:180px"></div>
+</section>
+
+<!-- 3 HISTÓRIA -->
+<section class="slide" id="historia">
+  <div class="kicker">De onde vem: 1947</div>
+  <h2>O primeiro desenho de um programa</h2>
+  <div class="tl-card" style="height:auto;grid-template-columns:560px 1fr">
+    <div class="tl-art" style="height:500px"><svg viewBox="0 0 560 500" aria-label="Folha antiga de papel com um diagrama de fluxo desenhado à mão, com uma bifurcação">
+      <rect width="560" height="500" fill="#e6f3f8"/>
+      <g transform="translate(70 30) rotate(-3)"><rect width="420" height="440" fill="#f7efdc" stroke="#c9b48a" stroke-width="3"/>
+        <g fill="none" stroke="#3b3024" stroke-width="3" stroke-linecap="round">
+          <rect x="150" y="30" width="120" height="50" rx="4"/><path d="M210 80 L210 120"/>
+          <path d="M210 120 L280 170 L210 220 L140 170Z"/>
+          <path d="M140 170 L70 170 L70 260"/><path d="M280 170 L350 170 L350 260"/>
+          <rect x="20" y="260" width="100" height="50" rx="4"/><rect x="300" y="260" width="100" height="50" rx="4"/>
+          <path d="M70 310 L70 360 L210 360 M350 310 L350 360 L210 360 L210 390"/><circle cx="210" cy="405" r="14"/></g>
+        <g font-family="JetBrains Mono" font-weight="700" font-size="18" fill="#3b3024" text-anchor="middle"><text x="210" y="62">x - a</text><text x="210" y="176">?</text><text x="90" y="160">+</text><text x="330" y="160">−</text><text x="70" y="292">I</text><text x="350" y="292">II</text></g>
+        <text x="210" y="430" font-family="Fredoka" font-size="16" fill="#8a7a5a" text-anchor="middle">Goldstine e von Neumann, 1947</text></g>
+    </svg></div>
+    <div class="tl-txt">
+      <div class="yr">Herman Goldstine e John von Neumann</div><h3>O caminho do "senão" nasceu no papel</h3>
+      <p>Lembra do von Neumann? Junto com o matemático Herman Goldstine, ele escreveu em 1947 um guia de como planejar programas para os novos computadores.</p>
+      <p style="margin-top:12px" data-at="1">Antes de programar, eles desenhavam um <b>diagrama de fluxo</b>, com caixinhas e setas. E quando o programa precisava decidir, o desenho se dividia em <b>dois caminhos</b>: um para cada resposta.</p>
+      <p class="why" data-at="2">Esses desenhos viraram os fluxogramas que você fez na semana 2. E aquela bifurcação, quase 80 anos depois, é exatamente o if e o else que você vai escrever hoje.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 4 FLUXO PAR/ÍMPAR -->
+<section class="slide alt" id="parimpar">
+  <div class="kicker">No fluxograma: os dois lados do losango</div>
+  <h2 style="margin-bottom:12px">Par ou ímpar?</h2>
+  <div class="fl-body">
+    <div class="flow" id="pi-flow"></div>
+    <div class="fl-side">
+      <div class="panel"><h3>Escolhe o número</h3><div class="toggle" id="pi-tg"><button class="btn sel" data-v="8">8</button><button class="btn" data-v="7">7</button></div></div>
+      <div class="narr" id="pi-narr"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 ANATOMIA -->
+<section class="slide" id="anatomia">
+  <div class="kicker">Anatomia de um if/else</div>
+  <h2>O else não tem pergunta</h2>
+  <div class="code" style="padding-left:40px;margin-bottom:24px;max-width:1100px"><div class="ln"><span class="no">1</span><span><span class="k">if</span> n % <span class="nm">2</span> == <span class="nm">0</span>:</span></div><div class="ln"><span class="no">2</span><span>    <span class="f">print</span>(<span class="s">"Par"</span>)</span></div><div class="ln"><span class="no">3</span><span><span class="k">else</span>:</span></div><div class="ln"><span class="no">4</span><span>    <span class="f">print</span>(<span class="s">"Ímpar"</span>)</span></div></div>
+  <div class="g3">
+    <div class="kcard" data-at="1"><h3>else sozinho</h3><p>Sem condição nenhuma. Ele significa "em todos os outros casos".</p></div>
+    <div class="kcard" data-at="2"><h3>alinhado com o if</h3><p>O else fica na mesma coluna do if, sem recuo. Eles são um par.</p></div>
+    <div class="kcard" data-at="3"><h3>também tem :</h3><p>E o bloco dele também é recuado, igualzinho ao do if.</p></div>
+  </div>
+</section>
+
+<!-- 6 TRACER NOTA -->
+<section class="slide alt" id="se">
+  <div class="kicker">Testa você: muda a nota</div>
+  <h2>O Algo se divide e escolhe um caminho</h2>
+  <div class="tr-body">
+    <div class="code" data-code></div>
+    <div class="side">
+      <div class="panel"><h3>Nota</h3><div class="slider"><input type="range" min="0" max="10" value="7" id="nota" aria-label="Nota"><output id="nota-o">7</output></div></div>
+      <div class="panel"><h3>Palpite da turma: o que aparece?</h3><div class="pred"><button class="btn" data-pred="1">Aprovado!</button><button class="btn" data-pred="0">Recuperação</button></div></div>
+      <div class="panel" style="flex:1"><h3>Tela</h3><div class="term" data-term></div></div>
+    </div>
+  </div>
+  <div class="foot"><div class="narr" data-narr></div><div class="btns">
+    <button class="btn" data-act="back" aria-label="Passo anterior">‹</button>
+    <button class="btn main" data-act="next">Próximo passo</button>
+    <button class="btn" data-act="reset" aria-label="Recomeçar">↺</button></div></div>
+</section>
+
+<!-- 7 DOIS IFS x ELSE -->
+<section class="slide" id="compara">
+  <div class="kicker">Por que não usar dois ifs?</div>
+  <h2>Os dois funcionam, mas um é mais esperto</h2>
+  <div class="g2" style="max-width:1400px">
+    <div class="panel"><h3>Com dois ifs</h3><div class="code" style="padding:20px 20px 20px 30px;font-size:25px;line-height:46px;box-shadow:none"><div class="ln"><span class="no">1</span><span><span class="k">if</span> senha == <span class="s">"peixe123"</span>:</span></div><div class="ln"><span class="no">2</span><span>    <span class="f">print</span>(<span class="s">"Bem-vindo!"</span>)</span></div><div class="ln"><span class="no">3</span><span><span class="k">if</span> senha != <span class="s">"peixe123"</span>:</span></div><div class="ln"><span class="no">4</span><span>    <span class="f">print</span>(<span class="s">"Senha errada"</span>)</span></div></div>
+      <p data-at="1" style="font-size:23px;color:var(--ink2);margin:12px 0 0">O Python faz <b>duas</b> perguntas, e você precisa escrever a condição ao contrário sem errar.</p></div>
+    <div class="panel" data-at="2"><h3>Com if/else</h3><div class="code" style="padding:20px 20px 20px 30px;font-size:25px;line-height:46px;box-shadow:none"><div class="ln"><span class="no">1</span><span><span class="k">if</span> senha == <span class="s">"peixe123"</span>:</span></div><div class="ln"><span class="no">2</span><span>    <span class="f">print</span>(<span class="s">"Bem-vindo!"</span>)</span></div><div class="ln"><span class="no">3</span><span><span class="k">else</span>:</span></div><div class="ln"><span class="no">4</span><span>    <span class="f">print</span>(<span class="s">"Senha errada"</span>)</span></div></div>
+      <p data-at="3" style="font-size:23px;color:var(--ink2);margin:12px 0 0">Uma pergunta só, e a garantia de que <b>exatamente um</b> dos caminhos vai rodar.</p></div>
+  </div>
+  <div class="algo" data-pose="think" data-poses="0:think,3:happy" style="position:absolute;right:60px;bottom:30px;width:130px"></div>
+</section>
+
+<!-- 8 TURMA INVENTA -->
+<section class="slide hot" id="senao">
+  <div class="kicker">Agora é a turma que inventa</div>
+  <h2>Completa com o "senão"</h2>
+  <div class="sortq" style="max-width:1400px">
+    <div class="sitem"><span style="flex:1">Se estiver chovendo, vou de ônibus...</span><span class="ans" data-r="1">senão, vou a pé</span></div>
+    <div class="sitem"><span style="flex:1">Se a idade for 16 ou mais, pode votar...</span><span class="ans" data-r="2">senão, ainda não pode</span></div>
+    <div class="sitem"><span style="flex:1">Se o saldo der para pagar, compra o lanche...</span><span class="ans" data-r="3">senão, mostra "saldo insuficiente"</span></div>
+    <div class="sitem"><span style="flex:1">Se o número for maior que o outro, mostra o primeiro...</span><span class="ans" data-r="4">senão, mostra o segundo</span></div>
+  </div>
+  <p class="big" data-at="5" style="margin-top:22px;max-width:1300px">Agora inventa um da sua vida e escreve em Python no caderno!</p>
+  <div class="algo" data-pose="think" data-poses="0:think,5:happy" style="position:absolute;right:90px;bottom:40px;width:150px"></div>
+</section>
+
+<!-- 9 ERROS -->
+<section class="slide" id="erros">
+  <div class="kicker">Os erros mais comuns com else</div>
+  <h2>Fica de olho nesses três</h2>
+  <div class="g3">
+    <div class="kcard"><h3>else com pergunta</h3><div class="ex">else nota &lt; 6:</div><p>O else não aceita condição. É só <b>else:</b> e pronto.</p></div>
+    <div class="kcard" data-at="1"><h3>else recuado</h3><div class="ex">if n &gt; 0:<br>    print("+")<br>    else:</div><p>O else precisa ficar alinhado com o if, senão vira SyntaxError.</p></div>
+    <div class="kcard" data-at="2"><h3>else sem if</h3><div class="ex">print("Oi")<br>else:</div><p>O else sempre vem logo depois do bloco de um if. Ele não existe sozinho.</p></div>
+  </div>
+  <div class="algo" data-pose="confused" data-poses="0:confused,2:happy" style="position:absolute;right:90px;bottom:40px;width:150px"></div>
+</section>
+
+<!-- 10 FIM -->
+<section class="slide cover" id="fim">
+  <div class="kicker">Pra fechar</div>
+  <h2 style="font-size:58px;max-width:980px">Com if e else, o programa sempre escolhe exatamente um dos dois caminhos. É a bifurcação que nasceu no papel, em 1947.</h2>
+  <p class="big" style="margin-top:30px;max-width:900px">Na próxima aula tem quiz de "qual mensagem aparece?" e depois a gente programa par ou ímpar, senha e o maior de dois números.</p>
+  <div class="floe"></div>
+  <div class="algo" data-pose="wave"></div>
+</section>

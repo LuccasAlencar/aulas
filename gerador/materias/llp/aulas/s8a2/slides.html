@@ -1,0 +1,116 @@
+<!-- 1 CAPA -->
+<section class="slide cover" id="capa">
+  <div class="berg" style="left:900px;bottom:0;width:420px;height:300px"></div>
+  <div class="berg" style="left:1250px;bottom:0;width:300px;height:420px;background:#c6e3ee"></div>
+  <div class="kicker">Semana 8 · Aulas 2 e 3</div>
+  <h1 style="max-width:980px">Quiz e programas de dois caminhos</h1>
+  <p class="big">Primeiro um quiz de "qual mensagem aparece?". Depois você programa par ou ímpar, senha e o maior de dois números.</p>
+  <div class="floe"></div>
+  <div class="algo" data-pose="wave"></div>
+</section>
+
+<!-- 2 REGRAS -->
+<section class="slide hot" id="regras">
+  <div class="kicker">Como funciona o quiz</div>
+  <h2>Um caminho só, sempre</h2>
+  <div class="steps">
+    <div class="stp" data-at="1"><div class="n">1</div><div><h3>Resolve a condição do if</h3><p>True? Vai pelo bloco do if. False? Vai pelo bloco do else.</p></div></div>
+    <div class="stp" data-at="2"><div class="n">2</div><div><h3>Não esquece das linhas de fora</h3><p>O que está depois, sem recuo, roda nos dois casos.</p></div></div>
+    <div class="stp" data-at="3"><div class="n">3</div><div><h3>Resposta com os dedos, no "já!"</h3><p>30 segundos por pergunta.</p></div></div>
+  </div>
+  <div class="algo" data-pose="think" data-poses="0:think,3:happy" style="position:absolute;right:110px;bottom:70px;width:210px"></div>
+</section>
+
+<!-- 3 QUIZ -->
+<section class="slide" id="quiz8"></section>
+
+<!-- 4 PRÁTICA -->
+<section class="slide alt" id="pratica">
+  <div class="kicker">Agora é hora da prática</div>
+  <h2 style="max-width:1150px">Para cada programa, pensa nos dois lados</h2>
+  <p class="big" style="max-width:1050px" data-at="1">Antes de escrever, completa a frase no caderno: "<b>se</b> ______, o programa mostra ______; <b>senão</b>, mostra ______". Depois é só traduzir.</p>
+  <div class="algo" data-pose="think" data-poses="0:think,1:happy" style="position:absolute;right:110px;bottom:70px;width:200px"></div>
+</section>
+
+<!-- 5 MAIOR (tracer) -->
+<section class="slide" id="maior">
+  <div class="kicker">Exemplo resolvido: o maior de dois números</div>
+  <h2>Quem ganha a disputa?</h2>
+  <div class="tr-body">
+    <div class="code" data-code></div>
+    <div class="side">
+      <div class="panel"><h3>Memória</h3><div class="vars" data-vars></div></div>
+      <div class="panel" style="flex:1"><h3>Tela</h3><div class="term" data-term></div></div>
+    </div>
+  </div>
+  <div class="foot"><div class="narr" data-narr></div><div class="btns">
+    <button class="btn" data-act="back" aria-label="Passo anterior">‹</button>
+    <button class="btn main" data-act="next">Próximo passo</button>
+    <button class="btn" data-act="reset" aria-label="Recomeçar">↺</button></div></div>
+</section>
+
+<!-- 6 SENHA (tracer) -->
+<section class="slide alt" id="senha">
+  <div class="kicker">Exemplo 2: senha certa ou errada</div>
+  <h2>O cofre do Algo</h2>
+  <div class="tr-body">
+    <div class="code" data-code></div>
+    <div class="side">
+      <div class="panel"><h3>Memória</h3><div class="vars" data-vars></div></div>
+      <div class="panel" style="flex:1"><h3>Tela</h3><div class="term" data-term></div></div>
+    </div>
+  </div>
+  <div class="foot"><div class="narr" data-narr></div><div class="btns">
+    <button class="btn" data-act="back" aria-label="Passo anterior">‹</button>
+    <button class="btn main" data-act="next">Próximo passo</button>
+    <button class="btn" data-act="reset" aria-label="Recomeçar">↺</button></div></div>
+</section>
+
+<!-- 7 LAB -->
+<section class="slide" id="lab">
+  <div class="kicker">Agora no Colab de verdade</div>
+  <h2>Testa cada programa pelos dois caminhos</h2>
+  <div class="lab2-grid">
+    <div class="nb" data-lab style="align-self:start;width:100%">
+      <div class="nb-tools"><span>+ Código</span><span>+ Texto</span><span style="margin-left:auto;background:none;color:var(--ink2)">Shift + Enter executa · Tab recua</span></div>
+      <div class="nb-body"><div class="cell-c"><button class="run" aria-label="Executar">▶</button>
+        <textarea class="lab-area" spellcheck="false" aria-label="Célula de código">n = int(input("Um número: "))
+if n % 2 == 0:
+    print("Par")
+else:
+    print("Ímpar")</textarea>
+        <div class="outp"></div></div></div>
+    </div>
+    <div class="chal">
+      <p class="small">Clica para testar aqui, depois faz no seu Colab:</p>
+      <div data-code='nota = float(input("Média final: "))&#10;if nota >= 6:&#10;    print("Aprovado!")&#10;else:&#10;    print("Reprovado. Bora pra recuperação!")'>1. Aprovado ou reprovado</div>
+      <div data-code='a = int(input("Primeiro: "))&#10;b = int(input("Segundo: "))&#10;if a > b:&#10;    print(f"O maior é {a}")&#10;else:&#10;    print(f"O maior é {b}")'>2. Maior de dois números</div>
+      <div data-code='senha = input("Senha: ")&#10;if senha == "peixe123":&#10;    print("Cofre aberto!")&#10;else:&#10;    print("Senha errada")'>3. Senha certa ou errada</div>
+      <div data-code='idade = int(input("Idade: "))&#10;if idade >= 16:&#10;    print("Já pode votar")&#10;else:&#10;    faltam = 16 - idade&#10;    print(f"Faltam {faltam} anos para votar")'>4. Quanto falta para votar</div>
+      <div data-code='n = int(input("Número: "))&#10;if n > 0:&#10;    print("Positivo")&#10;    else:&#10;    print("Não é positivo")'>5. Caça ao erro</div>
+    </div>
+  </div>
+  <div class="bubble lab-bub" style="right:250px;bottom:150px;opacity:0"></div>
+  <div class="algo lab-algo" data-pose="neutral" style="position:absolute;right:70px;bottom:40px;width:150px"></div>
+</section>
+
+<!-- 8 DESAFIO -->
+<section class="slide hot" id="desafio">
+  <div class="kicker">Terminou tudo? Desafio extra</div>
+  <h2 style="max-width:1150px">Programas de dois caminhos, nível hard</h2>
+  <div class="steps" style="max-width:1100px">
+    <div class="stp" data-at="1"><div class="n">1</div><div><h3>Frete grátis</h3><p>Compras acima de R$ 150 têm frete grátis. Senão, soma R$ 20 de frete e mostra o total.</p></div></div>
+    <div class="stp" data-at="2"><div class="n">2</div><div><h3>Ano bissexto (versão simples)</h3><p>Se o ano for divisível por 4, mostra "bissexto". Senão, "ano comum".</p></div></div>
+    <div class="stp" data-at="3"><div class="n">3</div><div><h3>Meia-entrada</h3><p>Pergunta a idade e se é estudante. Se for menor de 18 OU estudante, paga metade. Senão, paga inteira.</p></div></div>
+  </div>
+  <div class="algo" data-pose="think" data-poses="0:think,3:happy" style="position:absolute;right:110px;bottom:70px;width:200px"></div>
+</section>
+
+<!-- 9 FIM -->
+<section class="slide cover" id="fim">
+  <div class="kicker">Pra fechar</div>
+  <h2 style="font-size:60px;max-width:960px">Hoje os seus programas sempre tinham uma resposta, para qualquer valor que a pessoa digitasse.</h2>
+  <p class="big" style="margin-top:30px;max-width:900px">Na próxima aula tem revisão rapidinha e depois a Tarefa da semana, lá na Sala do Futuro.</p>
+  <div class="floe"></div>
+  <div class="algo" data-pose="wave"></div>
+</section>
