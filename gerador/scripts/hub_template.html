@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aulas de LLP com o Algo</title>
+<meta name="claude:search" content="Site com todas as aulas de Lógica e Linguagem de Programação do ano, organizadas por bimestre e semana, guiadas pelo mascote Algo, um pinguim. Cada semana mostra o tema, as datas e as quatro aulas; as que já estão prontas abrem como apresentações interativas. Funciona como um índice ou plano de curso navegável.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: o mural da sala do professor, animado mas organizado.
+IDEA: um mapa de expedição polar: o ano é uma trilha de semanas que o Algo percorre.
+PICTURE: o Algo acenando sobre o bloco de gelo, ao lado do título.
+COLOUR and TYPE: gelo, tinta, laranja do bico e verde-água do cachecol; Fredoka e Nunito.
+LAYOUT: faixa de abertura, filtros por bimestre, e uma lista de semanas com as aulas como cartões.
+*/
+:root{--ice:#e6f3f8;--ice2:#cfe8f1;--ink:#0d2a44;--ink2:#3c5a74;--orange:#ff8a2a;--orange2:#ffb26b;--teal:#17a398;--pink:#ff9fb3;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--ice);color:var(--ink);font:500 17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;font-weight:600;line-height:1.05;margin:0;text-wrap:balance}
+/*ALGOCSS*/
+.hero{background:var(--ice2);padding:clamp(28px,5vw,64px) max(5vw,16px) 0;position:relative;overflow:hidden}
+.hero-in{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:24px;align-items:end}
+.kick{font:600 18px Fredoka;color:var(--teal);margin-bottom:10px}
+.hero h1{font-size:clamp(34px,5.4vw,60px)}
+.hero p{font-size:19px;color:var(--ink2);max-width:640px;margin:16px 0 0}
+.stats{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0 clamp(28px,4vw,48px)}
+.stat{background:#fff;border-radius:16px;padding:10px 16px;font-weight:800}.stat b{font:700 26px Fredoka;color:var(--orange);margin-right:6px}
+.pic{position:relative;height:300px}
+.pic .floe{position:absolute;left:10px;right:10px;bottom:-30px;height:110px;background:#fff;border-radius:50%;box-shadow:0 18px 0 #a9d3e3}
+.pic .algo{position:absolute;left:50%;bottom:40px;width:190px;margin-left:-95px}
+.bar{position:sticky;top:0;z-index:5;background:var(--ice);border-bottom:2px solid var(--ice2)}
+.chips{max-width:1240px;margin:0 auto;padding:12px max(5vw,16px);display:flex;gap:8px;overflow-x:auto}
+.chip{flex:none;font:700 16px Nunito;border:2px solid var(--ink);background:#fff;color:var(--ink);border-radius:999px;padding:0 16px;min-height:44px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:#fff}
+.chip:focus-visible,.card:focus-visible{outline:4px solid var(--teal);outline-offset:2px}
+main{max-width:1240px;margin:0 auto;padding:24px max(5vw,16px) 64px}
+.bim{margin-top:28px}.bim h2{font-size:30px;margin-bottom:6px}.bim .sub{color:var(--ink2);margin:0 0 14px}
+.week{background:#fff;border-radius:22px;padding:18px 20px;margin-bottom:14px;display:grid;grid-template-columns:150px minmax(0,1fr);gap:18px}
+.week.soon{background:rgba(255,255,255,.55)}
+.wn{font:700 22px Fredoka}.wd{color:var(--ink2);font-size:15px;white-space:nowrap}
+.wk-k{display:inline-block;margin-top:6px;font:700 12px Nunito;letter-spacing:.02em;background:var(--ice);border-radius:999px;padding:2px 10px;color:var(--ink2)}
+.wt{font:600 21px Fredoka;margin-bottom:10px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.card{display:block;text-decoration:none;color:var(--ink);background:var(--ice);border-radius:16px;padding:12px 14px;border:3px solid transparent;transition:border-color .15s,transform .15s}
+.card:hover{border-color:var(--orange);transform:translateY(-2px)}
+.card .l{font:700 13px Nunito;color:var(--teal)}.card h3{font-size:19px;margin:3px 0 4px}.card p{margin:0;font-size:14px;color:var(--ink2);line-height:1.4}
+.soonmsg{color:var(--ink2);font-size:15px}
+footer{text-align:center;color:var(--ink2);font-size:14px;padding:0 16px 40px}
+@media(max-width:760px){.hero-in{grid-template-columns:1fr}.pic{height:230px;order:-1}.pic .floe{bottom:10px;height:70px;box-shadow:0 12px 0 #a9d3e3}.pic .algo{width:140px;margin-left:-70px;bottom:44px}.week{grid-template-columns:1fr;gap:8px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="hero-in">
+  <div>
+    <div class="kick">Lógica e Linguagem de Programação · 2027</div>
+    <h1>As aulas do ano, com o Algo de guia</h1>
+    <p>Escolhe a semana e abre a aula. Cada uma é uma apresentação interativa: use as setas do teclado para avançar e o botão "Aulas" para voltar para cá.</p>
+    <div class="stats"><span class="stat"><b>{{READY}}</b>aulas prontas</span><span class="stat"><b>45</b>semanas no ano</span><span class="stat"><b>4</b>bimestres</span></div>
+  </div>
+  <div class="pic"><div class="floe"></div><div class="algo" data-pose="wave"><!--ALGO--></div></div>
+</div></header>
+<nav class="bar" aria-label="Filtrar por bimestre"><div class="chips" id="chips"></div></nav>
+<main id="list"></main>
+<footer>Aulas em construção: as próximas semanas aparecem aqui assim que ficarem prontas.</footer>
+<script>
+{
+const W=/*DATA*/;
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const BN={1:'1º bimestre',2:'2º bimestre',3:'3º bimestre',4:'4º bimestre'};
+const BS={1:'Pensar como programador: algoritmos, variáveis e decisões',2:'Repetir sem cansar: laços, listas e funções',3:'Código caprichado: funções, textos e arquivos',4:'O seu próprio sistema: o projeto do ano'};
+const chips=document.getElementById('chips'),list=document.getElementById('list');
+let f='prontas';try{f=localStorage.getItem('llp-filtro')||'prontas'}catch(e){}
+const opts=[['prontas','Aulas prontas'],['todas','Ano todo'],['1',BN[1]],['2',BN[2]],['3',BN[3]],['4',BN[4]]];
+function draw(){
+  chips.innerHTML=opts.map(([k,t])=>'<button class="chip" data-k="'+k+'" aria-pressed="'+(k===f)+'">'+esc(t)+'</button>').join('');
+  const ws=W.filter(w=>f==='todas'||(f==='prontas'?w.a.length:String(w.b)===f));
+  let html='',lastB=0;
+  for(const w of ws){
+    if(w.b!==lastB){if(lastB)html+='</section>';html+='<section class="bim"><h2>'+BN[w.b]+'</h2><p class="sub">'+esc(BS[w.b])+'</p>';lastB=w.b}
+    html+='<article class="week'+(w.a.length?'':' soon')+'"><div><div class="wn">Semana '+w.n+'</div><div class="wd">'+esc(w.d)+'</div><span class="wk-k">'+esc(w.k)+'</span></div><div><div class="wt">'+esc(w.t)+'</div>'+
+      (w.a.length?'<div class="cards">'+w.a.map(a=>'<a class="card" href="aulas/'+esc(a.f)+'.html"><div class="l">'+esc(a.l)+'</div><h3>'+esc(a.t)+'</h3><p>'+esc(a.s)+'</p></a>').join('')+'</div>':'<div class="soonmsg">Em breve</div>')+'</div></article>';
+  }
+  list.innerHTML=html+(lastB?'</section>':'');
+}
+chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;f=b.dataset.k;try{localStorage.setItem('llp-filtro',f)}catch(x){}draw()});
+draw();
+}
+</script>
+</body>
+</html>

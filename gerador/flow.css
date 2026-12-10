@@ -1,0 +1,22 @@
+/* ---------- fluxograma ---------- */
+.flow{position:relative}.flow svg{display:block;overflow:visible}
+.flow .walker{position:absolute;left:0;top:0;width:80px;transition:transform .65s cubic-bezier(.45,0,.3,1)}
+.fnode{transition:filter .3s}.fnode.cur{filter:drop-shadow(0 0 0 #ff8a2a) drop-shadow(0 0 10px rgba(255,138,42,.9))}
+.fl-body{display:grid;grid-template-columns:1000px 1fr;gap:28px;flex:1;min-height:0}
+.fl-side{display:flex;flex-direction:column;gap:18px}
+.fl-side .narr{flex:1;font-size:27px}
+.toggle{display:flex;gap:10px;flex-wrap:wrap}.toggle .btn.sel{background:var(--ink);color:#fff}
+.shapes{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.shape{background:#fff;border-radius:24px;padding:20px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px}
+.shape svg{width:200px;height:110px}.shape h3{font-size:30px}.shape p{font-size:21px;color:var(--ink2)}
+.order-g{display:grid;grid-template-columns:1fr 1fr;gap:36px;max-width:1220px}
+.pool,.mine{display:flex;flex-direction:column;gap:10px;min-height:420px;background:rgba(255,255,255,.5);border-radius:22px;padding:16px}
+.pool h3,.mine h3{font-size:24px;color:var(--ink2);font-family:Nunito;font-weight:800}
+.chipbtn{font:600 25px Nunito;text-align:left;background:#fff;border:3px solid var(--ink);border-radius:16px;padding:10px 16px;cursor:pointer;color:var(--ink)}
+.chipbtn.used{opacity:.3;pointer-events:none}.mine .chipbtn{border-color:var(--teal)}
+.mine .chipbtn.bad{border-color:#c0392b;background:#ffd0c4}.mine .chipbtn.good{background:#bdf0e0}
+.timer-big{font:700 220px/1 JetBrains Mono;letter-spacing:-4px;margin-top:20px}
+.timer-big.low{color:var(--orange)}
+.checklist{display:flex;flex-direction:column;gap:14px;max-width:1080px}
+.checklist label{display:flex;gap:18px;align-items:center;background:#fff;border-radius:18px;padding:14px 22px;font-size:27px;cursor:pointer}
+.checklist input{width:32px;height:32px;accent-color:var(--teal)}

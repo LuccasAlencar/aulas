@@ -1,0 +1,2 @@
+Semana 1, aula 3: primeiro código no Colab
+Apresentação de aula interativa sobre o Google Colab para iniciantes em Python, guiada pelo mascote Algo, um pinguim. Mostra como criar um caderno, as partes da tela, o comando print executado linha a linha, um laboratório onde a turma digita e roda código com reações do pinguim, e uma caça a erros comuns. Navega com setas como um deck de slides.

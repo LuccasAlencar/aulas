@@ -1,0 +1,2 @@
+Semana 2, aulas 2 e 3: disputa e prática
+Aula com disputa entre dois times sobre algoritmos e símbolos de fluxograma, com placar e cronômetro, seguida de prática: fluxogramas com decisão que o pinguim Algo percorre, a passagem de fluxograma para print() e um laboratório de código. Navega com setas como um deck de slides.

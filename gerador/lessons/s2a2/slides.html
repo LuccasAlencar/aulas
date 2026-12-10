@@ -1,0 +1,106 @@
+
+<!-- 1 CAPA -->
+<section class="slide cover" id="capa">
+  <div class="berg" style="left:900px;bottom:0;width:420px;height:300px"></div>
+  <div class="berg" style="left:1250px;bottom:0;width:300px;height:420px;background:#c6e3ee"></div>
+  <div class="kicker">Semana 2 · Aulas 2 e 3</div>
+  <h1 style="max-width:980px">Disputa e mão na massa</h1>
+  <p class="big">Primeiro, uma disputa entre times para ver quem manja de algoritmo. Depois, a gente desenha fluxogramas e transforma um deles em código.</p>
+  <div class="floe"></div>
+  <div class="algo" data-pose="wave"></div>
+</section>
+
+<!-- 2 REGRAS -->
+<section class="slide hot" id="regras">
+  <div class="kicker">Como funciona a disputa</div>
+  <h2>Divide a sala em dois times</h2>
+  <div class="steps">
+    <div class="stp" data-at="1"><div class="n">1</div><div><h3>Cada time escolhe um nome</h3><p>Quanto mais criativo, melhor. O placar fica no canto da tela.</p></div></div>
+    <div class="stp" data-at="2"><div class="n">2</div><div><h3>O time combina e responde junto</h3><p>Vocês têm 30 segundos. Quando o tempo acabar, o professor marca a letra que o time escolheu.</p></div></div>
+    <div class="stp" data-at="3"><div class="n">3</div><div><h3>Acertou, ganha ponto</h3><p>Os times vão alternando, e se um errar, o outro pode roubar o ponto.</p></div></div>
+  </div>
+  <div class="algo" data-pose="happy" style="position:absolute;right:110px;bottom:70px;width:210px"></div>
+</section>
+
+<!-- 3 DISPUTA -->
+<section class="slide" id="disputa"></section>
+
+<!-- 4 PRÁTICA: ABERTURA -->
+<section class="slide alt" id="pratica">
+  <div class="kicker">Agora é hora da prática</div>
+  <h2 style="max-width:1100px">Pega o caderno: a gente vai desenhar fluxogramas cada vez mais caprichados</h2>
+  <p class="big" style="max-width:1050px" data-at="1">Primeiro você tenta sozinho ou em dupla. Depois, o Algo mostra uma resposta possível, e a gente compara. Repara que pode existir mais de um fluxograma certo!</p>
+  <div class="algo" id="pratica-algo" data-pose="think" style="position:absolute;right:110px;bottom:70px;width:200px"></div>
+</section>
+
+<!-- 5 EXERCÍCIO 1 -->
+<section class="slide" id="rua">
+  <div class="kicker">Exercício 1</div>
+  <h2 style="margin-bottom:16px">Atravessar a rua no semáforo de pedestres</h2>
+  <div class="fl-body">
+    <div class="flow" id="rua-flow" data-at="1"></div>
+    <div class="fl-side">
+      <div class="panel"><h3>Desafio</h3><p style="font-size:25px">Desenha o fluxograma de alguém que chega na faixa e quer atravessar. Ele precisa ter <b>pelo menos uma decisão</b>.</p></div>
+      <div class="narr" id="rua-narr"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 EXERCÍCIO 2 -->
+<section class="slide alt" id="lanche">
+  <div class="kicker">Exercício 2, nível hard</div>
+  <h2>Comprar um lanche na cantina</h2>
+  <div class="steps" style="max-width:1100px">
+    <div class="stp"><div class="n">1</div><div><h3>Precisa ter duas decisões</h3><p>Por exemplo: "tenho dinheiro suficiente?" e "o lanche que eu quero ainda tem?".</p></div></div>
+    <div class="stp" data-at="1"><div class="n">2</div><div><h3>E se a resposta for não?</h3><p>Pensa no que acontece em cada caminho: escolher outro lanche? Voltar para a sala?</p></div></div>
+    <div class="stp" data-at="2"><div class="n">3</div><div><h3>Troca com o colega do lado</h3><p>Ele vai ler o seu fluxograma bem ao pé da letra, igual o Algo faria. Se travar, falta passo.</p></div></div>
+  </div>
+  <div class="algo" id="lanche-algo" data-pose="think" style="position:absolute;right:110px;bottom:70px;width:190px"></div>
+</section>
+
+<!-- 7 DO FLUXOGRAMA AO CÓDIGO -->
+<section class="slide" id="f2c">
+  <div class="kicker">E agora, a ponte para o código</div>
+  <h2 style="margin-bottom:16px">Cada bloco de saída vira um print()</h2>
+  <div class="fl-body" style="grid-template-columns:560px 1fr">
+    <div class="flow" id="f2c-flow"></div>
+    <div class="fl-side">
+      <div class="code" data-code style="padding-left:24px;flex:none"></div>
+      <div class="panel"><h3>Saída</h3><div class="term" id="f2c-term"></div></div>
+      <div class="narr" id="f2c-narr"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 LAB -->
+<section class="slide alt" id="lab">
+  <div class="kicker">Agora no Colab de verdade</div>
+  <h2>Transforma o seu fluxograma em código</h2>
+  <div style="display:grid;grid-template-columns:900px 1fr;gap:36px;flex:1;min-height:0">
+    <div class="nb" style="align-self:start;width:100%">
+      <div class="nb-tools"><span>+ Código</span><span>+ Texto</span><span style="margin-left:auto;background:none;color:var(--ink2)">Shift + Enter executa</span></div>
+      <div class="nb-body"><div class="cell-c"><button class="run" id="lab-run" aria-label="Executar">▶</button>
+        <textarea class="lab-area" id="lab-code" spellcheck="false" aria-label="Célula de código">print("Acordar")
+print("Escovar os dentes")
+print("Tomar café")</textarea>
+        <div class="outp" id="lab-out"></div></div></div>
+    </div>
+    <div class="chal" id="chal">
+      <p class="small">Testa aqui e depois faz no seu Colab:</p>
+      <div data-code='print("Início")&#10;print("Acordar")&#10;print("...")&#10;print("Fim")'>1. A sua rotina da manhã, com início e fim</div>
+      <div data-code='print("Chegar na faixa")&#10;print("Esperar o boneco verde")&#10;print("Atravessar")'>2. O fluxograma da rua, sem a decisão</div>
+      <div data-code='print("Passo 1: ferver a água")&#10;print("Passo 2: ...")'>3. O miojo da aula passada, numerado</div>
+    </div>
+  </div>
+  <div class="bubble" id="lab-bub" style="right:280px;bottom:150px;opacity:0"></div>
+  <div class="algo" id="lab-algo" data-pose="neutral" style="position:absolute;right:90px;bottom:50px;width:170px"></div>
+</section>
+
+<!-- 9 FIM -->
+<section class="slide cover" id="fim">
+  <div class="kicker">Pra fechar</div>
+  <h2 style="font-size:60px;max-width:960px">Hoje você desenhou fluxogramas com decisões e viu que um fluxograma simples vira código rapidinho.</h2>
+  <p class="big" style="margin-top:30px;max-width:900px">Na próxima aula tem uma revisão rapidinha e depois a Tarefa da semana, lá na Sala do Futuro.</p>
+  <div class="floe"></div>
+  <div class="algo" data-pose="wave"></div>
+</section>

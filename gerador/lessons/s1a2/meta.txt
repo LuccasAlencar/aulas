@@ -1,0 +1,2 @@
+Semana 1, aula 2: do ábaco ao celular
+Aula interativa sobre a história do computador, do ábaco ao smartphone, guiada pelo pinguim Algo numa linha do tempo ilustrada. Mostra Ada Lovelace, o ENIAC comparado ao celular, CPU, RAM e armazenamento como uma cozinha, uma encenação para a turma e um quiz. Navega com setas como um deck de slides.

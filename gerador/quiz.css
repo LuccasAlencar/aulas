@@ -1,0 +1,18 @@
+/* ---------- quiz engine ---------- */
+.qz-top{display:flex;align-items:center;gap:18px;margin-bottom:14px}
+.qz-n{font:600 26px Fredoka;color:var(--teal)}
+.qz-timer{margin-left:auto;font:700 34px JetBrains Mono;background:#fff;border-radius:999px;padding:4px 22px;min-width:120px;text-align:center}
+.qz-timer.low{background:var(--orange)}
+.qz-q{font:600 50px/1.15 Fredoka;max-width:1150px;text-wrap:balance}
+.qz-code{font:500 30px/1.5 "JetBrains Mono",monospace;background:#fff;border-radius:18px;padding:12px 22px;margin-top:16px;white-space:pre;width:max-content;font-variant-ligatures:none}
+.qz-opts{display:grid;grid-template-columns:repeat(2,minmax(0,560px));gap:18px;margin-top:26px}
+.qz-opt{display:flex;align-items:center;gap:18px;text-align:left;font:600 30px Fredoka;color:var(--ink);background:#fff;border:4px solid var(--ink);border-radius:22px;padding:16px 20px;cursor:pointer;box-shadow:0 7px 0 var(--ink)}
+.qz-opt .l{flex:none;width:48px;height:48px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:26px}
+.qz-opt.ok{background:#bdf0e0}.qz-opt.no{background:#ffd0c4}.qz-opt.fade{opacity:.4}
+.qz-why{margin-top:22px;font-size:28px;max-width:1150px;background:#fff;border-left:8px solid var(--teal);border-radius:14px;padding:14px 22px;opacity:0;transition:opacity .4s}
+.qz-why.on{opacity:1}
+.qz .algo{position:absolute;right:90px;bottom:60px;width:170px}
+.score{position:absolute;left:88px;bottom:56px;display:flex;gap:14px}
+.team{background:#fff;border-radius:20px;padding:8px 14px;display:flex;align-items:center;gap:10px;font:600 24px Fredoka}
+.team b{font:700 36px Fredoka;min-width:40px;text-align:center}.team:first-child b{color:var(--orange)}.team:last-child b{color:var(--teal)}
+.team button{width:40px;height:40px;border-radius:50%;border:3px solid var(--ink);background:#fff;font:700 22px Nunito;cursor:pointer;color:var(--ink)}

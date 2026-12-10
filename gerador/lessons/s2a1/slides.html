@@ -1,0 +1,122 @@
+
+<!-- 1 CAPA -->
+<section class="slide cover" id="capa">
+  <div class="berg" style="left:900px;bottom:0;width:420px;height:300px"></div>
+  <div class="berg" style="left:1250px;bottom:0;width:300px;height:420px;background:#c6e3ee"></div>
+  <div class="kicker">Semana 2 · Aula 1</div>
+  <h1 style="max-width:980px">Afinal, o que é um algoritmo?</h1>
+  <p class="big">Hoje você descobre que já usa algoritmos o dia inteiro, de onde veio essa palavra e como desenhar um.</p>
+  <div class="floe"></div>
+  <div class="algo" data-pose="wave"></div>
+</section>
+
+<!-- 2 GANCHO -->
+<section class="slide hot" id="gancho">
+  <div class="kicker">Lembra da semana passada?</div>
+  <h2 style="max-width:1050px;font-size:58px">O Algo travou quando a gente pediu só "escova os dentes".</h2>
+  <p class="big" style="max-width:1000px" data-at="1">Ele só conseguiu quando a gente explicou tudo, passo a passo, na ordem certa.</p>
+  <p class="big" style="max-width:1000px;margin-top:22px" data-at="2">Essa lista de passos tem um nome, e hoje a gente vai entender direitinho o que ele significa: <b>algoritmo</b>.</p>
+  <div class="algo" id="gancho-algo" data-pose="confused" style="position:absolute;right:110px;bottom:70px;width:220px"></div>
+</section>
+
+<!-- 3 ORIGEM -->
+<section class="slide" id="origem">
+  <div class="kicker">De onde vem essa palavra?</div>
+  <h2>Bagdá, mais de mil anos atrás</h2>
+  <div class="tl-card" style="height:auto">
+    <div class="tl-art" style="height:420px"><svg viewBox="0 0 400 300" aria-label="Livro aberto com números"><rect width="400" height="300" fill="#0d2a44"/><circle cx="330" cy="60" r="26" fill="#ffd56b"/><circle cx="342" cy="52" r="24" fill="#0d2a44"/><g fill="#fff" opacity=".7"><circle cx="60" cy="40" r="2"/><circle cx="120" cy="70" r="1.5"/><circle cx="220" cy="30" r="2"/><circle cx="270" cy="95" r="1.5"/><circle cx="40" cy="110" r="1.5"/></g><path d="M60 250 Q130 215 200 240 Q270 215 340 250 L340 140 Q270 105 200 130 Q130 105 60 140Z" fill="#f7efdc"/><path d="M200 130 L200 240" stroke="#c9b48a" stroke-width="3"/><text x="130" y="185" font-family="JetBrains Mono" font-size="26" font-weight="700" fill="#0d2a44" text-anchor="middle">1 2 3</text><text x="130" y="215" font-family="JetBrains Mono" font-size="26" font-weight="700" fill="#0d2a44" text-anchor="middle">4 5 6</text><text x="270" y="185" font-family="JetBrains Mono" font-size="26" font-weight="700" fill="#ff8a2a" text-anchor="middle">7 8 9</text><text x="270" y="215" font-family="JetBrains Mono" font-size="26" font-weight="700" fill="#ff8a2a" text-anchor="middle">0</text></svg></div>
+    <div class="tl-txt">
+      <div class="yr">século IX</div><h3>al-Khwarizmi</h3>
+      <p>Na Casa da Sabedoria, em Bagdá, um matemático chamado al-Khwarizmi escreveu um livro ensinando a fazer contas com os algarismos que vieram da Índia, aqueles mesmos 0 a 9 que você usa hoje.</p>
+      <p style="margin-top:12px" data-at="1">Séculos depois, o livro foi traduzido para o latim com o título <i>Algoritmi de numero Indorum</i>. "Algoritmi" era o nome dele escrito em latim, e daí nasceu a palavra <b>algoritmo</b>.</p>
+      <p class="why" data-at="2">Curiosidade: a palavra "álgebra" também veio de um livro dele, o <i>al-jabr</i>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 4 ANTES DO COMPUTADOR -->
+<section class="slide alt" id="antes">
+  <div class="kicker">Algoritmos já existiam muito antes do computador</div>
+  <h2>Repara: você vive cercado deles</h2>
+  <div class="week">
+    <div class="wk"><div class="wn">Na cozinha</div><h3>Receita de bolo</h3><p>Ingredientes, depois o modo de fazer, passo a passo. Pula um passo e o bolo sola.</p></div>
+    <div class="wk" data-at="1"><div class="wn">Na fábrica</div><h3>Tear de Jacquard</h3><p>Lembra dele? Os cartões furados diziam ao tear o que fazer, em ordem.</p></div>
+    <div class="wk" data-at="2"><div class="wn">No caminho</div><h3>Rota do GPS</h3><p>"Siga 200 metros, vire à direita." Cada instrução é um passo do algoritmo.</p></div>
+    <div class="wk" data-at="3"><div class="wn">Na escola</div><h3>Conta armada</h3><p>Aquela divisão com chave que você aprendeu é um algoritmo, que você executa na mão.</p></div>
+  </div>
+  <p class="big" data-at="4" style="margin-top:30px;max-width:1150px">Programar é isso: escrever um algoritmo numa língua que o computador entende.</p>
+  <div class="algo" id="antes-algo" data-pose="neutral" style="position:absolute;right:100px;bottom:60px;width:150px"></div>
+</section>
+
+<!-- 5 DEFINIÇÃO -->
+<section class="slide hot" id="def">
+  <div class="kicker">Juntando tudo</div>
+  <h2 style="max-width:1150px;font-size:58px">Algoritmo é uma sequência de passos, em ordem, que resolve um problema.</h2>
+  <div class="week" style="grid-template-columns:repeat(3,1fr);max-width:1150px;margin-top:10px">
+    <div class="wk" data-at="1"><div class="wn">Regra 1</div><h3>Tem começo e fim</h3><p>Ele não pode ficar rodando para sempre. Uma hora, termina.</p></div>
+    <div class="wk" data-at="2"><div class="wn">Regra 2</div><h3>Cada passo é claro</h3><p>Nada de "faz do jeito que achar melhor". O computador não acha nada.</p></div>
+    <div class="wk" data-at="3"><div class="wn">Regra 3</div><h3>A ordem importa</h3><p>Colocar a pasta depois de escovar não dá muito certo, né?</p></div>
+  </div>
+  <div class="algo" id="def-algo" data-pose="think" style="position:absolute;right:100px;bottom:60px;width:180px"></div>
+</section>
+
+<!-- 6 ORDENAR -->
+<section class="slide" id="ordem">
+  <div class="kicker">Desafio relâmpago</div>
+  <h2>Ajuda o Algo a fazer um miojo</h2>
+  <div class="order-g">
+    <div class="pool" id="pool"><h3>Os passos estão embaralhados. Clica na ordem certa:</h3></div>
+    <div class="mine" id="mine"><h3>A ordem da turma:</h3></div>
+  </div>
+  <div class="btns" style="margin-top:20px"><button class="btn main" id="ord-check">Conferir</button><button class="btn" id="ord-reset">Recomeçar</button></div>
+  <div class="bubble" id="ord-bub" style="right:60px;bottom:330px;max-width:300px;opacity:0"></div>
+  <div class="algo" id="ord-algo" data-pose="think" style="position:absolute;right:90px;bottom:70px;width:180px"></div>
+</section>
+
+<!-- 7 SÍMBOLOS -->
+<section class="slide alt" id="simbolos">
+  <div class="kicker">E como desenhar um algoritmo?</div>
+  <h2>Com um fluxograma. Cada formato tem um significado</h2>
+  <div class="shapes">
+    <div class="shape"><svg viewBox="0 0 200 110"><rect x="10" y="25" width="180" height="60" rx="30" fill="#0d2a44"/><text x="100" y="63" font-family="Nunito" font-weight="800" font-size="22" fill="#fff" text-anchor="middle">Início</text></svg><h3>Início e fim</h3><p>Onde o algoritmo começa e onde ele termina.</p></div>
+    <div class="shape" data-at="1"><svg viewBox="0 0 200 110"><rect x="10" y="25" width="180" height="60" rx="8" fill="#fff" stroke="#0d2a44" stroke-width="3"/><text x="100" y="63" font-family="Nunito" font-weight="800" font-size="22" fill="#0d2a44" text-anchor="middle">Ferver água</text></svg><h3>Processo</h3><p>Uma ação, alguma coisa que é feita.</p></div>
+    <div class="shape" data-at="2"><svg viewBox="0 0 200 110"><path d="M100 5 L190 55 L100 105 L10 55Z" fill="#ffb26b" stroke="#0d2a44" stroke-width="3"/><text x="100" y="62" font-family="Nunito" font-weight="800" font-size="20" fill="#0d2a44" text-anchor="middle">Tem pó?</text></svg><h3>Decisão</h3><p>Uma pergunta de sim ou não, que divide o caminho.</p></div>
+    <div class="shape" data-at="3"><svg viewBox="0 0 200 110"><path d="M35 25 L190 25 L165 85 L10 85Z" fill="#bdf0e0" stroke="#0d2a44" stroke-width="3"/><text x="100" y="63" font-family="Nunito" font-weight="800" font-size="20" fill="#0d2a44" text-anchor="middle">Mostrar nota</text></svg><h3>Entrada e saída</h3><p>Quando o programa recebe ou mostra uma informação.</p></div>
+  </div>
+  <p class="big" data-at="4" style="margin-top:30px;max-width:1150px">E as <b>setas</b> ligam tudo, mostrando para onde ir depois de cada passo.</p>
+</section>
+
+<!-- 8 FLUXOGRAMA ANIMADO -->
+<section class="slide" id="cafe">
+  <div class="kicker">Agora em movimento</div>
+  <h2 style="margin-bottom:16px">O Algo segue o fluxograma do café</h2>
+  <div class="fl-body">
+    <div class="flow" id="cafe-flow"></div>
+    <div class="fl-side">
+      <div class="panel"><h3>Antes de começar: tem pó de café em casa?</h3><div class="toggle" id="cafe-tg"><button class="btn sel" data-v="1">Tem sim</button><button class="btn" data-v="0">Acabou</button></div></div>
+      <div class="narr" id="cafe-narr"></div>
+      <div class="btns"><button class="btn" data-fl="back" aria-label="Passo anterior">‹</button><button class="btn main" data-fl="next">Próximo passo</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 SUA VEZ -->
+<section class="slide hot" id="quadro">
+  <div class="kicker">Agora é a turma que desenha</div>
+  <h2 style="max-width:1150px">Vamos montar no quadro o algoritmo de "sair de casa para vir à escola"</h2>
+  <div class="steps" style="max-width:1050px">
+    <div class="stp" data-at="1"><div class="n">1</div><div><h3>Qual é o primeiro passo?</h3><p>E o último? Começa marcando o início e o fim.</p></div></div>
+    <div class="stp" data-at="2"><div class="n">2</div><div><h3>Onde tem uma decisão?</h3><p>Dica: "está chovendo?" muda o que você leva, né?</p></div></div>
+    <div class="stp" data-at="3"><div class="n">3</div><div><h3>Testa com o Algo</h3><p>Alguém lê o fluxograma em voz alta, bem ao pé da letra. Travou em algum lugar? Então falta um passo.</p></div></div>
+  </div>
+  <div class="algo" id="quadro-algo" data-pose="think" style="position:absolute;right:100px;bottom:70px;width:200px"></div>
+</section>
+
+<!-- 10 FIM -->
+<section class="slide cover" id="fim">
+  <div class="kicker">Pra fechar</div>
+  <h2 style="font-size:60px;max-width:960px">Algoritmo é uma receita de passos claros e em ordem, e o fluxograma é o jeito de desenhar essa receita.</h2>
+  <p class="big" style="margin-top:30px;max-width:900px">Na próxima aula tem disputa entre times para ver quem manja mais de algoritmo e fluxograma. Prepara!</p>
+  <div class="floe"></div>
+  <div class="algo" data-pose="wave"></div>
+</section>

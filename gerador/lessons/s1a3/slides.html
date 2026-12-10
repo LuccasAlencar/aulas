@@ -1,0 +1,140 @@
+
+<!-- 1 CAPA -->
+<section class="slide cover" id="capa">
+  <div class="berg" style="left:900px;bottom:0;width:420px;height:300px"></div>
+  <div class="berg" style="left:1250px;bottom:0;width:300px;height:420px;background:#c6e3ee"></div>
+  <div class="kicker">Lógica e Linguagem de Programação · Semana 1 · Aula 3</div>
+  <h1>Seu primeiro código</h1>
+  <p class="big">Hoje você conhece o Google Colab, o caderno onde a gente vai programar em Python o ano inteiro, e já sai daqui com o primeiro código rodando.</p>
+  <div class="floe"></div>
+  <div class="algo" data-pose="wave"></div>
+</section>
+
+<!-- 2 O QUE É -->
+<section class="slide" id="oque">
+  <div class="kicker">Primeiro, onde a gente vai programar?</div>
+  <h2>Um caderno de código que mora na internet</h2>
+  <div class="grid3" style="flex:none;grid-template-rows:auto">
+    <div class="card" style="flex-direction:column;align-items:flex-start;cursor:default"><h3>Nada para instalar</h3><p>Abre direto no navegador, em qualquer computador. O Python roda lá nos servidores do Google, não no seu PC.</p></div>
+    <div class="card" style="flex-direction:column;align-items:flex-start;cursor:default" data-at="1"><h3>Salva no seu Drive</h3><p>Cada caderno vira um arquivo na sua conta Google. Dá para começar na escola e terminar em casa, sem pen drive.</p></div>
+    <div class="card" style="flex-direction:column;align-items:flex-start;cursor:default" data-at="2"><h3>Texto e código juntos</h3><p>Você anota com texto e testa com código, um bloco embaixo do outro, igualzinho a um caderno.</p></div>
+  </div>
+  <p class="big" style="margin-top:40px;max-width:1000px" data-at="3">Ah, e um detalhe: os arquivos do Colab terminam em <span class="mono">.ipynb</span>. Esse nome esquisito vem de "IPython Notebook", um caderno interativo de Python.</p>
+  <div class="algo" data-pose="neutral" id="oque-algo" style="position:absolute;right:120px;bottom:70px;width:200px"></div>
+</section>
+
+<!-- 3 ENTRAR -->
+<section class="slide alt" id="entrar">
+  <div class="kicker">Passo a passo</div>
+  <h2>Bora criar o seu primeiro caderno</h2>
+  <div class="steps">
+    <div class="stp"><div class="n">1</div><div><h3>Abra o Colab</h3><p>No navegador, digite <code>colab.research.google.com</code></p></div></div>
+    <div class="stp" data-at="1"><div class="n">2</div><div><h3>Entre com a conta Google da escola</h3><p>O botão "Fazer login" fica no canto de cima, à direita.</p></div></div>
+    <div class="stp" data-at="2"><div class="n">3</div><div><h3>Crie um caderno novo</h3><p>É só ir no menu <b>Arquivo › Novo notebook</b>.</p></div></div>
+    <div class="stp" data-at="3"><div class="n">4</div><div><h3>Dê um nome ao arquivo</h3><p>Clica no nome lá em cima e troca para <code>Aula01_SeuNome</code>, assim você acha fácil depois.</p></div></div>
+  </div>
+  <div class="algo" id="entrar-algo" data-pose="neutral" style="position:absolute;left:1240px;top:230px;width:130px;transition:top .7s cubic-bezier(.45,0,.3,1)"></div>
+</section>
+
+<!-- 4 ANATOMIA -->
+<section class="slide" id="anatomia">
+  <div class="kicker">Conhecendo a tela</div>
+  <h2>Antes de programar, conhece a tela</h2>
+  <div style="display:grid;grid-template-columns:960px 1fr;gap:44px">
+    <div class="nb">
+      <div class="nb-top"><div class="nb-logo"></div><div><div class="nb-name">Aula01_Ana.ipynb</div><div class="nb-menu"><span>Arquivo</span><span>Editar</span><span>Ver</span><span>Inserir</span><span>Ambiente de execução</span></div></div></div>
+      <div class="nb-tools"><span>+ Código</span><span>+ Texto</span></div>
+      <div class="nb-body">
+        <div class="cell-t"><h3>Minha primeira aula</h3><p>Hoje vou escrever meu primeiro código em Python.</p></div>
+        <div class="cell-c"><button class="run" aria-label="Executar">▶</button><div class="cc">print("Olá, mundo!")</div><div class="outp">Olá, mundo!</div></div>
+      </div>
+      <div class="badge" style="left:880px;top:20px" data-at="1">1</div>
+      <div class="badge" style="left:280px;top:112px" data-at="2">2</div>
+      <div class="badge" style="left:880px;top:186px" data-at="3">3</div>
+      <div class="badge" style="left:6px;top:300px" data-at="4">4</div>
+      <div class="badge" style="left:880px;top:300px" data-at="5">5</div>
+      <div class="badge" style="left:880px;top:366px" data-at="6">6</div>
+    </div>
+    <div class="legend">
+      <div data-at="1"><b class="n">1</b><span><b>Nome do arquivo.</b> Clique para renomear.</span></div>
+      <div data-at="2"><b class="n">2</b><span><b>+ Código / + Texto</b> criam blocos novos.</span></div>
+      <div data-at="3"><b class="n">3</b><span><b>Célula de texto:</b> títulos e anotações.</span></div>
+      <div data-at="4"><b class="n">4</b><span><b>Botão ▶</b> executa a célula. Atalho: <b>Shift + Enter</b>.</span></div>
+      <div data-at="5"><b class="n">5</b><span><b>Célula de código:</b> onde escrevemos Python.</span></div>
+      <div data-at="6"><b class="n">6</b><span><b>Saída:</b> o que o código mostra aparece logo embaixo.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 PRINT (tracer) -->
+<section class="slide" id="print">
+  <div class="kicker">O comando print</div>
+  <h2>Olha o Algo rodando o primeiro código</h2>
+  <div class="tr-body">
+    <div class="leftcol"><div class="code" data-code></div>
+      <div class="panel"><h3>A regra das aspas</h3><p style="font-size:24px">Entre aspas, o Python mostra igualzinho, como <b>texto</b>. Sem aspas, ele <b>calcula</b> ou procura uma variável com esse nome.</p></div></div>
+    <div class="side"><div class="panel" style="flex:1"><h3>Saída</h3><div class="term" data-term></div></div></div>
+  </div>
+  <div class="foot"><div class="narr" data-narr></div><div class="btns">
+    <button class="btn" data-act="back" aria-label="Passo anterior">‹</button>
+    <button class="btn main" data-act="next">Próximo passo</button>
+    <button class="btn" data-act="reset" aria-label="Recomeçar">↺</button></div></div>
+</section>
+
+<!-- 6 LAB -->
+<section class="slide alt" id="lab">
+  <div class="kicker">Sua vez</div>
+  <h2>Escreve, aperta ▶ e vê o que o Algo acha</h2>
+  <div style="display:grid;grid-template-columns:900px 1fr;gap:36px;flex:1;min-height:0">
+    <div class="nb" style="align-self:start;width:100%">
+      <div class="nb-tools"><span>+ Código</span><span>+ Texto</span><span style="margin-left:auto;background:none;color:var(--ink2)">Shift + Enter executa</span></div>
+      <div class="nb-body"><div class="cell-c"><button class="run" id="lab-run" aria-label="Executar">▶</button>
+        <textarea class="lab-area" id="lab-code" spellcheck="false" aria-label="Célula de código">print("Olá, turma!")</textarea>
+        <div class="outp" id="lab-out"></div></div></div>
+    </div>
+    <div class="chal" id="chal">
+      <p class="small">Sem ideia? Clica num desafio:</p>
+      <div data-code='print("Meu nome é ...")'>1. Mostre o seu nome</div>
+      <div data-code='print("Daqui a 10 anos terei", 16 + 10, "anos")'>2. Misture texto e conta</div>
+      <div data-code='print(10 / 4)&#10;print(7 * 8)&#10;print((2 + 3) * 4)'>3. Faça contas com + − * /</div>
+      <div data-code='print("Oi, Algo!)'>4. Esqueça uma aspa e veja o erro</div>
+    </div>
+  </div>
+  <div class="bubble" id="lab-bub" style="right:280px;bottom:150px;opacity:0"></div>
+  <div class="algo" id="lab-algo" data-pose="neutral" style="position:absolute;right:90px;bottom:50px;width:170px"></div>
+</section>
+
+<!-- 7 ERROS -->
+<section class="slide" id="erros">
+  <div class="kicker">Caça ao erro</div>
+  <h2>Todo mundo erra, e o Python te mostra onde</h2>
+  <div class="bugs">
+    <div class="bug" tabindex="0"><div class="cc bugc">Print("oi")</div><div class="cc fixc">print("oi")</div><div class="msg">NameError: name 'Print' is not defined</div><p class="fix">O Python diferencia maiúsculas: o comando é <b>print</b>, tudo minúsculo.</p></div>
+    <div class="bug" tabindex="0"><div class="cc bugc">print("oi)</div><div class="cc fixc">print("oi")</div><div class="msg">SyntaxError: unterminated string literal</div><p class="fix">Abriu aspas, tem que fechar. O texto ficou "sem fim".</p></div>
+    <div class="bug" tabindex="0"><div class="cc bugc">print(oi)</div><div class="cc fixc">print("oi")</div><div class="msg">NameError: name 'oi' is not defined</div><p class="fix">Sem aspas, o Python acha que <b>oi</b> é uma variável e não encontra nenhuma com esse nome.</p></div>
+  </div>
+  <p class="small" style="margin-top:22px">Antes de clicar, tenta descobrir com a turma o que está errado em cada um.</p>
+  <div class="algo" id="erros-algo" data-pose="confused" style="position:absolute;right:120px;bottom:60px;width:180px"></div>
+</section>
+
+<!-- 8 SALVAR -->
+<section class="slide alt" id="salvar">
+  <div class="kicker">Antes de sair</div>
+  <h2>Salva antes de sair, combinado?</h2>
+  <div class="steps">
+    <div class="stp"><div class="n">1</div><div><h3>Salvar</h3><p>Vai em <b>Arquivo › Salvar</b> ou aperta <b>Ctrl + S</b>. O Colab até salva sozinho de vez em quando, mas é melhor não arriscar.</p></div></div>
+    <div class="stp" data-at="1"><div class="n">2</div><div><h3>Onde fica</h3><p>Ele vai parar no seu Google Drive, dentro da pasta <b>Meu Drive › Colab Notebooks</b>.</p></div></div>
+    <div class="stp" data-at="2"><div class="n">3</div><div><h3>Abrir de novo</h3><p>Na próxima aula, é só entrar no Colab e ir em <b>Arquivo › Abrir notebook</b>.</p></div></div>
+  </div>
+  <div class="algo" data-pose="happy" style="position:absolute;right:140px;bottom:90px;width:200px"></div>
+</section>
+
+<!-- 9 FIM -->
+<section class="slide cover" id="fim">
+  <div class="kicker">Pra fechar</div>
+  <h2 style="font-size:60px;max-width:960px">Hoje você conheceu o Colab, viu a diferença entre célula de texto e de código, e fez o computador falar com o print().</h2>
+  <p class="big" style="margin-top:30px;max-width:900px">Na próxima aula tem um <b>quiz diagnóstico</b> de lógica e matemática básica. Relaxa, ele serve para a gente se conhecer melhor.</p>
+  <div class="floe"></div>
+  <div class="algo" data-pose="wave"></div>
+</section>
+

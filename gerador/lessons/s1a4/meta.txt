@@ -1,0 +1,2 @@
+Semana 1, aula 4: quiz diagnóstico
+Aula com quiz diagnóstico de lógica e matemática básica em 12 perguntas com cronômetro, guiado pelo pinguim Algo, que reage a cada resposta, e um aviso sobre as Tarefas semanais. Navega com setas como um deck de slides.

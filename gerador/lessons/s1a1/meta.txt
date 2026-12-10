@@ -1,0 +1,2 @@
+Semana 1, aula 1: bem-vindos à programação
+Aula de abertura de Lógica e Linguagem de Programação, apresentada pelo pinguim Algo. Apresenta o mascote e suas poses, o teste de pedir para o Algo escovar os dentes, o mapa do ano em quatro bimestres, o ritmo das quatro aulas semanais e os combinados de sala, com espaço para a turma adicionar os seus. Navega com setas como um deck de slides.

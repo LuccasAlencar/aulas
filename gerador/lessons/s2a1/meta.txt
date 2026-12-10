@@ -1,0 +1,2 @@
+Semana 2, aula 1: o que é um algoritmo
+Aula interativa sobre algoritmos e fluxogramas, guiada pelo pinguim Algo. Conta a origem da palavra com al-Khwarizmi, mostra algoritmos do dia a dia, traz um desafio de ordenar os passos do miojo, os símbolos do fluxograma e um fluxograma do café em que o pinguim caminha bloco a bloco. Navega com setas como um deck de slides.

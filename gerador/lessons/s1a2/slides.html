@@ -1,0 +1,112 @@
+
+<!-- 1 CAPA -->
+<section class="slide cover" id="capa">
+  <div class="berg" style="left:900px;bottom:0;width:420px;height:300px"></div>
+  <div class="berg" style="left:1250px;bottom:0;width:300px;height:420px;background:#c6e3ee"></div>
+  <div class="kicker">Lógica e Linguagem de Programação · Semana 1 · Aula 2</div>
+  <h1>Do ábaco ao celular</h1>
+  <p class="big">A história de como a gente ensinou máquinas a seguir instruções, e o que acontece lá dentro quando você abre um jogo.</p>
+  <div class="floe"></div>
+  <div class="algo" data-pose="wave"></div>
+</section>
+
+<!-- 2 PERGUNTA -->
+<section class="slide hot" id="pergunta">
+  <div class="kicker">Antes de tudo, uma pergunta</div>
+  <h1 style="font-size:104px;max-width:1100px">O que é um computador, afinal?</h1>
+  <p class="big" data-at="1" style="margin-top:40px;max-width:980px;font-size:44px">No fundo, é uma máquina que <b>recebe instruções</b> e segue cada uma delas, <b>passo a passo</b>, muito rápido.</p>
+  <p class="big" data-at="2" style="margin-top:24px;max-width:980px">E uma lista de passos para resolver um problema tem nome: <b>algoritmo</b>. Guarda essa palavra, porque ela vai aparecer o ano inteiro.</p>
+  <div class="algo" data-pose="think" style="position:absolute;right:120px;bottom:80px;width:250px"></div>
+</section>
+
+<!-- 3 LINHA DO TEMPO -->
+<section class="slide" id="tl">
+  <div class="kicker">Linha do tempo (as distâncias não estão em escala)</div>
+  <h2 style="margin-bottom:20px">Bora viajar no tempo com o Algo</h2>
+  <div class="tl-card" id="tl-card"></div>
+  <div class="track" id="track"></div>
+  <div class="algo walker" data-pose="neutral" id="tl-algo"></div>
+</section>
+
+<!-- 4 ADA -->
+<section class="slide hot" id="ada">
+  <div class="kicker">1843, Inglaterra</div>
+  <h1 style="max-width:1000px;font-size:80px">A primeira pessoa a programar foi uma mulher: Ada Lovelace.</h1>
+  <p class="big" style="margin-top:34px;max-width:950px" data-at="1">A máquina de Babbage nem existia ainda, mas Ada já escreveu, passo a passo, como ela calcularia uma sequência difícil de números.</p>
+  <p class="big" style="margin-top:22px;max-width:950px" data-at="2">E ela foi além: percebeu que uma máquina dessas poderia trabalhar com símbolos, até com música. Ou seja, imaginou o computador de hoje uns cem anos antes dele aparecer.</p>
+  <div class="algo" data-pose="happy" style="position:absolute;right:130px;bottom:80px;width:250px"></div>
+  <div class="bubble" style="right:60px;bottom:380px;max-width:300px" data-at="3">Algoritmo... Algo. Sacou de onde veio o meu nome?</div>
+</section>
+
+<!-- 5 ENIAC x CELULAR -->
+<section class="slide alt" id="eniac">
+  <div class="kicker">O ENIAC, de 1946, contra o celular que está no seu bolso</div>
+  <h2>Olha o quanto o computador encolheu</h2>
+  <div class="vs">
+    <div class="h"></div><div class="h">ENIAC</div><div class="h">Seu celular</div>
+    <div class="row" data-at="1"><div class="lab">Peso</div><div class="num">27 toneladas<small>uns cinco elefantes</small></div><div class="num">~200 gramas<small>mais ou menos uma maçã</small></div></div>
+    <div class="row" data-at="2"><div class="lab">Tamanho</div><div class="num">167 m²<small>ocupava uma sala inteira</small></div><div class="num">Cabe no bolso<small>e ainda sobra espaço</small></div></div>
+    <div class="row" data-at="3"><div class="lab">Peças</div><div class="num">~18 mil válvulas<small>e todo dia alguma queimava</small></div><div class="num">Bilhões de transistores<small>num chip menor que a sua unha</small></div></div>
+    <div class="row" data-at="4"><div class="lab">Velocidade</div><div class="num">5 mil somas/s<small>um absurdo para a época</small></div><div class="num">Bilhões de operações/s<small>enquanto você rola o feed</small></div></div>
+  </div>
+  <div class="algo" data-pose="think" id="eniac-algo" style="position:absolute;right:70px;top:40px;width:120px"></div>
+</section>
+
+<!-- 6 HARDWARE -->
+<section class="slide" id="hw">
+  <div class="kicker">E por dentro, como funciona?</div>
+  <h2>Pensa numa cozinha</h2>
+  <div class="hw" id="hw-stage" data-s="0">
+    <div class="off"></div>
+    <div class="wire" style="left:400px;width:152px"></div><div class="wire" style="left:952px;width:72px"></div>
+    <div class="box" id="b-sto"><h3>Armazenamento</h3><div class="an">é a despensa</div><p>O SSD ou HD. Guarda seus arquivos e jogos, mesmo com tudo desligado.</p></div>
+    <div class="box" id="b-ram"><h3>Memória RAM</h3><div class="an">é a bancada</div><p>Segura o que você está usando agora. É rapidinha, mas esquece tudo sem energia.</p></div>
+    <div class="box" id="b-cpu"><h3>CPU</h3><div class="an">é o cozinheiro</div><p>O processador. Ele lê cada instrução e faz as contas, bilhões de vezes por segundo.</p></div>
+    <div class="gear"><svg viewBox="0 0 100 100" aria-hidden="true"><g fill="#17a398"><circle cx="50" cy="50" r="30"/><g id="teeth"><rect x="44" y="4" width="12" height="20" rx="3"/><rect x="44" y="76" width="12" height="20" rx="3"/><rect x="4" y="44" width="20" height="12" rx="3"/><rect x="76" y="44" width="20" height="12" rx="3"/></g><use href="#teeth" transform="rotate(45 50 50)"/></g><circle cx="50" cy="50" r="12" fill="#fff"/></svg></div>
+    <div class="packet"></div><div class="packet p2"></div><div class="packet p3"></div>
+    <div class="chip" id="chip-a" style="left:30px">jogo.py</div>
+    <div class="chip" id="chip-b" style="left:30px;opacity:0">jogo.py</div>
+    <div class="tags" style="left:0" data-at="4"><span class="tag">Cabe muita coisa</span><span class="tag">Mais lento</span><span class="tag o">Guarda desligado</span></div>
+    <div class="tags" style="left:552px" data-at="4"><span class="tag">Cabe menos</span><span class="tag o">Muito rápida</span><span class="tag">Esquece ao desligar</span></div>
+    <div class="tags" style="left:1024px" data-at="4"><span class="tag o">Faz as contas</span><span class="tag">Não guarda arquivos</span></div>
+    <div class="algo" id="hw-algo" data-pose="neutral" style="left:140px"></div>
+    <div class="narr" id="hw-narr" style="position:absolute;left:0;right:0;bottom:0;z-index:3"></div>
+  </div>
+</section>
+
+<!-- 7 ENCENAÇÃO -->
+<section class="slide alt" id="cena">
+  <div class="kicker">Agora é com vocês</div>
+  <h2>Bora encenar um computador aqui na sala?</h2>
+  <div class="roles">
+    <div class="role"><div class="rk">Entrada</div><h3>Teclado</h3><p>Lê em voz alta o pedido que está no papel: "quanto é 7 + 5?".</p></div>
+    <div class="role"><div class="rk">Despensa</div><h3>Armazenamento</h3><p>Guarda os cartões do programa na mochila e entrega quando alguém abrir o programa.</p></div>
+    <div class="role"><div class="rk">Bancada</div><h3>RAM</h3><p>Deixa os cartões em cima da mesa, à vista. Se a luz apagar, tem que soltar tudo.</p></div>
+    <div class="role"><div class="rk">Cozinheiro</div><h3>CPU</h3><p>Pega um cartão por vez na mesa e faz exatamente o que ele manda.</p></div>
+    <div class="role"><div class="rk">Saída</div><h3>Tela</h3><p>Escreve no quadro o resultado que a CPU entregar.</p></div>
+  </div>
+  <div class="narr" id="cena-narr" style="margin-top:28px"></div>
+  <div class="algo" id="cena-algo" data-pose="neutral" style="position:absolute;right:96px;bottom:200px;width:110px"></div>
+</section>
+
+<!-- 8 QUIZ -->
+<section class="slide" id="quiz">
+  <div class="kicker">Vamos ver se ficou claro</div>
+  <h2 style="max-width:1100px">Você salvou o trabalho e desligou o computador. Onde ele ficou guardado?</h2>
+  <div class="opts">
+    <button class="opt" data-ok="0">Na CPU</button>
+    <button class="opt" data-ok="0">Na RAM</button>
+    <button class="opt" data-ok="1">No armazenamento</button>
+  </div>
+  <div class="bubble" id="quiz-bub" style="opacity:0">...</div>
+  <div class="algo" id="quiz-algo" data-pose="think"></div>
+</section>
+
+<!-- 9 FIM -->
+<section class="slide cover" id="fim">
+  <div class="kicker">Pra fechar</div>
+  <h2 style="font-size:60px;max-width:960px">Hoje a gente viu que o computador é uma máquina que segue passos, e que por dentro ele divide o trabalho entre armazenamento, RAM e CPU.</h2>
+  <p class="big" style="margin-top:30px;max-width:900px">Na próxima aula, a gente finalmente põe a mão na massa no <b>Google Colab</b> e escreve o primeiro código.</p>
+  <div class="floe"></div>
+  <div class="algo" data-pose="wave"></div>
+</section>
