@@ -1,0 +1,2 @@
+Semana 6, aula 4: revisão e Tarefa
+Revisão da semana sobre comparações e operadores lógicos, um desafio de prever True e False com o pinguim Algo e um cronômetro para fazer a Tarefa da Sala do Futuro em sala. Navega com setas como um deck de slides.

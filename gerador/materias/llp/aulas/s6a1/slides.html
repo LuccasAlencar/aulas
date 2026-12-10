@@ -1,0 +1,158 @@
+<!-- 1 CAPA -->
+<section class="slide cover" id="capa">
+  <div class="berg" style="left:900px;bottom:0;width:420px;height:300px"></div>
+  <div class="berg" style="left:1250px;bottom:0;width:300px;height:420px;background:#c6e3ee"></div>
+  <div class="kicker">Semana 6 · Aula 1</div>
+  <h1 style="max-width:1000px">Verdadeiro ou falso?</h1>
+  <p class="big">Hoje você conhece o homem que transformou o pensamento em conta, vê lâmpadas tomando decisões e ensina o Python a comparar coisas.</p>
+  <div class="floe"></div>
+  <div class="algo" data-pose="wave"></div>
+</section>
+
+<!-- 2 GANCHO -->
+<section class="slide hot" id="gancho">
+  <div class="kicker">Na porta da festa</div>
+  <h2 style="max-width:1150px;font-size:58px">"Só entra quem tiver ingresso E for maior de 18."</h2>
+  <p class="big" style="max-width:1000px" data-at="1">O segurança não pensa muito. Ele faz duas perguntas de sim ou não, e junta as respostas.</p>
+  <div class="pills" data-at="2" style="margin-top:22px"><span class="pill">Tem ingresso? <b style="color:var(--teal)">Sim</b></span><span class="pill">É maior de 18? <b style="color:#e4572e">Não</b></span><span class="pill">Entra? <b style="color:#e4572e">Não</b></span></div>
+  <p class="big" style="max-width:1050px;margin-top:26px" data-at="3">O computador decide exatamente assim. E quem descobriu como fazer conta com "sim" e "não" foi um professor inglês, há mais de 170 anos.</p>
+  <div class="algo" data-pose="think" data-poses="0:think,2:confused,3:happy" style="position:absolute;right:100px;bottom:60px;width:190px"></div>
+</section>
+
+<!-- 3 BOOLE -->
+<section class="slide" id="boole">
+  <div class="kicker">De onde vem: 1854</div>
+  <h2>George Boole e as leis do pensamento</h2>
+  <div class="tl-card" style="height:auto;grid-template-columns:560px 1fr">
+    <div class="tl-art" style="height:520px"><svg viewBox="0 0 560 520" aria-label="Retrato ilustrado de um professor do século XIX com costeletas, ao lado de um livro">
+      <rect width="560" height="520" fill="#f7efdc"/>
+      <rect x="40" y="40" width="300" height="400" rx="10" fill="#fff" stroke="#c9b48a" stroke-width="6"/>
+      <g transform="translate(40 70)"><path d="M40 370 Q40 260 150 245 Q260 260 260 370Z" fill="#2b2b2b"/><path d="M125 245 L150 300 L175 245Z" fill="#fff"/><path d="M138 258 L162 258 L150 275Z" fill="#2b2b2b"/>
+        <ellipse cx="150" cy="170" rx="68" ry="80" fill="#f1c9a5"/>
+        <path d="M84 150 Q78 90 150 84 Q222 90 216 150 Q206 118 150 116 Q94 118 84 150Z" fill="#5a3b26"/>
+        <path d="M84 150 Q80 220 110 240 Q100 200 104 168Z M216 150 Q220 220 190 240 Q200 200 196 168Z" fill="#5a3b26"/>
+        <circle cx="128" cy="168" r="6" fill="#0d2a44"/><circle cx="172" cy="168" r="6" fill="#0d2a44"/><path d="M135 210 Q150 218 165 210" stroke="#0d2a44" stroke-width="4" fill="none" stroke-linecap="round"/></g>
+      <g transform="translate(370 280) rotate(8)"><rect width="150" height="190" rx="8" fill="#0d2a44"/><rect x="12" y="12" width="126" height="166" rx="4" fill="none" stroke="#ffd56b" stroke-width="2"/>
+        <g font-family="Fredoka" font-weight="600" fill="#ffd56b" text-anchor="middle"><text x="75" y="70" font-size="20">The Laws</text><text x="75" y="96" font-size="20">of Thought</text><text x="75" y="150" font-size="18">1854</text></g></g>
+      <g font-family="JetBrains Mono" font-weight="700" font-size="26" fill="#17a398"><text x="380" y="80">x · y</text><text x="380" y="130">x + y</text><text x="380" y="180">1 − x</text></g>
+    </svg></div>
+    <div class="tl-txt">
+      <div class="yr">George Boole</div><h3>O filho do sapateiro</h3>
+      <p>Boole nasceu na Inglaterra, filho de um sapateiro, e não tinha dinheiro para estudar. Aprendeu matemática e línguas sozinho, com livros emprestados, e virou professor de universidade.</p>
+      <p style="margin-top:12px" data-at="1">Em 1854, ele publicou um livro chamado <i>As Leis do Pensamento</i>. A ideia era maluca: fazer contas não com números, mas com <b>verdadeiro</b> e <b>falso</b>, usando só três operações: <b>E</b>, <b>OU</b> e <b>NÃO</b>.</p>
+      <p class="why" data-at="2">Por quase 80 anos, quase ninguém achou isso útil. Até que, em 1937, um estudante chamado Claude Shannon percebeu que interruptores elétricos faziam exatamente a lógica de Boole. Nascia a eletrônica digital!</p>
+    </div>
+  </div>
+</section>
+
+<!-- 4 PORTAS -->
+<section class="slide alt" id="portas">
+  <div class="kicker">Por dentro: lâmpadas que pensam</div>
+  <h2>Liga e desliga os interruptores e vê quem acende</h2>
+  <div class="gates">
+    <div class="gsw"><button class="btn" id="sw-a">A: desligado</button><button class="btn" id="sw-b">B: desligado</button></div>
+    <div class="g3" id="gate-cards"></div>
+  </div>
+  <p class="big" data-at="1" style="margin-top:20px;max-width:1200px">Dentro do processador existem bilhões de transistores fazendo exatamente isso, chamados de <b>portas lógicas</b>. É a ideia do Boole, em miniatura.</p>
+</section>
+
+<!-- 5 RELACIONAIS -->
+<section class="slide" id="relac">
+  <div class="kicker">No Python: perguntas que respondem True ou False</div>
+  <h2>Os seis operadores de comparação</h2>
+  <div class="g3">
+    <div class="kcard"><h3>==</h3><p>É igual a?</p><div class="ex">5 == 5 → True</div></div>
+    <div class="kcard" data-at="1"><h3>!=</h3><p>É diferente de?</p><div class="ex">5 != 3 → True</div></div>
+    <div class="kcard" data-at="2"><h3>&gt;  &lt;</h3><p>Maior que? Menor que?</p><div class="ex">7 &lt; 2 → False</div></div>
+    <div class="kcard" data-at="3"><h3>&gt;=</h3><p>Maior ou igual?</p><div class="ex">18 &gt;= 18 → True</div></div>
+    <div class="kcard" data-at="3"><h3>&lt;=</h3><p>Menor ou igual?</p><div class="ex">6 &lt;= 5 → False</div></div>
+    <div class="kcard" data-at="4" style="background:#fff4e8;border:3px solid var(--orange)"><h3>= ou ==?</h3><p>Um igual <b>guarda</b> na caixa. Dois iguais <b>perguntam</b> se é igual. Não confunde!</p></div>
+  </div>
+</section>
+
+<!-- 6 TRACER COMPARAÇÕES -->
+<section class="slide alt" id="comp">
+  <div class="kicker">Olha o Python comparando</div>
+  <h2>Toda comparação vira um bool</h2>
+  <div class="tr-body">
+    <div class="code" data-code></div>
+    <div class="side">
+      <div class="panel"><h3>Memória</h3><div class="vars" data-vars></div></div>
+      <div class="panel" style="flex:1"><h3>Tela</h3><div class="term" data-term></div></div>
+    </div>
+  </div>
+  <div class="foot"><div class="narr" data-narr></div><div class="btns">
+    <button class="btn" data-act="back" aria-label="Passo anterior">‹</button>
+    <button class="btn main" data-act="next">Próximo passo</button>
+    <button class="btn" data-act="reset" aria-label="Recomeçar">↺</button></div></div>
+</section>
+
+<!-- 7 AND OR NOT -->
+<section class="slide hot" id="logicos">
+  <div class="kicker">E para juntar várias perguntas?</div>
+  <h2>Os três operadores do Boole, em inglês</h2>
+  <div class="g3">
+    <div class="kcard"><h3>and</h3><p><b>E</b>: só dá True se as duas partes forem True. Basta uma falsa para dar False.</p><div class="ex">ingresso and maior</div></div>
+    <div class="kcard" data-at="1"><h3>or</h3><p><b>OU</b>: dá True se pelo menos uma for True. Só dá False se as duas forem falsas.</p><div class="ex">estudante or cupom</div></div>
+    <div class="kcard" data-at="2"><h3>not</h3><p><b>NÃO</b>: inverte. True vira False e False vira True.</p><div class="ex">not chovendo</div></div>
+  </div>
+  <div class="algo" data-pose="think" data-poses="0:think,2:happy" style="position:absolute;right:100px;bottom:50px;width:170px"></div>
+</section>
+
+<!-- 8 TABELA VERDADE -->
+<section class="slide" id="tabela">
+  <div class="kicker">A tabela-verdade</div>
+  <h2>Todas as combinações possíveis, de uma vez</h2>
+  <div class="g2" style="max-width:1400px">
+    <div class="panel tt"><h3>Entra na festa? <span class="mono">ingresso and maior</span></h3>
+      <table><tr><th>ingresso</th><th>maior</th><th>entra</th></tr>
+      <tr><td>True</td><td>True</td><td><span class="ans" data-r="1">True</span></td></tr>
+      <tr><td>True</td><td>False</td><td><span class="ans no" data-r="2">False</span></td></tr>
+      <tr><td>False</td><td>True</td><td><span class="ans no" data-r="3">False</span></td></tr>
+      <tr><td>False</td><td>False</td><td><span class="ans no" data-r="4">False</span></td></tr></table></div>
+    <div class="panel tt"><h3>Ganha desconto? <span class="mono">estudante or cupom</span></h3>
+      <table><tr><th>estudante</th><th>cupom</th><th>desconto</th></tr>
+      <tr><td>True</td><td>True</td><td><span class="ans" data-r="5">True</span></td></tr>
+      <tr><td>True</td><td>False</td><td><span class="ans" data-r="6">True</span></td></tr>
+      <tr><td>False</td><td>True</td><td><span class="ans" data-r="7">True</span></td></tr>
+      <tr><td>False</td><td>False</td><td><span class="ans no" data-r="8">False</span></td></tr></table></div>
+  </div>
+</section>
+
+<!-- 9 TRACER COMBINADO -->
+<section class="slide alt" id="comb">
+  <div class="kicker">Juntando comparação com lógica</div>
+  <h2>Pode ir ao show sozinho?</h2>
+  <div class="tr-body">
+    <div class="code" data-code></div>
+    <div class="side">
+      <div class="panel"><h3>Memória</h3><div class="vars" data-vars></div></div>
+      <div class="panel" style="flex:1"><h3>Tela</h3><div class="term" data-term></div></div>
+    </div>
+  </div>
+  <div class="foot"><div class="narr" data-narr></div><div class="btns">
+    <button class="btn" data-act="back" aria-label="Passo anterior">‹</button>
+    <button class="btn main" data-act="next">Próximo passo</button>
+    <button class="btn" data-act="reset" aria-label="Recomeçar">↺</button></div></div>
+</section>
+
+<!-- 10 TURMA -->
+<section class="slide hot" id="turma">
+  <div class="kicker">Agora é a turma que monta</div>
+  <h2 style="max-width:1150px">No caderno: a tabela-verdade destas regras</h2>
+  <div class="steps" style="max-width:1100px">
+    <div class="stp" data-at="1"><div class="n">1</div><div><h3>Vai à praia se fizer sol E não tiver prova amanhã</h3><p>Dica: são duas perguntas, e uma delas tem um "não".</p></div></div>
+    <div class="stp" data-at="2"><div class="n">2</div><div><h3>Passa na catraca se tiver cartão OU pagar em dinheiro</h3><p>Quantas linhas a tabela tem? E em quantas dá True?</p></div></div>
+    <div class="stp" data-at="3"><div class="n">3</div><div><h3>Inventa uma regra da escola</h3><p>Escreve a regra em Python usando and, or ou not, e troca com o colega.</p></div></div>
+  </div>
+  <div class="algo" data-pose="think" data-poses="0:think,3:happy" style="position:absolute;right:100px;bottom:70px;width:190px"></div>
+</section>
+
+<!-- 11 FIM -->
+<section class="slide cover" id="fim">
+  <div class="kicker">Pra fechar</div>
+  <h2 style="font-size:56px;max-width:1000px">Comparações viram True ou False, e and, or e not juntam várias delas. É a lógica do Boole, rodando em bilhões de transistores.</h2>
+  <p class="big" style="margin-top:30px;max-width:900px">Na próxima aula tem disputa de Verdadeiro ou Falso entre times, valendo ponto!</p>
+  <div class="floe"></div>
+  <div class="algo" data-pose="wave"></div>
+</section>

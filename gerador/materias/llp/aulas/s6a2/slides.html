@@ -1,0 +1,112 @@
+<!-- 1 CAPA -->
+<section class="slide cover" id="capa">
+  <div class="berg" style="left:900px;bottom:0;width:420px;height:300px"></div>
+  <div class="berg" style="left:1250px;bottom:0;width:300px;height:420px;background:#c6e3ee"></div>
+  <div class="kicker">Semana 6 · Aulas 2 e 3</div>
+  <h1 style="max-width:980px">Disputa: Verdadeiro ou Falso?</h1>
+  <p class="big">Primeiro, uma disputa entre times para ver quem avalia expressões mais rápido. Depois, a gente escreve as nossas próprias regras em Python.</p>
+  <div class="floe"></div>
+  <div class="algo" data-pose="wave"></div>
+</section>
+
+<!-- 2 REGRAS -->
+<section class="slide hot" id="regras">
+  <div class="kicker">Como funciona a disputa</div>
+  <h2>Divide a sala em dois times</h2>
+  <div class="steps">
+    <div class="stp" data-at="1"><div class="n">1</div><div><h3>Cada pergunta é uma expressão</h3><p>O time decide se o resultado é True ou False. Vocês têm 20 segundos.</p></div></div>
+    <div class="stp" data-at="2"><div class="n">2</div><div><h3>Um representante levanta a placa</h3><p>Mão aberta para Verdadeiro, punho fechado para Falso. O representante muda a cada rodada!</p></div></div>
+    <div class="stp" data-at="3"><div class="n">3</div><div><h3>Acertou, ganha ponto</h3><p>O placar fica no canto da tela. Nas últimas perguntas, vale explicar o porquê para ganhar ponto extra.</p></div></div>
+  </div>
+  <div class="algo" data-pose="happy" style="position:absolute;right:110px;bottom:70px;width:210px"></div>
+</section>
+
+<!-- 3 DISPUTA -->
+<section class="slide" id="disputa"></section>
+
+<!-- 4 PRÁTICA -->
+<section class="slide alt" id="pratica">
+  <div class="kicker">Agora é hora da prática</div>
+  <h2 style="max-width:1150px">Escrevendo regras de verdade em Python</h2>
+  <p class="big" style="max-width:1050px" data-at="1">Hoje cada programa vai responder uma pergunta com True ou False. Semana que vem, essas respostas vão fazer o programa <b>escolher caminhos</b>. Por isso, capricha!</p>
+  <div class="algo" data-pose="think" data-poses="0:think,1:happy" style="position:absolute;right:110px;bottom:70px;width:200px"></div>
+</section>
+
+<!-- 5 FAIXA (tracer) -->
+<section class="slide" id="faixa">
+  <div class="kicker">Exemplo 1: a nota é válida?</div>
+  <h2>Verificando se um valor está numa faixa</h2>
+  <div class="tr-body">
+    <div class="code" data-code></div>
+    <div class="side">
+      <div class="panel"><h3>Memória</h3><div class="vars" data-vars></div></div>
+      <div class="panel" style="flex:1"><h3>Tela</h3><div class="term" data-term></div></div>
+    </div>
+  </div>
+  <div class="foot"><div class="narr" data-narr></div><div class="btns">
+    <button class="btn" data-act="back" aria-label="Passo anterior">‹</button>
+    <button class="btn main" data-act="next">Próximo passo</button>
+    <button class="btn" data-act="reset" aria-label="Recomeçar">↺</button></div></div>
+</section>
+
+<!-- 6 LOGIN (tracer) -->
+<section class="slide alt" id="login">
+  <div class="kicker">Exemplo 2: a tela de login</div>
+  <h2>Usuário E senha precisam estar certos</h2>
+  <div class="tr-body">
+    <div class="code" data-code></div>
+    <div class="side">
+      <div class="panel"><h3>Memória</h3><div class="vars" data-vars></div></div>
+      <div class="panel" style="flex:1"><h3>Tela</h3><div class="term" data-term></div></div>
+    </div>
+  </div>
+  <div class="foot"><div class="narr" data-narr></div><div class="btns">
+    <button class="btn" data-act="back" aria-label="Passo anterior">‹</button>
+    <button class="btn main" data-act="next">Próximo passo</button>
+    <button class="btn" data-act="reset" aria-label="Recomeçar">↺</button></div></div>
+</section>
+
+<!-- 7 LAB -->
+<section class="slide" id="lab">
+  <div class="kicker">Agora no Colab de verdade</div>
+  <h2>Testa as suas regras com vários valores</h2>
+  <div class="lab2-grid">
+    <div class="nb" data-lab style="align-self:start;width:100%">
+      <div class="nb-tools"><span>+ Código</span><span>+ Texto</span><span style="margin-left:auto;background:none;color:var(--ink2)">Shift + Enter executa</span></div>
+      <div class="nb-body"><div class="cell-c"><button class="run" aria-label="Executar">▶</button>
+        <textarea class="lab-area" spellcheck="false" aria-label="Célula de código">idade = int(input("Sua idade: "))
+print("Pode votar?", idade >= 16)</textarea>
+        <div class="outp"></div></div></div>
+    </div>
+    <div class="chal">
+      <p class="small">Clica para testar aqui, depois faz no seu Colab:</p>
+      <div data-code='idade = int(input("Sua idade: "))&#10;print("Maior de idade?", idade >= 18)&#10;print("Pode tirar carteira?", idade >= 18)&#10;print("Paga meia no cinema?", idade < 18 or idade >= 60)'>1. Validando a idade</div>
+      <div data-code='nota = float(input("Nota: "))&#10;valida = nota >= 0 and nota <= 10&#10;print("A nota é válida?", valida)'>2. Nota entre 0 e 10</div>
+      <div data-code='usuario = input("Usuário: ")&#10;senha = input("Senha: ")&#10;ok = usuario == "algo" and senha == "peixe123"&#10;print("Acesso liberado?", ok)'>3. Login simples</div>
+      <div data-code='n = int(input("Um número: "))&#10;print("É par?", n % 2 == 0)&#10;print("É positivo?", n > 0)&#10;print("Par e positivo?", n % 2 == 0 and n > 0)'>4. Par e positivo (desafio!)</div>
+    </div>
+  </div>
+  <div class="bubble lab-bub" style="right:250px;bottom:170px;opacity:0"></div>
+  <div class="algo lab-algo" data-pose="neutral" style="position:absolute;right:70px;bottom:40px;width:150px"></div>
+</section>
+
+<!-- 8 DICA DO % -->
+<section class="slide hot" id="resto">
+  <div class="kicker">Truque para o desafio 4</div>
+  <h2>O sinal % dá o resto da divisão</h2>
+  <div class="g3" style="max-width:1200px">
+    <div class="kcard"><h3>7 % 2</h3><p>7 dividido por 2 dá 3 e sobra 1.</p><div class="ex">7 % 2 → 1</div></div>
+    <div class="kcard" data-at="1"><h3>8 % 2</h3><p>8 dividido por 2 dá 4 e não sobra nada.</p><div class="ex">8 % 2 → 0</div></div>
+    <div class="kcard" data-at="2"><h3>n % 2 == 0</h3><p>Se o resto da divisão por 2 é zero, o número é <b>par</b>!</p><div class="ex">10 % 2 == 0 → True</div></div>
+  </div>
+  <div class="algo" data-pose="think" data-poses="0:think,2:happy" style="position:absolute;right:100px;bottom:60px;width:180px"></div>
+</section>
+
+<!-- 9 FIM -->
+<section class="slide cover" id="fim">
+  <div class="kicker">Pra fechar</div>
+  <h2 style="font-size:60px;max-width:960px">Hoje você escreveu regras de verdade: validou nota, idade e até senha.</h2>
+  <p class="big" style="margin-top:30px;max-width:900px">Na próxima aula tem revisão rapidinha e depois a Tarefa da semana, lá na Sala do Futuro.</p>
+  <div class="floe"></div>
+  <div class="algo" data-pose="wave"></div>
+</section>

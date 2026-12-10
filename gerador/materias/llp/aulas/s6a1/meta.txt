@@ -1,0 +1,2 @@
+Semana 6, aula 1: operadores relacionais e lógicos
+Aula interativa sobre George Boole e a lógica de verdadeiro e falso, portas lógicas com interruptores e lâmpadas, os operadores de comparação do Python, and, or e not e tabelas-verdade, guiada pelo pinguim Algo. Navega com setas como um deck de slides.

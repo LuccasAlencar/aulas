@@ -1,0 +1,2 @@
+Semana 6, aulas 2 e 3: disputa e regras em Python
+Disputa entre dois times de verdadeiro ou falso com expressões, placar e cronômetro, seguida de prática guiada pelo pinguim Algo: faixa de valores, login simples, número par e um laboratório de Python com input() que roda na própria página. Navega com setas como um deck de slides.

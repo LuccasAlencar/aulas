@@ -117,6 +117,26 @@
     "Revisão e Tarefa",
     "Desafio do câmbio e Tarefa na Sala do Futuro"
    ]
+  ],
+  "6": [
+   [
+    "s6a1",
+    "Aula 1",
+    "Verdadeiro ou falso?",
+    "Boole, portas lógicas, comparações, and, or e not"
+   ],
+   [
+    "s6a2",
+    "Aulas 2 e 3",
+    "Disputa e regras em Python",
+    "Verdadeiro ou falso em times, faixa de valores e login"
+   ],
+   [
+    "s6a4",
+    "Aula 4",
+    "Revisão e Tarefa",
+    "Desafio de True e False e Tarefa na Sala do Futuro"
+   ]
   ]
  }
 }
