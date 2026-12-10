@@ -1,2 +1,0 @@
-stash/mascote.js
-main.js

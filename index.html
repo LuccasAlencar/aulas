@@ -3,22 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Aulas de LLP com o Algo</title>
-<meta name="claude:search" content="Site com todas as aulas de Lógica e Linguagem de Programação do ano, organizadas por bimestre e semana, guiadas pelo mascote Algo, um pinguim. Cada semana mostra o tema, as datas e as quatro aulas; as que já estão prontas abrem como apresentações interativas. Funciona como um índice ou plano de curso navegável.">
+<title>Aulas com o Algo</title>
+<meta name="claude:search" content="Página inicial do site de aulas do professor, guiado pelo mascote Algo, um pinguim. Lista as matérias; cada uma abre uma página com bimestres, semanas e as aulas interativas prontas.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
 /*
-VOICE: o mural da sala do professor, animado mas organizado.
-IDEA: um mapa de expedição polar: o ano é uma trilha de semanas que o Algo percorre.
-PICTURE: o Algo acenando sobre o bloco de gelo, ao lado do título.
-COLOUR and TYPE: gelo, tinta, laranja do bico e verde-água do cachecol; Fredoka e Nunito.
-LAYOUT: faixa de abertura, filtros por bimestre, e uma lista de semanas com as aulas como cartões.
+VOICE: a porta da sala: acolhedora, direta.
+IDEA: o Algo recebe na entrada e aponta as matérias, cada uma um cartão grande.
+COLOUR and TYPE: gelo, tinta, laranja e verde-água; Fredoka e Nunito.
+LAYOUT: faixa de abertura com o Algo e uma grade de cartões de matéria.
 */
 :root{--ice:#e6f3f8;--ice2:#cfe8f1;--ink:#0d2a44;--ink2:#3c5a74;--orange:#ff8a2a;--orange2:#ffb26b;--teal:#17a398;--pink:#ff9fb3;color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--ice);color:var(--ink);font:500 17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;font-weight:600;line-height:1.05;margin:0;text-wrap:balance}
+h1,h2{font-family:Fredoka,Nunito,sans-serif;font-weight:600;line-height:1.05;margin:0;text-wrap:balance}
 /* ---------- Algo ---------- */
 .algo{width:160px;aspect-ratio:200/250;position:relative}
 .algo svg{width:100%;height:100%;overflow:visible;display:block}
@@ -49,45 +48,35 @@ h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;font-weight:600;line-height:1.05;
 .bubble::after{content:"";position:absolute;bottom:-14px;left:40px;border:14px solid transparent;border-top-color:#fff;border-bottom:0}
 
 
-.hero{background:var(--ice2);padding:clamp(28px,5vw,64px) max(5vw,16px) 0;position:relative;overflow:hidden}
+.hero{background:var(--ice2);padding:clamp(28px,5vw,64px) max(5vw,16px) 0;overflow:hidden}
 .hero-in{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:24px;align-items:end}
 .kick{font:600 18px Fredoka;color:var(--teal);margin-bottom:10px}
-.hero h1{font-size:clamp(34px,5.4vw,60px)}
-.hero p{font-size:19px;color:var(--ink2);max-width:640px;margin:16px 0 0}
-.stats{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0 clamp(28px,4vw,48px)}
-.stat{background:#fff;border-radius:16px;padding:10px 16px;font-weight:800}.stat b{font:700 26px Fredoka;color:var(--orange);margin-right:6px}
+.hero h1{font-size:clamp(36px,5.8vw,64px)}
+.hero p{font-size:19px;color:var(--ink2);max-width:620px;margin:16px 0 clamp(36px,5vw,64px)}
 .pic{position:relative;height:300px}
 .pic .floe{position:absolute;left:10px;right:10px;bottom:-30px;height:110px;background:#fff;border-radius:50%;box-shadow:0 18px 0 #a9d3e3}
 .pic .algo{position:absolute;left:50%;bottom:40px;width:190px;margin-left:-95px}
-.bar{position:sticky;top:0;z-index:5;background:var(--ice);border-bottom:2px solid var(--ice2)}
-.chips{max-width:1240px;margin:0 auto;padding:12px max(5vw,16px);display:flex;gap:8px;overflow-x:auto}
-.chip{flex:none;font:700 16px Nunito;border:2px solid var(--ink);background:#fff;color:var(--ink);border-radius:999px;padding:0 16px;min-height:44px;cursor:pointer}
-.chip[aria-pressed=true]{background:var(--ink);color:#fff}
-.chip:focus-visible,.card:focus-visible{outline:4px solid var(--teal);outline-offset:2px}
-main{max-width:1240px;margin:0 auto;padding:24px max(5vw,16px) 64px}
-.bim{margin-top:28px}.bim h2{font-size:30px;margin-bottom:6px}.bim .sub{color:var(--ink2);margin:0 0 14px}
-.week{background:#fff;border-radius:22px;padding:18px 20px;margin-bottom:14px;display:grid;grid-template-columns:150px minmax(0,1fr);gap:18px}
-.week.soon{background:rgba(255,255,255,.55)}
-.wn{font:700 22px Fredoka}.wd{color:var(--ink2);font-size:15px;white-space:nowrap}
-.wk-k{display:inline-block;margin-top:6px;font:700 12px Nunito;letter-spacing:.02em;background:var(--ice);border-radius:999px;padding:2px 10px;color:var(--ink2)}
-.wt{font:600 21px Fredoka;margin-bottom:10px}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
-.card{display:block;text-decoration:none;color:var(--ink);background:var(--ice);border-radius:16px;padding:12px 14px;border:3px solid transparent;transition:border-color .15s,transform .15s}
-.card:hover{border-color:var(--orange);transform:translateY(-2px)}
-.card .l{font:700 13px Nunito;color:var(--teal)}.card h3{font-size:19px;margin:3px 0 4px}.card p{margin:0;font-size:14px;color:var(--ink2);line-height:1.4}
-.soonmsg{color:var(--ink2);font-size:15px}
+main{max-width:1240px;margin:0 auto;padding:36px max(5vw,16px) 64px}
+main>h2{font-size:30px;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.mat{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:var(--ink);background:#fff;border-radius:24px;padding:22px 24px;border:3px solid transparent;transition:border-color .15s,transform .15s}
+.mat:hover{border-color:var(--orange);transform:translateY(-3px)}
+.mat:focus-visible{outline:4px solid var(--teal);outline-offset:2px}
+.mat .tag{align-self:flex-start;font:700 13px Nunito;background:var(--ice);border-radius:999px;padding:2px 10px;color:var(--ink2)}
+.mat h2{font-size:27px}.mat p{margin:0;color:var(--ink2);flex:1}
+.mat .go{font:800 16px Nunito;color:var(--teal)}
+.soon{border:3px dashed #a9cfdd;border-radius:24px;padding:22px 24px;color:var(--ink2);display:flex;align-items:center}
 footer{text-align:center;color:var(--ink2);font-size:14px;padding:0 16px 40px}
-@media(max-width:760px){.hero-in{grid-template-columns:1fr}.pic{height:230px;order:-1}.pic .floe{bottom:10px;height:70px;box-shadow:0 12px 0 #a9d3e3}.pic .algo{width:140px;margin-left:-70px;bottom:44px}.week{grid-template-columns:1fr;gap:8px}}
+@media(max-width:760px){.hero-in{grid-template-columns:1fr}.pic{height:230px;order:-1}.pic .floe{bottom:10px;height:70px;box-shadow:0 12px 0 #a9d3e3}.pic .algo{width:140px;margin-left:-70px;bottom:44px}.hero p{margin-bottom:32px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <header class="hero"><div class="hero-in">
   <div>
-    <div class="kick">Lógica e Linguagem de Programação · 2027</div>
-    <h1>As aulas do ano, com o Algo de guia</h1>
-    <p>Escolhe a semana e abre a aula. Cada uma é uma apresentação interativa: use as setas do teclado para avançar e o botão "Aulas" para voltar para cá.</p>
-    <div class="stats"><span class="stat"><b>7</b>aulas prontas</span><span class="stat"><b>45</b>semanas no ano</span><span class="stat"><b>4</b>bimestres</span></div>
+    <div class="kick">Aulas com o Algo · 2027</div>
+    <h1>Bora pra aula? Escolhe a matéria.</h1>
+    <p>Cada matéria tem o ano inteiro organizado por bimestre e semana. Lá dentro é só abrir a aula do dia e seguir com as setas do teclado.</p>
   </div>
   <div class="pic"><div class="floe"></div><div class="algo" data-pose="wave"><svg viewBox="0 0 200 250" aria-hidden="true">
 <ellipse class="a-shadow" cx="100" cy="238" rx="58" ry="8"/>
@@ -109,32 +98,10 @@ footer{text-align:center;color:var(--ink2);font-size:14px;padding:0 16px 40px}
 <text class="a-q" x="150" y="44">?</text>
 </svg></div></div>
 </div></header>
-<nav class="bar" aria-label="Filtrar por bimestre"><div class="chips" id="chips"></div></nav>
-<main id="list"></main>
-<footer>Aulas em construção: as próximas semanas aparecem aqui assim que ficarem prontas.</footer>
-<script>
-{
-const W=[{"n": 1, "b": 1, "d": "11/02 a 12/02", "k": "Acolhimento", "t": "Acolhimento: a disciplina e como o computador funciona", "a": [{"f": "s1a1", "l": "Aula 1", "t": "Bem-vindos à programação", "s": "Conheça o Algo, o mapa do ano e os combinados"}, {"f": "s1a2", "l": "Aula 2", "t": "Do ábaco ao celular", "s": "História do computador e como ele funciona por dentro"}, {"f": "s1a3", "l": "Aula 3", "t": "Primeiro código no Colab", "s": "O Colab, o print() e o laboratório de código"}, {"f": "s1a4", "l": "Aula 4", "t": "Quiz diagnóstico", "s": "12 perguntas para conhecer a turma"}]}, {"n": 2, "b": 1, "d": "15/02 a 19/02", "k": "Conteúdo", "t": "O que é programar: algoritmos e fluxogramas", "a": [{"f": "s2a1", "l": "Aula 1", "t": "O que é um algoritmo", "s": "al-Khwarizmi, o miojo e o fluxograma do café"}, {"f": "s2a2", "l": "Aulas 2 e 3", "t": "Disputa e prática", "s": "Times, fluxogramas com decisão e print()"}, {"f": "s2a4", "l": "Aula 4", "t": "Revisão e Tarefa", "s": "Revisão da semana e Tarefa na Sala do Futuro"}]}, {"n": 3, "b": 1, "d": "22/02 a 26/02", "k": "Conteúdo", "t": "Variáveis e tipos de dados", "a": []}, {"n": 4, "b": 1, "d": "01/03 a 05/03", "k": "Conteúdo", "t": "Entrada e processamento de dados", "a": []}, {"n": 5, "b": 1, "d": "08/03 a 12/03", "k": "Conteúdo", "t": "Saída formatada e programas integrados", "a": []}, {"n": 6, "b": 1, "d": "15/03 a 19/03", "k": "Conteúdo", "t": "Operadores relacionais e lógicos", "a": []}, {"n": 7, "b": 1, "d": "22/03 a 26/03", "k": "Conteúdo", "t": "Decisão simples: if", "a": []}, {"n": 8, "b": 1, "d": "29/03 a 02/04", "k": "Conteúdo", "t": "Decisão composta: if/else", "a": []}, {"n": 9, "b": 1, "d": "05/04 a 09/04", "k": "Conteúdo", "t": "Várias condições: elif e decisões aninhadas", "a": []}, {"n": 10, "b": 1, "d": "12/04 a 16/04", "k": "Conteúdo", "t": "Projeto guiado: do fluxograma ao programa", "a": []}, {"n": 11, "b": 1, "d": "19/04 a 23/04", "k": "Avaliação", "t": "Revisão e avaliação do 1º bimestre", "a": []}, {"n": 12, "b": 2, "d": "26/04 a 30/04", "k": "Conteúdo", "t": "Repetição com while: contador e sentinela", "a": []}, {"n": 13, "b": 2, "d": "03/05 a 07/05", "k": "Conteúdo", "t": "while na prática: depuração e acumuladores", "a": []}, {"n": 14, "b": 2, "d": "10/05 a 14/05", "k": "Conteúdo", "t": "Repetição com for e range()", "a": []}, {"n": 15, "b": 2, "d": "17/05 a 21/05", "k": "Conteúdo", "t": "for sobre textos e coleções", "a": []}, {"n": 16, "b": 2, "d": "24/05 a 28/05", "k": "Conteúdo", "t": "Laços aninhados", "a": []}, {"n": 17, "b": 2, "d": "31/05 a 04/06", "k": "Conteúdo", "t": "Vetores (listas): criar e percorrer", "a": []}, {"n": 18, "b": 2, "d": "07/06 a 11/06", "k": "Conteúdo", "t": "Vetores: busca e estatísticas", "a": []}, {"n": 19, "b": 2, "d": "14/06 a 18/06", "k": "Conteúdo", "t": "Matrizes (listas de listas)", "a": []}, {"n": 20, "b": 2, "d": "21/06 a 25/06", "k": "Avaliação", "t": "Desafios com listas e matrizes, revisão e avaliação", "a": []}, {"n": 21, "b": 2, "d": "28/06 a 02/07", "k": "Conteúdo", "t": "Funções: definir, chamar, parâmetros e retorno", "a": []}, {"n": 22, "b": 2, "d": "05/07 a 06/07", "k": "Devolutiva", "t": "Devolutiva e fechamento do semestre", "a": []}, {"n": 23, "b": 3, "d": "26/07 a 30/07", "k": "Conteúdo", "t": "Funções na prática: retomada pós-férias", "a": []}, {"n": 24, "b": 3, "d": "02/08 a 06/08", "k": "Conteúdo", "t": "Boas práticas: nomes claros e funções reutilizáveis", "a": []}, {"n": 25, "b": 3, "d": "09/08 a 13/08", "k": "Conteúdo", "t": "Biblioteca de utilidades e revisão por pares", "a": []}, {"n": 26, "b": 3, "d": "16/08 a 20/08", "k": "Conteúdo", "t": "Documentação, testes e depuração", "a": []}, {"n": 27, "b": 3, "d": "23/08 a 27/08", "k": "Conteúdo", "t": "Strings: métodos de busca e substituição", "a": []}, {"n": 28, "b": 3, "d": "30/08 a 03/09", "k": "Conteúdo", "t": "Strings: fatiamento, f-strings e parsing", "a": []}, {"n": 29, "b": 3, "d": "06/09 a 10/09", "k": "Conteúdo", "t": "Arquivos: abrir e ler", "a": []}, {"n": 30, "b": 3, "d": "13/09 a 17/09", "k": "Conteúdo", "t": "Arquivos: escrever relatórios e usar CSV", "a": []}, {"n": 31, "b": 3, "d": "20/09 a 24/09", "k": "Conteúdo", "t": "Revisão integrada e miniprojeto", "a": []}, {"n": 32, "b": 3, "d": "27/09 a 01/10", "k": "Avaliação", "t": "Revisão e avaliação do 3º bimestre", "a": []}, {"n": 33, "b": 3, "d": "04/10 a 05/10", "k": "Devolutiva", "t": "Devolutiva do 3º bimestre", "a": []}, {"n": 34, "b": 4, "d": "06/10 a 08/10", "k": "Conteúdo", "t": "Abertura do projeto: como um programa com menu se organiza", "a": []}, {"n": 35, "b": 4, "d": "11/10 a 15/10", "k": "Conteúdo", "t": "Construindo o menu do projeto", "a": []}, {"n": 36, "b": 4, "d": "18/10 a 22/10", "k": "Conteúdo", "t": "Validar entradas e primeira opção funcional", "a": []}, {"n": 37, "b": 4, "d": "25/10 a 29/10", "k": "Conteúdo", "t": "Programa interativo: tentativas e pontuação", "a": []}, {"n": 38, "b": 4, "d": "01/11 a 05/11", "k": "Conteúdo", "t": "Quiz temático no terminal", "a": []}, {"n": 39, "b": 4, "d": "08/11 a 12/11", "k": "Conteúdo", "t": "Cadastros em memória: incluir e consultar", "a": []}, {"n": 40, "b": 4, "d": "15/11 a 19/11", "k": "Conteúdo", "t": "Cadastros: listar, alterar e remover", "a": []}, {"n": 41, "b": 4, "d": "22/11 a 26/11", "k": "Conteúdo", "t": "Médias, faixas e classificação", "a": []}, {"n": 42, "b": 4, "d": "29/11 a 03/12", "k": "Conteúdo", "t": "Do menu ao sistema completo", "a": []}, {"n": 43, "b": 4, "d": "06/12 a 10/12", "k": "Avaliação", "t": "Organizar, testar e apresentar o projeto", "a": []}, {"n": 44, "b": 4, "d": "13/12 a 17/12", "k": "Dezembro leve", "t": "Mostra de projetos e desafios livres", "a": []}, {"n": 45, "b": 4, "d": "20/12 a 22/12", "k": "Dezembro leve", "t": "Encerramento do ano", "a": []}];
-const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-const BN={1:'1º bimestre',2:'2º bimestre',3:'3º bimestre',4:'4º bimestre'};
-const BS={1:'Pensar como programador: algoritmos, variáveis e decisões',2:'Repetir sem cansar: laços, listas e funções',3:'Código caprichado: funções, textos e arquivos',4:'O seu próprio sistema: o projeto do ano'};
-const chips=document.getElementById('chips'),list=document.getElementById('list');
-let f='prontas';try{f=localStorage.getItem('llp-filtro')||'prontas'}catch(e){}
-const opts=[['prontas','Aulas prontas'],['todas','Ano todo'],['1',BN[1]],['2',BN[2]],['3',BN[3]],['4',BN[4]]];
-function draw(){
-  chips.innerHTML=opts.map(([k,t])=>'<button class="chip" data-k="'+k+'" aria-pressed="'+(k===f)+'">'+esc(t)+'</button>').join('');
-  const ws=W.filter(w=>f==='todas'||(f==='prontas'?w.a.length:String(w.b)===f));
-  let html='',lastB=0;
-  for(const w of ws){
-    if(w.b!==lastB){if(lastB)html+='</section>';html+='<section class="bim"><h2>'+BN[w.b]+'</h2><p class="sub">'+esc(BS[w.b])+'</p>';lastB=w.b}
-    html+='<article class="week'+(w.a.length?'':' soon')+'"><div><div class="wn">Semana '+w.n+'</div><div class="wd">'+esc(w.d)+'</div><span class="wk-k">'+esc(w.k)+'</span></div><div><div class="wt">'+esc(w.t)+'</div>'+
-      (w.a.length?'<div class="cards">'+w.a.map(a=>'<a class="card" href="aulas/'+esc(a.f)+'.html"><div class="l">'+esc(a.l)+'</div><h3>'+esc(a.t)+'</h3><p>'+esc(a.s)+'</p></a>').join('')+'</div>':'<div class="soonmsg">Em breve</div>')+'</div></article>';
-  }
-  list.innerHTML=html+(lastB?'</section>':'');
-}
-chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;f=b.dataset.k;try{localStorage.setItem('llp-filtro',f)}catch(x){}draw()});
-draw();
-}
-</script>
+<main>
+  <h2>Matérias</h2>
+  <div class="grid"><a class="mat" href="llp/index.html"><span class="tag">2027</span><h2>Lógica e Linguagem de Programação</h2><p>Algoritmos, Python, decisões, laços, listas, funções, arquivos e um projeto final.</p><span class="go">7 aulas prontas · abrir →</span></a><div class="soon">Outras matérias vão aparecer aqui assim que as primeiras aulas ficarem prontas.</div></div>
+</main>
+<footer>1 matéria · 7 aulas prontas</footer>
 </body>
 </html>

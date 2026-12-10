@@ -1,0 +1,62 @@
+{
+ "slug": "llp",
+ "nome": "Lógica e Linguagem de Programação",
+ "ano": "2027",
+ "titulo": "As aulas do ano, com o Algo de guia",
+ "intro": "Escolhe a semana e abre a aula. Cada uma é uma apresentação interativa: use as setas do teclado para avançar e o botão \"Aulas\" para voltar para cá.",
+ "resumo": "Algoritmos, Python, decisões, laços, listas, funções, arquivos e um projeto final.",
+ "bimestres": {
+  "1": "Pensar como programador: algoritmos, variáveis e decisões",
+  "2": "Repetir sem cansar: laços, listas e funções",
+  "3": "Código caprichado: funções, textos e arquivos",
+  "4": "O seu próprio sistema: o projeto do ano"
+ },
+ "prontas": {
+  "1": [
+   [
+    "s1a1",
+    "Aula 1",
+    "Bem-vindos à programação",
+    "Conheça o Algo, o mapa do ano e os combinados"
+   ],
+   [
+    "s1a2",
+    "Aula 2",
+    "Do ábaco ao celular",
+    "História do computador e como ele funciona por dentro"
+   ],
+   [
+    "s1a3",
+    "Aula 3",
+    "Primeiro código no Colab",
+    "O Colab, o print() e o laboratório de código"
+   ],
+   [
+    "s1a4",
+    "Aula 4",
+    "Quiz diagnóstico",
+    "12 perguntas para conhecer a turma"
+   ]
+  ],
+  "2": [
+   [
+    "s2a1",
+    "Aula 1",
+    "O que é um algoritmo",
+    "al-Khwarizmi, o miojo e o fluxograma do café"
+   ],
+   [
+    "s2a2",
+    "Aulas 2 e 3",
+    "Disputa e prática",
+    "Times, fluxogramas com decisão e print()"
+   ],
+   [
+    "s2a4",
+    "Aula 4",
+    "Revisão e Tarefa",
+    "Revisão da semana e Tarefa na Sala do Futuro"
+   ]
+  ]
+ }
+}

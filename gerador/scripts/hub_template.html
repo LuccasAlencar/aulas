@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Aulas de LLP com o Algo</title>
-<meta name="claude:search" content="Site com todas as aulas de Lógica e Linguagem de Programação do ano, organizadas por bimestre e semana, guiadas pelo mascote Algo, um pinguim. Cada semana mostra o tema, as datas e as quatro aulas; as que já estão prontas abrem como apresentações interativas. Funciona como um índice ou plano de curso navegável.">
+<title>{{NOME}} · Aulas com o Algo</title>
+<meta name="claude:search" content="Página da matéria {{NOME}}: todas as aulas do ano, organizadas por bimestre e semana, guiadas pelo mascote Algo, um pinguim. Cada semana mostra o tema, as datas e as quatro aulas; as que já estão prontas abrem como apresentações interativas. Funciona como um índice ou plano de curso navegável.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -22,6 +22,7 @@ h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;font-weight:600;line-height:1.05;
 /*ALGOCSS*/
 .hero{background:var(--ice2);padding:clamp(28px,5vw,64px) max(5vw,16px) 0;position:relative;overflow:hidden}
 .hero-in{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:24px;align-items:end}
+.back{display:inline-flex;align-items:center;min-height:44px;margin:-10px 0 8px;font:800 16px Nunito;color:var(--ink);text-decoration:none;border-bottom:2px solid transparent}.back:hover{border-color:var(--orange)}
 .kick{font:600 18px Fredoka;color:var(--teal);margin-bottom:10px}
 .hero h1{font-size:clamp(34px,5.4vw,60px)}
 .hero p{font-size:19px;color:var(--ink2);max-width:640px;margin:16px 0 0}
@@ -55,10 +56,11 @@ footer{text-align:center;color:var(--ink2);font-size:14px;padding:0 16px 40px}
 <body>
 <header class="hero"><div class="hero-in">
   <div>
-    <div class="kick">Lógica e Linguagem de Programação · 2027</div>
-    <h1>As aulas do ano, com o Algo de guia</h1>
-    <p>Escolhe a semana e abre a aula. Cada uma é uma apresentação interativa: use as setas do teclado para avançar e o botão "Aulas" para voltar para cá.</p>
-    <div class="stats"><span class="stat"><b>{{READY}}</b>aulas prontas</span><span class="stat"><b>45</b>semanas no ano</span><span class="stat"><b>4</b>bimestres</span></div>
+    <a class="back" href="../index.html">← Todas as matérias</a>
+    <div class="kick">{{NOME}} · {{ANO}}</div>
+    <h1>{{TITULO}}</h1>
+    <p>{{INTRO}}</p>
+    <div class="stats"><span class="stat"><b>{{READY}}</b>aulas prontas</span><span class="stat"><b>{{SEMANAS}}</b>semanas no ano</span><span class="stat"><b>4</b>bimestres</span></div>
   </div>
   <div class="pic"><div class="floe"></div><div class="algo" data-pose="wave"><!--ALGO--></div></div>
 </div></header>
@@ -70,9 +72,9 @@ footer{text-align:center;color:var(--ink2);font-size:14px;padding:0 16px 40px}
 const W=/*DATA*/;
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const BN={1:'1º bimestre',2:'2º bimestre',3:'3º bimestre',4:'4º bimestre'};
-const BS={1:'Pensar como programador: algoritmos, variáveis e decisões',2:'Repetir sem cansar: laços, listas e funções',3:'Código caprichado: funções, textos e arquivos',4:'O seu próprio sistema: o projeto do ano'};
+const BS=/*BIMS*/;
 const chips=document.getElementById('chips'),list=document.getElementById('list');
-let f='prontas';try{f=localStorage.getItem('llp-filtro')||'prontas'}catch(e){}
+let f='prontas';try{f=localStorage.getItem('{{SLUG}}-filtro')||'prontas'}catch(e){}
 const opts=[['prontas','Aulas prontas'],['todas','Ano todo'],['1',BN[1]],['2',BN[2]],['3',BN[3]],['4',BN[4]]];
 function draw(){
   chips.innerHTML=opts.map(([k,t])=>'<button class="chip" data-k="'+k+'" aria-pressed="'+(k===f)+'">'+esc(t)+'</button>').join('');
@@ -85,7 +87,7 @@ function draw(){
   }
   list.innerHTML=html+(lastB?'</section>':'');
 }
-chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;f=b.dataset.k;try{localStorage.setItem('llp-filtro',f)}catch(x){}draw()});
+chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;f=b.dataset.k;try{localStorage.setItem('{{SLUG}}-filtro',f)}catch(x){}draw()});
 draw();
 }
 </script>

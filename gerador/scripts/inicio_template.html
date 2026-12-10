@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aulas com o Algo</title>
+<meta name="claude:search" content="Página inicial do site de aulas do professor, guiado pelo mascote Algo, um pinguim. Lista as matérias; cada uma abre uma página com bimestres, semanas e as aulas interativas prontas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: a porta da sala: acolhedora, direta.
+IDEA: o Algo recebe na entrada e aponta as matérias, cada uma um cartão grande.
+COLOUR and TYPE: gelo, tinta, laranja e verde-água; Fredoka e Nunito.
+LAYOUT: faixa de abertura com o Algo e uma grade de cartões de matéria.
+*/
+:root{--ice:#e6f3f8;--ice2:#cfe8f1;--ink:#0d2a44;--ink2:#3c5a74;--orange:#ff8a2a;--orange2:#ffb26b;--teal:#17a398;--pink:#ff9fb3;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--ice);color:var(--ink);font:500 17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Fredoka,Nunito,sans-serif;font-weight:600;line-height:1.05;margin:0;text-wrap:balance}
+/*ALGOCSS*/
+.hero{background:var(--ice2);padding:clamp(28px,5vw,64px) max(5vw,16px) 0;overflow:hidden}
+.hero-in{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:24px;align-items:end}
+.kick{font:600 18px Fredoka;color:var(--teal);margin-bottom:10px}
+.hero h1{font-size:clamp(36px,5.8vw,64px)}
+.hero p{font-size:19px;color:var(--ink2);max-width:620px;margin:16px 0 clamp(36px,5vw,64px)}
+.pic{position:relative;height:300px}
+.pic .floe{position:absolute;left:10px;right:10px;bottom:-30px;height:110px;background:#fff;border-radius:50%;box-shadow:0 18px 0 #a9d3e3}
+.pic .algo{position:absolute;left:50%;bottom:40px;width:190px;margin-left:-95px}
+main{max-width:1240px;margin:0 auto;padding:36px max(5vw,16px) 64px}
+main>h2{font-size:30px;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.mat{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:var(--ink);background:#fff;border-radius:24px;padding:22px 24px;border:3px solid transparent;transition:border-color .15s,transform .15s}
+.mat:hover{border-color:var(--orange);transform:translateY(-3px)}
+.mat:focus-visible{outline:4px solid var(--teal);outline-offset:2px}
+.mat .tag{align-self:flex-start;font:700 13px Nunito;background:var(--ice);border-radius:999px;padding:2px 10px;color:var(--ink2)}
+.mat h2{font-size:27px}.mat p{margin:0;color:var(--ink2);flex:1}
+.mat .go{font:800 16px Nunito;color:var(--teal)}
+.soon{border:3px dashed #a9cfdd;border-radius:24px;padding:22px 24px;color:var(--ink2);display:flex;align-items:center}
+footer{text-align:center;color:var(--ink2);font-size:14px;padding:0 16px 40px}
+@media(max-width:760px){.hero-in{grid-template-columns:1fr}.pic{height:230px;order:-1}.pic .floe{bottom:10px;height:70px;box-shadow:0 12px 0 #a9d3e3}.pic .algo{width:140px;margin-left:-70px;bottom:44px}.hero p{margin-bottom:32px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="hero-in">
+  <div>
+    <div class="kick">Aulas com o Algo · 2027</div>
+    <h1>Bora pra aula? Escolhe a matéria.</h1>
+    <p>Cada matéria tem o ano inteiro organizado por bimestre e semana. Lá dentro é só abrir a aula do dia e seguir com as setas do teclado.</p>
+  </div>
+  <div class="pic"><div class="floe"></div><div class="algo" data-pose="wave"><!--ALGO--></div></div>
+</div></header>
+<main>
+  <h2>Matérias</h2>
+  <div class="grid"><!--MATERIAS--><div class="soon">Outras matérias vão aparecer aqui assim que as primeiras aulas ficarem prontas.</div></div>
+</main>
+<footer>{{N}} · {{AULAS}} aulas prontas</footer>
+</body>
+</html>
