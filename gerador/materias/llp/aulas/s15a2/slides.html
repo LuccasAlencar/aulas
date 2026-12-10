@@ -1,0 +1,119 @@
+<!-- 1 CAPA -->
+<section class="slide cover" id="capa">
+  <div class="berg" style="left:900px;bottom:0;width:420px;height:300px"></div>
+  <div class="berg" style="left:1250px;bottom:0;width:300px;height:420px;background:#c6e3ee"></div>
+  <div class="kicker">Semana 15 · Aulas 2 e 3</div>
+  <h1 style="max-width:1000px">Letra por letra</h1>
+  <p class="big">Primeiro um quiz de "o que este for imprime?". Depois você conta vogais, inverte palavras e monta tabuadas.</p>
+  <div class="floe"></div>
+  <div class="algo" data-pose="wave"></div>
+</section>
+
+<!-- 2 REGRAS -->
+<section class="slide hot" id="regras">
+  <div class="kicker">Como funciona o quiz</div>
+  <h2>Uma volta para cada coisa</h2>
+  <div class="steps">
+    <div class="stp" data-at="1"><div class="n">1</div><div><h3>Olha o que vem depois do in</h3><p>Um range? Um texto? Uma lista? Cada item vira uma volta.</p></div></div>
+    <div class="stp" data-at="2"><div class="n">2</div><div><h3>Espaço e pontuação também contam</h3><p>"oi!" tem 3 caracteres, e "a b" também tem 3.</p></div></div>
+    <div class="stp" data-at="3"><div class="n">3</div><div><h3>Resposta com os dedos, no "já!"</h3><p>30 segundos por pergunta.</p></div></div>
+  </div>
+  <div class="algo" data-pose="think" data-poses="0:think,3:happy" style="position:absolute;right:110px;bottom:70px;width:210px"></div>
+</section>
+
+<!-- 3 QUIZ -->
+<section class="slide" id="quiz15"></section>
+
+<!-- 4 PRÁTICA -->
+<section class="slide alt" id="pratica">
+  <div class="kicker">Agora é hora da prática</div>
+  <h2 style="max-width:1150px">Qual ferramenta resolve?</h2>
+  <div class="sortq" style="max-width:1400px">
+    <div class="sitem"><span style="flex:1">Contar quantas vezes aparece uma letra</span><span class="ans mono" data-r="1">for + if + contador</span></div>
+    <div class="sitem"><span style="flex:1">Saber se uma letra é vogal</span><span class="ans mono" data-r="2">if letra in "aeiou":</span></div>
+    <div class="sitem"><span style="flex:1">Montar um texto letra por letra</span><span class="ans mono" data-r="3">novo = novo + letra</span></div>
+    <div class="sitem"><span style="flex:1">Ignorar maiúsculas e minúsculas</span><span class="ans mono" data-r="4">palavra.lower()</span></div>
+  </div>
+  <div class="algo" data-pose="think" data-poses="0:think,4:happy" style="position:absolute;right:60px;bottom:30px;width:150px"></div>
+</section>
+
+<!-- 5 TRACER CONTAGEM -->
+<section class="slide" id="conta">
+  <div class="kicker">Exemplo resolvido: a pessoa escolhe a letra</div>
+  <h2>Quantas vezes aparece?</h2>
+  <div class="tr-body">
+    <div class="code" data-code></div>
+    <div class="side">
+      <div class="panel"><h3>Memória</h3><div class="vars" data-vars></div></div>
+      <div class="panel" style="flex:1"><h3>Tela</h3><div class="term" data-term></div></div>
+    </div>
+  </div>
+  <div class="foot"><div class="narr" data-narr></div><div class="btns">
+    <button class="btn" data-act="back" aria-label="Passo anterior">‹</button>
+    <button class="btn main" data-act="next">Próximo passo</button>
+    <button class="btn" data-act="reset" aria-label="Recomeçar">↺</button></div></div>
+</section>
+
+<!-- 6 TRACER COFRINHO -->
+<section class="slide alt" id="tabuada">
+  <div class="kicker">Exemplo 2: o for com range de novo</div>
+  <h2>A tabuada que a pessoa escolhe</h2>
+  <div class="tr-body">
+    <div class="code" data-code></div>
+    <div class="side">
+      <div class="panel"><h3>Memória</h3><div class="vars" data-vars></div></div>
+      <div class="panel" style="flex:1"><h3>Tela</h3><div class="term" data-term></div></div>
+    </div>
+  </div>
+  <div class="foot"><div class="narr" data-narr></div><div class="btns">
+    <button class="btn" data-act="back" aria-label="Passo anterior">‹</button>
+    <button class="btn main" data-act="next">Próximo passo</button>
+    <button class="btn" data-act="reset" aria-label="Recomeçar">↺</button></div></div>
+</section>
+
+<!-- 7 LAB -->
+<section class="slide" id="lab">
+  <div class="kicker">Agora no Colab de verdade</div>
+  <h2>Brinca com as palavras</h2>
+  <div class="lab2-grid">
+    <div class="nb" data-lab style="align-self:start;width:100%">
+      <div class="nb-tools"><span>+ Código</span><span>+ Texto</span><span style="margin-left:auto;background:none;color:var(--ink2)">Shift + Enter executa · Tab recua</span></div>
+      <div class="nb-body"><div class="cell-c"><button class="run" aria-label="Executar">▶</button>
+        <textarea class="lab-area" spellcheck="false" aria-label="Célula de código" style="min-height:330px">palavra = input("Palavra: ")
+for letra in palavra:
+    print(letra)</textarea>
+        <div class="outp"></div></div></div>
+    </div>
+    <div class="chal">
+      <p class="small">Clica para testar aqui, depois faz no seu Colab:</p>
+      <div data-code='frase = input("Frase: ").lower()&#10;vogais = 0&#10;for letra in frase:&#10;    if letra in "aeiou":&#10;        vogais = vogais + 1&#10;print("Vogais:", vogais)'>1. Contar vogais</div>
+      <div data-code='palavra = input("Palavra: ")&#10;invertida = ""&#10;for letra in palavra:&#10;    invertida = letra + invertida&#10;print(invertida)'>2. Inverter palavra</div>
+      <div data-code='palavra = input("Palavra: ")&#10;for letra in palavra:&#10;    print(letra, end="-")&#10;print()'>3. Soletrar com tracinho</div>
+      <div data-code='n = int(input("Tabuada do: "))&#10;ate = int(input("Até: "))&#10;for i in range(1, ate + 1):&#10;    print(f"{n} x {i} = {n * i}")'>4. Tabuada até onde quiser</div>
+      <div data-code='palavra = input("Palavra: ").lower()&#10;invertida = ""&#10;for letra in palavra:&#10;    invertida = letra + invertida&#10;if palavra == invertida:&#10;    print("É um palíndromo!")&#10;else:&#10;    print("Não é palíndromo.")'>5. Desafio: palíndromo</div>
+    </div>
+  </div>
+  <div class="bubble lab-bub" style="right:250px;bottom:150px;opacity:0"></div>
+  <div class="algo lab-algo" data-pose="neutral" style="position:absolute;right:70px;bottom:40px;width:150px"></div>
+</section>
+
+<!-- 8 DESAFIO -->
+<section class="slide hot" id="desafio">
+  <div class="kicker">Terminou tudo? Desafio extra</div>
+  <h2 style="max-width:1150px">O desafio das tabuadas</h2>
+  <div class="steps" style="max-width:1100px">
+    <div class="stp" data-at="1"><div class="n">1</div><div><h3>Tabuada caprichada</h3><p>Mostra a tabuada com os números alinhados: use f"{n:2} x {i:2} = {n * i:3}".</p></div></div>
+    <div class="stp" data-at="2"><div class="n">2</div><div><h3>Só os resultados pares</h3><p>Da tabuada do 7, mostra só as linhas em que o resultado é par.</p></div></div>
+    <div class="stp" data-at="3"><div class="n">3</div><div><h3>Duas tabuadas</h3><p>Pede dois números e mostra a tabuada de cada um. Dá para fazer com dois fors, um depois do outro. Semana que vem tem um jeito ainda melhor!</p></div></div>
+  </div>
+  <div class="algo" data-pose="think" data-poses="0:think,3:happy" style="position:absolute;right:110px;bottom:70px;width:200px"></div>
+</section>
+
+<!-- 9 FIM -->
+<section class="slide cover" id="fim">
+  <div class="kicker">Pra fechar</div>
+  <h2 style="font-size:60px;max-width:980px">Hoje o for passeou por palavras e você brincou com cada letra.</h2>
+  <p class="big" style="margin-top:30px;max-width:900px">Na próxima aula tem revisão rapidinha e depois a Tarefa da semana, lá na Sala do Futuro.</p>
+  <div class="floe"></div>
+  <div class="algo" data-pose="wave"></div>
+</section>

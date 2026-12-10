@@ -1,0 +1,147 @@
+<!-- 1 CAPA -->
+<section class="slide cover" id="capa">
+  <div class="berg" style="left:900px;bottom:0;width:420px;height:300px"></div>
+  <div class="berg" style="left:1250px;bottom:0;width:300px;height:420px;background:#c6e3ee"></div>
+  <div class="kicker">Semana 15 · Aula 1</div>
+  <h1 style="max-width:1000px">O for passeia pelas letras</h1>
+  <p class="big">Semana passada o for andava por números. Hoje ele entra numa palavra e visita letra por letra. E depois, item por item de uma lista!</p>
+  <div class="floe"></div>
+  <div class="algo" data-pose="wave"></div>
+</section>
+
+<!-- 2 GANCHO -->
+<section class="slide hot" id="gancho">
+  <div class="kicker">Desafio relâmpago</div>
+  <h2 style="max-width:1150px;font-size:60px">Quantas letras "a" tem a palavra <span class="mono">ABRACADABRA</span>?</h2>
+  <p class="big" data-at="1" style="max-width:1150px;margin-top:10px">Cinco! E como você descobriu? Olhou <b>uma letra de cada vez</b>, da esquerda para a direita, e foi contando nos dedos.</p>
+  <p class="big" data-at="2" style="max-width:1150px;margin-top:14px">É exatamente isso que o for faz com um texto. E é assim que o corretor do celular, a busca do WhatsApp e o contador de caracteres funcionam.</p>
+  <div class="algo" data-pose="think" data-poses="0:think,2:happy" style="position:absolute;right:100px;bottom:50px;width:200px"></div>
+</section>
+
+<!-- 3 POR DENTRO -->
+<section class="slide" id="memoria">
+  <div class="kicker">Por dentro: como um texto mora na memória</div>
+  <h2>Letras lado a lado, cada uma é um número</h2>
+  <div class="tl-card" style="height:auto;grid-template-columns:560px 1fr">
+    <div class="tl-art" style="height:500px"><svg viewBox="0 0 560 500" aria-label="Quatro gavetas de memória vizinhas guardando as letras A, l, g, o, cada uma com seu código numérico">
+      <rect width="560" height="500" fill="#e6f3f8"/>
+      <g font-family="JetBrains Mono" text-anchor="middle">
+        <g transform="translate(40 150)">
+          <rect width="110" height="150" rx="10" fill="#fff" stroke="#0d2a44" stroke-width="4"/><text x="55" y="80" font-size="56" font-weight="700" fill="#0d2a44">A</text><text x="55" y="130" font-size="22" fill="#17a398">65</text><text x="55" y="-14" font-size="20" fill="#5a6f80">posição 0</text></g>
+        <g transform="translate(160 150)">
+          <rect width="110" height="150" rx="10" fill="#fff" stroke="#0d2a44" stroke-width="4"/><text x="55" y="80" font-size="56" font-weight="700" fill="#0d2a44">l</text><text x="55" y="130" font-size="22" fill="#17a398">108</text><text x="55" y="-14" font-size="20" fill="#5a6f80">1</text></g>
+        <g transform="translate(280 150)">
+          <rect width="110" height="150" rx="10" fill="#fff" stroke="#0d2a44" stroke-width="4"/><text x="55" y="80" font-size="56" font-weight="700" fill="#0d2a44">g</text><text x="55" y="130" font-size="22" fill="#17a398">103</text><text x="55" y="-14" font-size="20" fill="#5a6f80">2</text></g>
+        <g transform="translate(400 150)">
+          <rect width="110" height="150" rx="10" fill="#fff" stroke="#0d2a44" stroke-width="4"/><text x="55" y="80" font-size="56" font-weight="700" fill="#0d2a44">o</text><text x="55" y="130" font-size="22" fill="#17a398">111</text><text x="55" y="-14" font-size="20" fill="#5a6f80">3</text></g>
+        <path d="M60 360 L500 360" stroke="#ff8a2a" stroke-width="6" stroke-linecap="round"/><path d="M484 346 L502 360 L484 374" fill="none" stroke="#ff8a2a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="280" y="410" font-family="Fredoka" font-size="22" fill="#0d2a44">o for visita da esquerda para a direita</text>
+      </g>
+    </svg></div>
+    <div class="tl-txt">
+      <div class="yr">Tabela ASCII (1963) e Unicode</div><h3>Para o computador, "A" é 65</h3>
+      <p>Lembra que a memória só guarda bits? Então como ela guarda uma letra? Simples: cada letra ganha um <b>número</b>. Em 1963 inventaram uma tabela chamada <b>ASCII</b>, onde o "A" maiúsculo é 65, o "B" é 66, o "a" minúsculo é 97...</p>
+      <p style="margin-top:12px" data-at="1">Hoje a tabela se chama <b>Unicode</b> e tem mais de 150 mil símbolos, com acentos, letras de todas as línguas e até os emojis. 🐧 também é um número!</p>
+      <p class="why" data-at="2">E uma palavra? É uma fila de números em gavetas <b>vizinhas</b> da memória, cada uma com sua posição, começando do 0. Por isso o for consegue andar por ela: é só ir para a gaveta do lado.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 4 INTERATIVO -->
+<section class="slide alt" id="letras">
+  <div class="kicker">Escreve uma palavra e vê o for passear</div>
+  <h2>for letra in palavra:</h2>
+  <div class="panel" style="max-width:1400px;display:flex;gap:20px;align-items:center">
+    <h3 style="margin:0">Palavra</h3>
+    <input id="lt-in" value="PINGUIM" maxlength="10" aria-label="Palavra" style="font:700 34px JetBrains Mono;padding:8px 16px;border:3px solid #cfe8f1;border-radius:12px;width:420px;color:#0d2a44">
+    <span class="small" style="color:var(--ink2)">até 10 letras, depois aperta Próximo</span>
+  </div>
+  <div id="lt-row" style="display:flex;gap:14px;margin-top:40px;min-height:170px"></div>
+  <div class="narr" id="lt-narr" style="margin-top:30px;max-width:1300px"></div>
+  <div class="algo" id="lt-algo" data-pose="neutral" style="position:absolute;right:60px;bottom:30px;width:150px"></div>
+</section>
+
+<!-- 5 ANATOMIA -->
+<section class="slide" id="anatomia">
+  <div class="kicker">Anatomia de um for sobre texto</div>
+  <h2>Em vez do range, o próprio texto</h2>
+  <div class="code" style="padding-left:40px;margin-bottom:24px;max-width:1100px"><div class="ln"><span class="no">1</span><span><span class="k">for</span> letra <span class="k">in</span> <span class="s">"Algo"</span>:</span></div><div class="ln"><span class="no">2</span><span>    <span class="f">print</span>(letra)</span></div></div>
+  <div class="g3">
+    <div class="kcard" data-at="1"><h3>letra</h3><p>Recebe um caractere a cada volta: "A", depois "l", depois "g", depois "o".</p></div>
+    <div class="kcard" data-at="2"><h3>in "Algo"</h3><p>Pode ser um texto escrito ali ou uma variável com texto, como a palavra que a pessoa digitou.</p></div>
+    <div class="kcard" data-at="3"><h3>Quantas voltas?</h3><p>Uma para cada caractere. Espaço também conta! O len() diz quantos são.</p></div>
+  </div>
+</section>
+
+<!-- 6 TRACER VOGAIS -->
+<section class="slide alt" id="vogais">
+  <div class="kicker">for + if + contador</div>
+  <h2>Quantas vogais tem "peixe"?</h2>
+  <div class="tr-body">
+    <div class="code" data-code></div>
+    <div class="side">
+      <div class="panel"><h3>Memória</h3><div class="vars" data-vars></div></div>
+      <div class="panel" style="flex:1"><h3>Tela</h3><div class="term" data-term></div></div>
+    </div>
+  </div>
+  <div class="foot"><div class="narr" data-narr></div><div class="btns">
+    <button class="btn" data-act="back" aria-label="Passo anterior">‹</button>
+    <button class="btn main" data-act="next">Próximo passo</button>
+    <button class="btn" data-act="reset" aria-label="Recomeçar">↺</button></div></div>
+</section>
+
+<!-- 7 TRACER INVERTER -->
+<section class="slide" id="inverte">
+  <div class="kicker">Um truque esperto</div>
+  <h2>Escrevendo de trás para a frente</h2>
+  <div class="tr-body">
+    <div class="code" data-code></div>
+    <div class="side">
+      <div class="panel"><h3>Memória</h3><div class="vars" data-vars></div></div>
+      <div class="panel" style="flex:1"><h3>Tela</h3><div class="term" data-term></div></div>
+    </div>
+  </div>
+  <div class="foot"><div class="narr" data-narr></div><div class="btns">
+    <button class="btn" data-act="back" aria-label="Passo anterior">‹</button>
+    <button class="btn main" data-act="next">Próximo passo</button>
+    <button class="btn" data-act="reset" aria-label="Recomeçar">↺</button></div></div>
+</section>
+
+<!-- 8 TRACER LISTA -->
+<section class="slide alt" id="lista">
+  <div class="kicker">Uma prévia do que vem por aí</div>
+  <h2>O for também anda por listas</h2>
+  <div class="tr-body">
+    <div class="code" data-code></div>
+    <div class="side">
+      <div class="panel"><h3>Memória</h3><div class="vars" data-vars></div></div>
+      <div class="panel" style="flex:1"><h3>Tela</h3><div class="term" data-term></div></div>
+    </div>
+  </div>
+  <div class="foot"><div class="narr" data-narr></div><div class="btns">
+    <button class="btn" data-act="back" aria-label="Passo anterior">‹</button>
+    <button class="btn main" data-act="next">Próximo passo</button>
+    <button class="btn" data-act="reset" aria-label="Recomeçar">↺</button></div></div>
+</section>
+
+<!-- 9 TRÊS JEITOS -->
+<section class="slide hot" id="jeitos">
+  <div class="kicker">Resumo da semana</div>
+  <h2>Três coisas que o for sabe percorrer</h2>
+  <div class="g3" style="max-width:1400px">
+    <div class="kcard" data-at="1"><h3>Números</h3><div class="ex">for i in range(5):</div><p style="margin-top:10px">0, 1, 2, 3, 4.</p></div>
+    <div class="kcard" data-at="2"><h3>Letras de um texto</h3><div class="ex">for c in "oi!":</div><p style="margin-top:10px">"o", "i", "!".</p></div>
+    <div class="kcard" data-at="3"><h3>Itens de uma lista</h3><div class="ex">for x in [7, 3, 9]:</div><p style="margin-top:10px">7, 3, 9.</p></div>
+  </div>
+  <p class="big" data-at="4" style="margin-top:26px;max-width:1250px">A regra é a mesma: <b>uma volta para cada coisa</b> da sequência, na ordem.</p>
+  <div class="algo" data-pose="think" data-poses="0:think,4:happy" style="position:absolute;right:50px;bottom:20px;width:130px"></div>
+</section>
+
+<!-- 10 FIM -->
+<section class="slide cover" id="fim">
+  <div class="kicker">Pra fechar</div>
+  <h2 style="font-size:58px;max-width:980px">Um texto é uma fila de letras. E o for sabe visitar a fila inteira, uma por uma.</h2>
+  <p class="big" style="margin-top:30px;max-width:900px">Na próxima aula tem quiz de "o que este for imprime?" e depois a gente conta vogais, inverte palavras e monta tabuadas.</p>
+  <div class="floe"></div>
+  <div class="algo" data-pose="wave"></div>
+</section>

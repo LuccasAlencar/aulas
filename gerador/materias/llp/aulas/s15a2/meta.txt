@@ -1,0 +1,2 @@
+Semana 15, aulas 2 e 3: quiz e brincadeiras com palavras
+Quiz de o que cada for imprime em textos e listas, seguido de prática guiada pelo pinguim Algo: contar quantas vezes uma letra aparece, a tabuada que a pessoa escolhe e um laboratório de Python com vogais, palavra invertida, soletrar, tabuada e palíndromo. Navega com setas como um deck de slides.

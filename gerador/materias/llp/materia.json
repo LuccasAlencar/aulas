@@ -297,6 +297,26 @@
     "Revisão e Tarefa",
     "O cofrinho semanal e o tempo da Tarefa"
    ]
+  ],
+  "15": [
+   [
+    "s15a1",
+    "Aula 1",
+    "O for passeia pelas letras",
+    "ASCII, Unicode, vogais, palavra invertida e listas"
+   ],
+   [
+    "s15a2",
+    "Aulas 2 e 3",
+    "Letra por letra",
+    "Quiz, contar letras, tabuada e palíndromo"
+   ],
+   [
+    "s15a4",
+    "Aula 4",
+    "Revisão e Tarefa",
+    "A senha com números e o tempo da Tarefa"
+   ]
   ]
  }
 }

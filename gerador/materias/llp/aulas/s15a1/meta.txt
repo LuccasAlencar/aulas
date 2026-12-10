@@ -1,0 +1,2 @@
+Semana 15, aula 1: o for em textos e listas
+Aula interativa sobre como um texto mora na memória, com as tabelas ASCII e Unicode, um painel para ver o for passear letra por letra numa palavra digitada, contar vogais, inverter uma palavra e uma prévia do for andando por listas, guiada pelo pinguim Algo. Navega com setas como um deck de slides.
