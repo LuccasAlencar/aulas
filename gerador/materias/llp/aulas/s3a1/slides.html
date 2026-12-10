@@ -1,0 +1,206 @@
+<!-- 1 CAPA -->
+<section class="slide cover" id="capa">
+  <div class="berg" style="left:900px;bottom:0;width:420px;height:300px"></div>
+  <div class="berg" style="left:1250px;bottom:0;width:300px;height:420px;background:#c6e3ee"></div>
+  <div class="kicker">Semana 3 · Aula 1</div>
+  <h1 style="max-width:1000px">Onde o computador guarda as coisas?</h1>
+  <p class="big">Hoje a gente abre a memória do computador, aprende a contar do jeito dele e descobre o que é uma variável.</p>
+  <div class="floe"></div>
+  <div class="algo" data-pose="wave"></div>
+</section>
+
+<!-- 2 GANCHO -->
+<section class="slide hot" id="gancho">
+  <div class="kicker">Pensa comigo</div>
+  <h2 style="max-width:1100px;font-size:58px">Você fecha o jogo, abre de novo, e ele lembra o seu nome, o seu nível e o seu recorde.</h2>
+  <p class="big" style="max-width:1000px" data-at="1">Enquanto você joga, a sua vida, as moedas e a posição do personagem mudam o tempo todo. Alguém precisa anotar tudo isso em algum lugar.</p>
+  <p class="big" style="max-width:1000px;margin-top:22px" data-at="2">Esse "alguém" é a <b>memória</b>. E o jeito que o programa usa a memória tem um nome que você vai ouvir muito daqui para frente: <b>variável</b>.</p>
+  <div class="algo" id="gancho-algo" data-pose="think" data-poses="0:think,2:happy" style="position:absolute;right:110px;bottom:70px;width:220px"></div>
+</section>
+
+<!-- 3 POR DENTRO: RAM -->
+<section class="slide" id="ram">
+  <div class="kicker">Por dentro do computador</div>
+  <h2>A memória RAM é um prédio cheio de gavetinhas</h2>
+  <div class="tl-card" style="height:auto;grid-template-columns:600px 1fr">
+    <div class="tl-art" style="height:500px"><svg viewBox="0 0 600 500" aria-label="Pente de memória e gavetinhas numeradas">
+      <rect width="600" height="500" fill="#e6f3f8"/>
+      <g transform="translate(40 40)"><rect width="520" height="110" rx="8" fill="#17a398"/><g fill="#0d2a44"><rect x="24" y="20" width="62" height="56" rx="4"/><rect x="106" y="20" width="62" height="56" rx="4"/><rect x="188" y="20" width="62" height="56" rx="4"/><rect x="270" y="20" width="62" height="56" rx="4"/><rect x="352" y="20" width="62" height="56" rx="4"/><rect x="434" y="20" width="62" height="56" rx="4"/></g>
+        <rect x="10" y="92" width="500" height="18" fill="#ffd56b"/><g stroke="#17a398" stroke-width="4"><path d="M30 92v18M50 92v18M70 92v18M90 92v18M110 92v18M130 92v18M150 92v18M170 92v18M190 92v18M210 92v18M230 92v18M250 92v18M270 92v18M290 92v18M310 92v18M330 92v18M350 92v18M370 92v18M390 92v18M410 92v18M430 92v18M450 92v18M470 92v18M490 92v18"/></g>
+        <rect x="248" y="92" width="16" height="18" fill="#17a398"/></g>
+      <path d="M220 175 L120 230 M360 175 L480 230" stroke="#3c5a74" stroke-width="3" stroke-dasharray="8 8"/>
+      <g font-family="JetBrains Mono" font-weight="700" text-anchor="middle">
+        <g transform="translate(60 240)">
+          <rect width="480" height="230" rx="18" fill="#fff" stroke="#0d2a44" stroke-width="3"/>
+          <g id="ram-cells"></g>
+        </g>
+      </g></svg></div>
+    <div class="tl-txt">
+      <div class="yr">RAM: memória de acesso aleatório</div><h3>Rápida e esquecida</h3>
+      <p>Lembra da cozinha da semana 1? A RAM era a bancada: tudo que o computador está usando agora fica ali, pertinho da CPU.</p>
+      <p style="margin-top:12px" data-at="1">Por dentro, ela é como um prédio gigante de gavetinhas. Cada gaveta tem um <b>número</b>, o endereço, e guarda um pedacinho de informação.</p>
+      <p style="margin-top:12px" data-at="2">Um celular comum tem uns 6 GB de RAM. Isso dá uns <b>6 bilhões</b> de gavetinhas!</p>
+      <p class="why" data-at="3">E por que "esquecida"? Desligou a energia, a RAM apaga tudo. Por isso o jogo salva o seu recorde no armazenamento, que não esquece.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 4 BITS -->
+<section class="slide alt" id="bits">
+  <div class="kicker">Mas o que vai dentro de cada gaveta?</div>
+  <h2>Só existem dois sinais: ligado e desligado</h2>
+  <div class="duo2" style="grid-template-columns:640px 1fr">
+    <div class="txt">
+      <p>Lá no fundo, o computador é feito de bilhões de interruptores minúsculos, os transistores. Cada um só sabe ficar <b>ligado</b> ou <b>desligado</b>.</p>
+      <p data-at="1">A gente escreve ligado como <b>1</b> e desligado como <b>0</b>. Cada 0 ou 1 é um <b>bit</b>.</p>
+      <p data-at="2">Juntando 8 bits, você tem um <b>byte</b>, que é o tamanho de cada gavetinha. Testa aí: clica nas lâmpadas e vê que número aparece.</p>
+    </div>
+    <div class="panel bitbox" data-at="2">
+      <div class="bitrow" id="bitrow"></div>
+      <div class="bitres"><div><span class="lbl">Em decimal</span><b id="bit-dec">0</b></div><div><span class="lbl">Como letra</span><b id="bit-chr">–</b></div></div>
+      <p class="small" style="font-size:22px;color:var(--ink2);margin:6px 0 0">Desafio: acende as lâmpadas certas para formar o 65. Ele é a letra <b>A</b> no código ASCII!</p>
+    </div>
+  </div>
+  <div class="algo" id="bits-algo" data-pose="think" data-poses="0:think,2:happy" style="position:absolute;right:80px;bottom:40px;width:140px"></div>
+</section>
+
+<!-- 5 DEDOS -->
+<section class="slide hot" id="dedos">
+  <div class="kicker">Brincadeira rápida</div>
+  <h2>Conta em binário com os dedos de uma mão</h2>
+  <div class="duo2" style="grid-template-columns:1fr 520px">
+    <div class="steps">
+      <div class="stp"><div class="n">1</div><div><h3>Cada dedo vale um número</h3><p>Do mindinho ao dedão: 1, 2, 4, 8 e 16. Sempre o dobro do anterior.</p></div></div>
+      <div class="stp" data-at="1"><div class="n">2</div><div><h3>Dedo levantado conta, abaixado não</h3><p>Levanta o mindinho e o anelar: 1 + 2 = 3. Pronto, você escreveu 3 em binário.</p></div></div>
+      <div class="stp" data-at="2"><div class="n">3</div><div><h3>Agora tenta o 10, o 19 e o 31</h3><p>Com uma mão só dá para contar de 0 até 31. Com as duas, até 1023!</p></div></div>
+    </div>
+    <div class="art" style="padding:20px"><svg viewBox="0 0 400 420" aria-label="Mão com os valores dos dedos">
+      <g fill="#ffd8b8" stroke="#0d2a44" stroke-width="4" stroke-linejoin="round">
+        <path d="M110 400 L110 240 Q110 210 135 210 L290 210 Q315 210 315 240 L315 400Z"/>
+        <rect x="118" y="80" width="40" height="150" rx="20"/><rect x="165" y="40" width="40" height="190" rx="20"/><rect x="212" y="30" width="40" height="200" rx="20"/><rect x="259" y="60" width="40" height="170" rx="20"/>
+        <path d="M110 300 Q60 260 52 200 Q48 180 68 178 Q86 176 96 196 L120 250"/>
+      </g>
+      <g font-family="Fredoka" font-weight="600" font-size="30" text-anchor="middle" fill="#ff8a2a"><text x="279" y="40">1</text><text x="232" y="20">2</text><text x="185" y="28">4</text><text x="138" y="68">8</text><text x="48" y="168">16</text></g>
+    </svg></div>
+  </div>
+</section>
+
+<!-- 6 TIPOS: POR QUE EXISTEM -->
+<section class="slide" id="porque">
+  <div class="kicker">E aí vem uma pergunta esperta</div>
+  <h2 style="max-width:1200px">Se tudo vira 0 e 1, como o computador sabe se aquilo é um número ou uma letra?</h2>
+  <div class="pills" style="margin-top:10px" data-at="1"><span class="pill mono">01000001</span><span class="pill">→ é o número 65?</span><span class="pill">→ ou a letra A?</span></div>
+  <p class="big" style="max-width:1150px;margin-top:34px" data-at="2">Os mesmos bits podem significar coisas diferentes. Por isso, todo dado no programa tem um <b>tipo</b>, que diz como aqueles bits devem ser lidos.</p>
+  <p class="big" style="max-width:1150px;margin-top:20px" data-at="3">É o tipo que avisa o Python: "isso aqui dá para somar" ou "isso aqui é texto, só mostra na tela".</p>
+  <div class="algo" id="porque-algo" data-pose="confused" data-poses="0:confused,2:think,3:happy" style="position:absolute;right:110px;bottom:70px;width:200px"></div>
+</section>
+
+<!-- 7 VARIÁVEL = CAIXA -->
+<section class="slide alt" id="caixa">
+  <div class="kicker">Agora sim: o que é uma variável</div>
+  <h2>Variável é uma caixa com uma etiqueta</h2>
+  <div class="duo2" style="grid-template-columns:1fr 620px">
+    <div class="txt">
+      <p>Ninguém quer decorar "gaveta número 3.481.902". Então o programador cola uma <b>etiqueta</b> na gaveta, com um nome fácil, tipo <span class="mono">idade</span>.</p>
+      <p data-at="1">No Python, você cria a caixa assim: o <b>nome</b>, o sinal de <b>=</b> e o <b>valor</b>. Lê o = como "recebe": <span class="mono">idade = 15</span> quer dizer "idade recebe 15".</p>
+      <p data-at="2">E por que "variável"? Porque o valor pode <b>mudar</b>. Fez aniversário? É só guardar um valor novo na mesma caixa, e o antigo vai embora.</p>
+    </div>
+    <div class="art" style="padding:16px"><svg viewBox="0 0 600 460" aria-label="Caixa com a etiqueta idade guardando o número 15">
+      <rect width="600" height="460" fill="#fff"/>
+      <g transform="translate(150 118)"><path d="M0 60 L150 0 L300 60 L150 120Z" fill="#ffd7b0" stroke="#0d2a44" stroke-width="4"/><path d="M0 60 L0 240 L150 300 L150 120Z" fill="#ffb26b" stroke="#0d2a44" stroke-width="4"/><path d="M300 60 L300 240 L150 300 L150 120Z" fill="#ff8a2a" stroke="#0d2a44" stroke-width="4"/>
+        <g transform="rotate(-21 30 160)"><rect x="18" y="140" width="118" height="54" rx="10" fill="#fff" stroke="#0d2a44" stroke-width="3"/><text x="77" y="177" font-family="JetBrains Mono" font-weight="700" font-size="26" text-anchor="middle" fill="#0d2a44">idade</text></g>
+      </g>
+      <g id="caixa-val"><text x="300" y="100" font-family="Fredoka" font-weight="600" font-size="90" text-anchor="middle" fill="#0d2a44">15</text></g>
+      <text x="300" y="452" font-family="JetBrains Mono" font-weight="700" font-size="36" text-anchor="middle" fill="#17a398" id="caixa-code">idade = 15</text>
+    </svg></div>
+  </div>
+</section>
+
+<!-- 8 TRACER: VARIÁVEIS -->
+<section class="slide" id="var1">
+  <div class="kicker">Olha o Algo mexendo nas caixas</div>
+  <h2>Criando, usando e trocando valores</h2>
+  <div class="tr-body">
+    <div class="code" data-code></div>
+    <div class="side">
+      <div class="panel"><h3>Memória</h3><div class="vars" data-vars></div></div>
+      <div class="panel" style="flex:1"><h3>Saída</h3><div class="term" data-term></div></div>
+    </div>
+  </div>
+  <div class="foot"><div class="narr" data-narr></div><div class="btns">
+    <button class="btn" data-act="back" aria-label="Passo anterior">‹</button>
+    <button class="btn main" data-act="next">Próximo passo</button>
+    <button class="btn" data-act="reset" aria-label="Recomeçar">↺</button></div></div>
+</section>
+
+<!-- 9 OS 4 TIPOS -->
+<section class="slide hot" id="tipos">
+  <div class="kicker">Os quatro tipos que você vai usar o ano todo</div>
+  <h2>Cada caixa guarda um tipo de coisa</h2>
+  <div class="g4">
+    <div class="kcard"><h3>int</h3><p>Número inteiro, sem vírgula. Idade, quantidade de alunos, pontos no jogo.</p><div class="ex">idade = 15</div></div>
+    <div class="kcard" data-at="1"><h3>float</h3><p>Número com casas decimais. Altura, preço, nota. No Python, a vírgula vira <b>ponto</b>!</p><div class="ex">altura = 1.68</div></div>
+    <div class="kcard" data-at="2"><h3>str</h3><p>Texto, sempre entre aspas. Nome, cidade, mensagem. Vem de "string", que é "corrente" de letras.</p><div class="ex">nome = "Bia"</div></div>
+    <div class="kcard" data-at="3"><h3>bool</h3><p>Só dois valores: True ou False, verdadeiro ou falso. Igualzinho a um bit!</p><div class="ex">aprovado = True</div></div>
+  </div>
+  <p class="big" data-at="4" style="margin-top:30px;max-width:1150px">O nome bool é homenagem a George Boole, um matemático que a gente vai conhecer daqui a umas semanas.</p>
+</section>
+
+<!-- 10 CLASSIFICA -->
+<section class="slide" id="classifica">
+  <div class="kicker">Treino rápido, todo mundo junto</div>
+  <h2>Qual é o tipo de cada valor?</h2>
+  <div class="sortq" style="max-width:1150px">
+    <div class="sitem"><span class="val">42</span><span class="ans" data-r="1">int</span></div>
+    <div class="sitem"><span class="val">3.5</span><span class="ans" data-r="2">float</span></div>
+    <div class="sitem"><span class="val">"42"</span><span class="ans" data-r="3">str, por causa das aspas!</span></div>
+    <div class="sitem"><span class="val">False</span><span class="ans" data-r="4">bool</span></div>
+    <div class="sitem"><span class="val">-7</span><span class="ans" data-r="5">int, negativo também vale</span></div>
+    <div class="sitem"><span class="val">"True"</span><span class="ans" data-r="6">str de novo. Aspas mandam!</span></div>
+  </div>
+  <div class="algo" id="classifica-algo" data-pose="think" data-poses="0:think,6:happy" style="position:absolute;right:110px;bottom:70px;width:200px"></div>
+</section>
+
+<!-- 11 TYPE() -->
+<section class="slide alt" id="tipo">
+  <div class="kicker">Ficou na dúvida? Pergunta para o Python</div>
+  <h2>A função type() revela o tipo de qualquer coisa</h2>
+  <div class="tr-body">
+    <div class="code" data-code></div>
+    <div class="side">
+      <div class="panel"><h3>Memória</h3><div class="vars" data-vars></div></div>
+      <div class="panel" style="flex:1"><h3>Saída</h3><div class="term" data-term></div></div>
+    </div>
+  </div>
+  <div class="foot"><div class="narr" data-narr></div><div class="btns">
+    <button class="btn" data-act="back" aria-label="Passo anterior">‹</button>
+    <button class="btn main" data-act="next">Próximo passo</button>
+    <button class="btn" data-act="reset" aria-label="Recomeçar">↺</button></div></div>
+</section>
+
+<!-- 12 NOMES -->
+<section class="slide" id="nomes">
+  <div class="kicker">Regras para dar nome às caixas</div>
+  <h2>Nome válido ou inválido?</h2>
+  <div class="duo2" style="grid-template-columns:1fr 520px">
+    <div class="sortq">
+      <div class="sitem"><span class="val">idade</span><span class="ans" data-r="1">válido</span></div>
+      <div class="sitem"><span class="val">nota_final</span><span class="ans" data-r="2">válido, o _ junta palavras</span></div>
+      <div class="sitem"><span class="val">2nota</span><span class="ans no" data-r="3">inválido: começa com número</span></div>
+      <div class="sitem"><span class="val">nota-final</span><span class="ans no" data-r="4">inválido: o - é sinal de menos</span></div>
+      <div class="sitem"><span class="val">minha idade</span><span class="ans no" data-r="5">inválido: tem espaço</span></div>
+      <div class="sitem"><span class="val">Idade</span><span class="ans" data-r="6">válido, mas é outra caixa!</span></div>
+    </div>
+    <div class="fact" data-at="7" style="align-self:start"><b>Constantes</b><br>E quando o valor nunca muda, tipo o PI? A combinação entre programadores é escrever o nome todo em maiúsculas: <span class="mono">PI = 3.14</span>. Ninguém mexe!</div>
+  </div>
+  <div class="algo" id="nomes-algo" data-pose="think" data-poses="0:think,3:confused,6:think,7:happy" style="position:absolute;right:120px;bottom:60px;width:170px"></div>
+</section>
+
+<!-- 13 FIM -->
+<section class="slide cover" id="fim">
+  <div class="kicker">Pra fechar</div>
+  <h2 style="font-size:58px;max-width:980px">A memória é feita de bits, a variável é uma caixa com nome lá dentro, e o tipo diz o que cabe na caixa.</h2>
+  <p class="big" style="margin-top:30px;max-width:900px">Na próxima aula tem quiz sobre tipos e nomes, e depois a gente cria as nossas próprias variáveis no Colab.</p>
+  <div class="floe"></div>
+  <div class="algo" data-pose="wave"></div>
+</section>

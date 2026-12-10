@@ -1,0 +1,2 @@
+Semana 3, aula 1: variáveis e tipos de dados
+Aula interativa sobre como a memória RAM guarda dados em bits e bytes, contagem em binário com os dedos, variáveis como caixas com etiqueta, os tipos int, float, str e bool, a função type() e regras de nomes, guiada pelo pinguim Algo. Navega com setas como um deck de slides.

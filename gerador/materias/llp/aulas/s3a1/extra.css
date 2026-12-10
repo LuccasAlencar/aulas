@@ -1,0 +1,11 @@
+#ram-cells .cell{transition:opacity .5s}
+.bitbox{display:flex;flex-direction:column;gap:16px;padding:22px}
+.bitrow{display:grid;grid-template-columns:repeat(8,1fr);gap:8px}
+.bit{border:0;background:var(--ice);border-radius:16px;padding:8px 2px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;font:700 18px Nunito;color:var(--ink2)}
+.bit svg{width:52px;height:68px}.bit .glass{fill:#d5dde2;stroke:#3c5a74;stroke-width:3;transition:fill .2s}
+.bit.on .glass{fill:#ffd56b;filter:drop-shadow(0 0 10px #ffb000)}.bit.on{background:#fff4d6}
+.bit .b01{font:700 30px "JetBrains Mono",monospace;color:var(--ink)}
+.bitres{display:grid;grid-template-columns:1fr 1fr;gap:14px}.bitres div{background:var(--ice);border-radius:16px;padding:8px 16px;display:flex;flex-direction:column}
+.bitres .lbl{font:700 18px Nunito;color:var(--ink2)}.bitres b{font:600 54px Fredoka;color:var(--orange)}
+#caixa-val text.pop{animation:popv .6s}
+@keyframes popv{0%{transform:translateY(-40px);opacity:0}100%{transform:none;opacity:1}}

@@ -1,0 +1,2 @@
+Semana 3, aulas 2 e 3: quiz e primeiras variáveis
+Quiz sobre tipos de dados e nomes de variáveis, com cronômetro, seguido de prática guiada pelo pinguim Algo: ficha pessoal em variáveis, contas com variáveis e um laboratório de Python que roda na própria página. Navega com setas como um deck de slides.

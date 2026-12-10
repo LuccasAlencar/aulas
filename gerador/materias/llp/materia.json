@@ -57,6 +57,26 @@
     "Revisão e Tarefa",
     "Revisão da semana e Tarefa na Sala do Futuro"
    ]
+  ],
+  "3": [
+   [
+    "s3a1",
+    "Aula 1",
+    "Onde o computador guarda as coisas",
+    "RAM, bits, variáveis e os quatro tipos"
+   ],
+   [
+    "s3a2",
+    "Aulas 2 e 3",
+    "Quiz e primeiras variáveis",
+    "Quiz de tipos e a ficha pessoal no código"
+   ],
+   [
+    "s3a4",
+    "Aula 4",
+    "Revisão e Tarefa",
+    "Desafio do valor final e Tarefa na Sala do Futuro"
+   ]
   ]
  }
 }
