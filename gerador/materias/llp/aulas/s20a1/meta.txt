@@ -1,0 +1,2 @@
+Semana 20, aula 1: ordenação e mapa de revisão
+Aula interativa sobre por que ordenar importa, o Bubble Sort animado com barras, a encenação com a turma, a troca com variável auxiliar, o Bubble Sort em Python, sort e sorted, e o mapa de revisão do segundo bimestre montado com a turma, guiada pelo pinguim Algo. Navega com setas como um deck de slides.

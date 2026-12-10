@@ -1,0 +1,74 @@
+<!-- 1 CAPA -->
+<section class="slide cover" id="capa">
+  <div class="berg" style="left:900px;bottom:0;width:420px;height:300px"></div>
+  <div class="berg" style="left:1250px;bottom:0;width:300px;height:420px;background:#c6e3ee"></div>
+  <div class="kicker">Semana 20 · Aulas 2 e 3</div>
+  <h1 style="max-width:1000px">Gincana e o jogo da velha</h1>
+  <p class="big">Time A contra Time B: laços, listas e matrizes. Depois, o desafio do jogo da velha em texto e a lista de revisão para chegar afiado na avaliação.</p>
+  <div class="floe"></div>
+  <div class="algo" data-pose="wave"></div>
+</section>
+
+<!-- 2 REGRAS -->
+<section class="slide hot" id="regras">
+  <div class="kicker">Como funciona a gincana</div>
+  <h2>Regras da disputa</h2>
+  <div class="steps">
+    <div class="stp" data-at="1"><div class="n">1</div><div><h3>Dois times, metade da sala cada</h3><p>Cada time escolhe um porta-voz por rodada. Ninguém responde duas vezes seguidas!</p></div></div>
+    <div class="stp" data-at="2"><div class="n">2</div><div><h3>20 segundos para o time combinar</h3><p>Quando o tempo acaba, o porta-voz fala a letra. Valeu a primeira resposta.</p></div></div>
+    <div class="stp" data-at="3"><div class="n">3</div><div><h3>Acertou? Ponto e explicação</h3><p>O time que acertou explica o porquê. Explicou bem, todo mundo aprende junto.</p></div></div>
+  </div>
+  <div class="algo" data-pose="think" data-poses="0:think,3:happy" style="position:absolute;right:110px;bottom:70px;width:210px"></div>
+</section>
+
+<!-- 3 GINCANA -->
+<section class="slide" id="gincana"></section>
+
+<!-- 4 LISTA -->
+<section class="slide alt" id="lista">
+  <div class="kicker">Agora a lista de revisão</div>
+  <h2 style="max-width:1150px">O desafio do jogo da velha</h2>
+  <div class="steps" style="max-width:1150px">
+    <div class="stp" data-at="1"><div class="n">1</div><div><h3>O tabuleiro é uma matriz 3 x 3</h3><p>Cada casa começa com " ". Mostra o tabuleiro com dois fors.</p></div></div>
+    <div class="stp" data-at="2"><div class="n">2</div><div><h3>Jogadas com input</h3><p>Pede linha e coluna, confere se a casa está livre e coloca X ou O, alternando.</p></div></div>
+    <div class="stp" data-at="3"><div class="n">3</div><div><h3>Alguém ganhou?</h3><p>Confere as linhas, as colunas e as duas diagonais. Terminou o jogo da velha, sobrou tempo? Lista de revisão!</p></div></div>
+  </div>
+  <div class="algo" data-pose="think" data-poses="0:think,3:happy" style="position:absolute;right:110px;bottom:70px;width:200px"></div>
+</section>
+
+<!-- 5 LAB -->
+<section class="slide" id="lab">
+  <div class="kicker">Lista de revisão</div>
+  <h2>Jogo da velha e lista de revisão</h2>
+  <div class="lab2-grid">
+    <div class="nb" data-lab style="align-self:start;width:100%">
+      <div class="nb-tools"><span>+ Código</span><span>+ Texto</span><span style="margin-left:auto;background:none;color:var(--ink2)">Shift + Enter executa · Tab recua</span></div>
+      <div class="nb-body"><div class="cell-c"><button class="run" aria-label="Executar">▶</button>
+        <textarea class="lab-area" spellcheck="false" aria-label="Célula de código" style="min-height:330px">tab = [[" ", " ", " "], [" ", " ", " "], [" ", " ", " "]]
+tab[1][1] = "X"
+for linha in tab:
+    print("|".join(linha))</textarea>
+        <div class="outp"></div></div></div>
+    </div>
+    <div class="chal">
+      <p class="small">Clica para ver uma resposta possível:</p>
+      <div data-code='tab = [[" ", " ", " "], [" ", " ", " "], [" ", " ", " "]]&#10;jogador = "X"&#10;for rodada in range(4):&#10;    i = int(input(f"{jogador}, linha (0 a 2): "))&#10;    j = int(input(f"{jogador}, coluna (0 a 2): "))&#10;    if tab[i][j] == " ":&#10;        tab[i][j] = jogador&#10;        if jogador == "X":&#10;            jogador = "O"&#10;        else:&#10;            jogador = "X"&#10;    else:&#10;        print("Casa ocupada!")&#10;    for linha in tab:&#10;        print("|".join(linha))'>1. Jogo da velha: jogadas</div>
+      <div data-code='tab = [["X", "O", "X"], ["O", "X", "O"], [" ", " ", "X"]]&#10;venceu = False&#10;for i in range(3):&#10;    if tab[i][0] != " " and tab[i][0] == tab[i][1] and tab[i][1] == tab[i][2]:&#10;        venceu = True&#10;    if tab[0][i] != " " and tab[0][i] == tab[1][i] and tab[1][i] == tab[2][i]:&#10;        venceu = True&#10;if tab[1][1] != " " and tab[0][0] == tab[1][1] and tab[1][1] == tab[2][2]:&#10;    venceu = True&#10;if tab[1][1] != " " and tab[0][2] == tab[1][1] and tab[1][1] == tab[2][0]:&#10;    venceu = True&#10;if venceu:&#10;    print("Alguém venceu!")&#10;else:&#10;    print("Ninguém venceu ainda")'>2. Jogo da velha: quem venceu?</div>
+      <div data-code='soma = 0&#10;n = int(input("Número (0 para parar): "))&#10;while n != 0:&#10;    soma = soma + n&#10;    n = int(input("Número (0 para parar): "))&#10;print("Soma:", soma)'>3. Revisão: while com sentinela</div>
+      <div data-code='for i in range(1, 5):&#10;    print("*" * i)&#10;for i in range(10, 0, -2):&#10;    print(i)'>4. Revisão: for e range</div>
+      <div data-code='notas = [8, 4, 6.5, 9, 3]&#10;acima = 0&#10;for n in notas:&#10;    if n &gt;= 6:&#10;        acima = acima + 1&#10;print("Maior:", max(notas), "Acima de 6:", acima)'>5. Revisão: listas</div>
+      <div data-code='m = [[2, 4], [6, 8], [1, 3]]&#10;for i in range(len(m)):&#10;    print(f"Linha {i}: soma {sum(m[i])}")'>6. Revisão: matrizes</div>
+    </div>
+  </div>
+  <div class="bubble lab-bub" style="right:250px;bottom:150px;opacity:0"></div>
+  <div class="algo lab-algo" data-pose="neutral" style="position:absolute;right:70px;bottom:40px;width:150px"></div>
+</section>
+
+<!-- 6 FIM -->
+<section class="slide cover" id="fim">
+  <div class="kicker">Pra fechar</div>
+  <h2 style="font-size:60px;max-width:980px">Laços, listas, matrizes e um jogo da velha: olha quanta coisa você aprendeu neste bimestre!</h2>
+  <p class="big" style="margin-top:30px;max-width:900px">Na próxima aula é a avaliação do 2º bimestre. Revisa o mapa e dorme bem!</p>
+  <div class="floe"></div>
+  <div class="algo" data-pose="wave"></div>
+</section>

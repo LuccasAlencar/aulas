@@ -1,0 +1,112 @@
+<!-- 1 CAPA -->
+<section class="slide cover" id="capa">
+  <div class="berg" style="left:900px;bottom:0;width:420px;height:300px"></div>
+  <div class="berg" style="left:1250px;bottom:0;width:300px;height:420px;background:#c6e3ee"></div>
+  <div class="kicker">Semana 20 · Aula 1</div>
+  <h1 style="max-width:1000px">Colocando em ordem</h1>
+  <p class="big">Reta final do bimestre! Hoje a gente descobre como o computador ordena uma lista, encena isso com a turma e monta o mapa de revisão para a avaliação.</p>
+  <div class="floe"></div>
+  <div class="algo" data-pose="wave"></div>
+</section>
+
+<!-- 2 GANCHO -->
+<section class="slide hot" id="gancho">
+  <div class="kicker">No mundo real: por que ordenar?</div>
+  <h2>Sem ordem, nada disso funcionaria</h2>
+  <div class="g3" style="max-width:1400px">
+    <div class="kcard" data-at="1"><h3>Ranking do jogo</h3><p>Do maior para o menor placar. Quem está no topo?</p></div>
+    <div class="kcard" data-at="2"><h3>Lista de chamada</h3><p>Em ordem alfabética, para achar o nome rapidinho.</p></div>
+    <div class="kcard" data-at="3"><h3>Resultados de busca</h3><p>Os mais importantes primeiro. Ninguém vai na página 10!</p></div>
+  </div>
+  <p class="big" data-at="4" style="margin-top:26px;max-width:1250px">E lembra da busca binária, a do dicionário? Ela <b>só funciona</b> com a lista em ordem. Ordenar é tão importante que os cientistas da computação inventaram dezenas de jeitos de fazer isso.</p>
+  <div class="algo" data-pose="think" data-poses="0:think,4:happy" style="position:absolute;right:60px;bottom:30px;width:150px"></div>
+</section>
+
+<!-- 3 BUBBLE INTERATIVO -->
+<section class="slide alt" id="bolha">
+  <div class="kicker">O mais famoso de todos: o Bubble Sort</div>
+  <h2>Compara vizinhos e troca se estiver fora de ordem</h2>
+  <div id="bb-row" style="display:flex;gap:18px;align-items:flex-end;height:330px;margin-top:20px;max-width:1300px"></div>
+  <div class="narr" id="bb-narr" style="margin-top:24px;max-width:1300px"></div>
+  <div class="algo" id="bb-algo" data-pose="neutral" style="position:absolute;right:60px;bottom:30px;width:150px"></div>
+</section>
+
+<!-- 4 ENCENAÇÃO -->
+<section class="slide hot" id="encena">
+  <div class="kicker">Agora com gente de verdade</div>
+  <h2>A turma vira uma lista</h2>
+  <div class="steps" style="max-width:1150px">
+    <div class="stp" data-at="1"><div class="n">1</div><div><h3>Cinco voluntários na frente, fora de ordem</h3><p>Cada um segura uma folha com um número (ou fica por ordem de altura!).</p></div></div>
+    <div class="stp" data-at="2"><div class="n">2</div><div><h3>A turma é o computador</h3><p>Só pode comparar <b>dois vizinhos</b> por vez. Se o da esquerda for maior, eles trocam de lugar.</p></div></div>
+    <div class="stp" data-at="3"><div class="n">3</div><div><h3>Uma passada inteira, da esquerda para a direita</h3><p>Repara: no fim da passada, o maior "borbulhou" até o fim. Por isso o nome: bolha!</p></div></div>
+    <div class="stp" data-at="4"><div class="n">4</div><div><h3>Repete até ninguém mais trocar</h3><p>Conta quantas comparações a turma fez. Com 5 pessoas foram até 10!</p></div></div>
+  </div>
+  <div class="algo" data-pose="think" data-poses="0:think,4:happy" style="position:absolute;right:90px;bottom:50px;width:180px"></div>
+</section>
+
+<!-- 5 TROCA COM AUX -->
+<section class="slide" id="troca">
+  <div class="kicker">O truque da troca</div>
+  <h2>Como trocar o suco de dois copos?</h2>
+  <div class="g3" style="max-width:1400px">
+    <div class="kcard" data-at="1"><h3>1. Usa um copo vazio</h3><div class="ex">aux = v[j]</div><p style="margin-top:10px">Guarda o primeiro valor num lugar seguro.</p></div>
+    <div class="kcard" data-at="2"><h3>2. Passa o segundo para o primeiro</h3><div class="ex">v[j] = v[j + 1]</div><p style="margin-top:10px">Sem o aux, o valor antigo sumiria aqui!</p></div>
+    <div class="kcard" data-at="3"><h3>3. Devolve o guardado</h3><div class="ex">v[j + 1] = aux</div><p style="margin-top:10px">Pronto, trocados.</p></div>
+  </div>
+  <p class="big" data-at="4" style="margin-top:24px;max-width:1250px">Se você fizer <span class="mono">v[j] = v[j + 1]</span> direto, os dois copos ficam com o mesmo suco. É o erro mais comum da ordenação!</p>
+  <div class="algo" data-pose="think" data-poses="0:think,4:happy" style="position:absolute;right:50px;bottom:20px;width:130px"></div>
+</section>
+
+<!-- 6 TRACER BUBBLE -->
+<section class="slide alt" id="bubble">
+  <div class="kicker">O Bubble Sort em Python</div>
+  <h2>Dois laços e uma troca</h2>
+  <div class="tr-body">
+    <div class="code" data-code></div>
+    <div class="side">
+      <div class="panel"><h3>Memória</h3><div class="vars" data-vars></div></div>
+      <div class="panel" style="flex:1"><h3>Tela</h3><div class="term" data-term></div></div>
+    </div>
+  </div>
+  <div class="foot"><div class="narr" data-narr></div><div class="btns">
+    <button class="btn" data-act="back" aria-label="Passo anterior">‹</button>
+    <button class="btn main" data-act="next">Próximo passo</button>
+    <button class="btn" data-act="reset" aria-label="Recomeçar">↺</button></div></div>
+</section>
+
+<!-- 7 PRONTO -->
+<section class="slide" id="pronto">
+  <div class="kicker">O Python já sabe ordenar</div>
+  <h2>sort() e sorted()</h2>
+  <div class="sortq" style="max-width:1400px">
+    <div class="sitem"><span style="flex:1" class="mono">v = [5, 2, 9, 1];  v.sort()</span><span class="ans mono" data-r="1">v vira [1, 2, 5, 9]</span></div>
+    <div class="sitem"><span style="flex:1" class="mono">sorted([5, 2, 9, 1], reverse=True)</span><span class="ans mono" data-r="2">[9, 5, 2, 1]</span></div>
+    <div class="sitem"><span style="flex:1" class="mono">sorted(["Caio", "Ana", "Bia"])</span><span class="ans mono" data-r="3">['Ana', 'Bia', 'Caio']</span></div>
+  </div>
+  <p class="big" data-at="4" style="margin-top:24px;max-width:1300px">No dia a dia, use o pronto: ele é muito mais rápido que o Bubble Sort. Mas agora você sabe o que acontece lá dentro, e isso cai em entrevista de emprego de programador!</p>
+  <div class="algo" data-pose="think" data-poses="0:think,4:happy" style="position:absolute;right:60px;bottom:30px;width:140px"></div>
+</section>
+
+<!-- 8 MAPA -->
+<section class="slide alt" id="mapa">
+  <div class="kicker">Monta com a turma: o mapa do 2º bimestre</div>
+  <h2>Tudo que a gente viu</h2>
+  <div class="g3" style="max-width:1400px">
+    <div class="kcard"><h3>1. while</h3><p>Quando usar? E o perigo?</p><div class="ex"><span class="ans" data-r="1">Não sei quantas voltas. Laço infinito!</span></div></div>
+    <div class="kcard"><h3>2. for e range</h3><p>range(2, 10, 3) dá o quê?</p><div class="ex"><span class="ans" data-r="2">2, 5, 8. O fim não entra.</span></div></div>
+    <div class="kcard"><h3>3. Acumuladores</h3><p>Soma, contador, maior. Onde começam?</p><div class="ex"><span class="ans" data-r="3">Antes do laço: 0, ou o 1º valor.</span></div></div>
+    <div class="kcard"><h3>4. Laços aninhados</h3><p>Quantas vezes roda o de dentro?</p><div class="ex"><span class="ans" data-r="4">Voltas de fora × de dentro.</span></div></div>
+    <div class="kcard"><h3>5. Listas</h3><p>Primeiro e último índice?</p><div class="ex"><span class="ans" data-r="5">[0] e [-1]. append põe no fim.</span></div></div>
+    <div class="kcard"><h3>6. Matrizes</h3><p>Como acessar um valor?</p><div class="ex"><span class="ans" data-r="6">m[linha][coluna]</span></div></div>
+  </div>
+  <div class="algo" data-pose="think" data-poses="0:think,6:happy" style="position:absolute;right:40px;bottom:15px;width:120px"></div>
+</section>
+
+<!-- 9 FIM -->
+<section class="slide cover" id="fim">
+  <div class="kicker">Pra fechar</div>
+  <h2 style="font-size:58px;max-width:980px">Comparar vizinhos e trocar: com uma ideia simples, o computador põe qualquer lista em ordem.</h2>
+  <p class="big" style="margin-top:30px;max-width:900px">Na próxima aula tem a gincana de revisão do bimestre e o desafio do jogo da velha. Traz o mapa na cabeça!</p>
+  <div class="floe"></div>
+  <div class="algo" data-pose="wave"></div>
+</section>

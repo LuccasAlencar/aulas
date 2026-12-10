@@ -397,6 +397,26 @@
     "Revisão e Tarefa",
     "A diagonal do jogo da velha e o tempo da Tarefa"
    ]
+  ],
+  "20": [
+   [
+    "s20a1",
+    "Aula 1",
+    "Colocando em ordem",
+    "Bubble Sort com o Algo, sort, sorted e o mapa do bimestre"
+   ],
+   [
+    "s20a2",
+    "Aulas 2 e 3",
+    "Gincana e jogo da velha",
+    "Disputa em times e o jogo da velha em Python"
+   ],
+   [
+    "s20a4",
+    "Aula 4",
+    "Avaliação do 2º bimestre",
+    "Combinados, dicas e o cronômetro da prova"
+   ]
   ]
  }
 }

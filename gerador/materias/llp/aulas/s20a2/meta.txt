@@ -1,0 +1,2 @@
+Semana 20, aulas 2 e 3: gincana e jogo da velha
+Gincana em dois times com doze perguntas sobre while, for, listas, matrizes e ordenação, seguida de um jogo da velha em Python e uma lista de revisão no laboratório guiada pelo pinguim Algo. Navega com setas como um deck de slides.
