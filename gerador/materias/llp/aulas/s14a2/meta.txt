@@ -1,0 +1,2 @@
+Semana 14, aulas 2 e 3: disputa do range e prática com for
+Disputa em times sobre qual sequência cada range gera, seguida de prática guiada pelo pinguim Algo: montar o range certo, a soma dos pares, a média de N notas e um laboratório de Python com passo escolhido, regressiva, soma até 100 e tabuada. Navega com setas como um deck de slides.

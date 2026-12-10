@@ -277,6 +277,26 @@
     "Revisão e Tarefa",
     "Dias de calor e o tempo da Tarefa"
    ]
+  ],
+  "14": [
+   [
+    "s14a1",
+    "Aula 1",
+    "O for: o laço que conta sozinho",
+    "Contador de programa, brinquedo do range e regressiva"
+   ],
+   [
+    "s14a2",
+    "Aulas 2 e 3",
+    "A disputa do range",
+    "Disputa em times, soma dos pares e média de N notas"
+   ],
+   [
+    "s14a4",
+    "Aula 4",
+    "Revisão e Tarefa",
+    "O cofrinho semanal e o tempo da Tarefa"
+   ]
   ]
  }
 }

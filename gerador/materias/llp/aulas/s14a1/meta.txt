@@ -1,0 +1,2 @@
+Semana 14, aula 1: o for e o range
+Aula interativa sobre o laço for: a comparação com o while, o contador de programa dentro da CPU, um brinquedo para ver a sequência do range mudar com início, fim e passo, a tabuada do 3, as manhas do range, quando usar for ou while e a contagem regressiva do foguete, guiada pelo pinguim Algo. Navega com setas como um deck de slides.

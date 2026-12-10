@@ -1,0 +1,118 @@
+<!-- 1 CAPA -->
+<section class="slide cover" id="capa">
+  <div class="berg" style="left:900px;bottom:0;width:420px;height:300px"></div>
+  <div class="berg" style="left:1250px;bottom:0;width:300px;height:420px;background:#c6e3ee"></div>
+  <div class="kicker">Semana 14 · Aulas 2 e 3</div>
+  <h1 style="max-width:1000px">A disputa do range</h1>
+  <p class="big">Time A contra Time B: quem adivinha a sequência do range? Depois você programa contagens com passo, regressivas e a soma dos pares.</p>
+  <div class="floe"></div>
+  <div class="algo" data-pose="wave"></div>
+</section>
+
+<!-- 2 REGRAS -->
+<section class="slide hot" id="regras">
+  <div class="kicker">Como funciona a disputa</div>
+  <h2>Dedo no caderno, olho no range</h2>
+  <div class="steps">
+    <div class="stp" data-at="1"><div class="n">1</div><div><h3>Escreve a sequência no caderno</h3><p>Começa no início e soma o passo até chegar perto do fim.</p></div></div>
+    <div class="stp" data-at="2"><div class="n">2</div><div><h3>O fim não entra!</h3><p>É a pegadinha número 1. E range com um número só começa no 0.</p></div></div>
+    <div class="stp" data-at="3"><div class="n">3</div><div><h3>Time combina, porta-voz responde</h3><p>20 segundos por pergunta. Ponto para quem acertar e explicar.</p></div></div>
+  </div>
+  <div class="algo" data-pose="think" data-poses="0:think,3:happy" style="position:absolute;right:110px;bottom:70px;width:210px"></div>
+</section>
+
+<!-- 3 QUIZ -->
+<section class="slide" id="quiz14"></section>
+
+<!-- 4 PRÁTICA -->
+<section class="slide alt" id="pratica">
+  <div class="kicker">Agora é hora da prática</div>
+  <h2 style="max-width:1150px">Monta o range certo</h2>
+  <div class="sortq" style="max-width:1400px">
+    <div class="sitem"><span style="flex:1">De 1 até 10</span><span class="ans mono" data-r="1">range(1, 11)</span></div>
+    <div class="sitem"><span style="flex:1">Os pares de 0 até 20</span><span class="ans mono" data-r="2">range(0, 21, 2)</span></div>
+    <div class="sitem"><span style="flex:1">De 5 em 5, de 5 até 50</span><span class="ans mono" data-r="3">range(5, 51, 5)</span></div>
+    <div class="sitem"><span style="flex:1">De 10 até 1, descendo</span><span class="ans mono" data-r="4">range(10, 0, -1)</span></div>
+  </div>
+  <div class="algo" data-pose="think" data-poses="0:think,4:happy" style="position:absolute;right:60px;bottom:30px;width:150px"></div>
+</section>
+
+<!-- 5 TRACER CONTAGEM -->
+<section class="slide" id="pares">
+  <div class="kicker">Exemplo resolvido: acumulador com for</div>
+  <h2>A soma dos pares</h2>
+  <div class="tr-body">
+    <div class="code" data-code></div>
+    <div class="side">
+      <div class="panel"><h3>Memória</h3><div class="vars" data-vars></div></div>
+      <div class="panel" style="flex:1"><h3>Tela</h3><div class="term" data-term></div></div>
+    </div>
+  </div>
+  <div class="foot"><div class="narr" data-narr></div><div class="btns">
+    <button class="btn" data-act="back" aria-label="Passo anterior">‹</button>
+    <button class="btn main" data-act="next">Próximo passo</button>
+    <button class="btn" data-act="reset" aria-label="Recomeçar">↺</button></div></div>
+</section>
+
+<!-- 6 TRACER COFRINHO -->
+<section class="slide alt" id="notas">
+  <div class="kicker">Exemplo 2: o for com quantidade conhecida</div>
+  <h2>A média de N notas</h2>
+  <div class="tr-body">
+    <div class="code" data-code></div>
+    <div class="side">
+      <div class="panel"><h3>Memória</h3><div class="vars" data-vars></div></div>
+      <div class="panel" style="flex:1"><h3>Tela</h3><div class="term" data-term></div></div>
+    </div>
+  </div>
+  <div class="foot"><div class="narr" data-narr></div><div class="btns">
+    <button class="btn" data-act="back" aria-label="Passo anterior">‹</button>
+    <button class="btn main" data-act="next">Próximo passo</button>
+    <button class="btn" data-act="reset" aria-label="Recomeçar">↺</button></div></div>
+</section>
+
+<!-- 7 LAB -->
+<section class="slide" id="lab">
+  <div class="kicker">Agora no Colab de verdade</div>
+  <h2>Conta de todo jeito</h2>
+  <div class="lab2-grid">
+    <div class="nb" data-lab style="align-self:start;width:100%">
+      <div class="nb-tools"><span>+ Código</span><span>+ Texto</span><span style="margin-left:auto;background:none;color:var(--ink2)">Shift + Enter executa · Tab recua</span></div>
+      <div class="nb-body"><div class="cell-c"><button class="run" aria-label="Executar">▶</button>
+        <textarea class="lab-area" spellcheck="false" aria-label="Célula de código" style="min-height:330px">for i in range(1, 11):
+    print(i)</textarea>
+        <div class="outp"></div></div></div>
+    </div>
+    <div class="chal">
+      <p class="small">Clica para testar aqui, depois faz no seu Colab:</p>
+      <div data-code='passo = int(input("Contar de quanto em quanto? "))&#10;for i in range(0, 51, passo):&#10;    print(i)'>1. Contar com passo escolhido</div>
+      <div data-code='for i in range(10, 0, -1):&#10;    print(i)&#10;print("Feliz ano novo!")'>2. Contagem regressiva</div>
+      <div data-code='soma = 0&#10;for i in range(2, 101, 2):&#10;    soma = soma + i&#10;print("Soma dos pares de 1 a 100:", soma)'>3. Soma dos pares até 100</div>
+      <div data-code='n = int(input("Tabuada do: "))&#10;for i in range(1, 11):&#10;    print(f"{n} x {i} = {n * i}")'>4. Tabuada com for</div>
+      <div data-code='qtd = int(input("Quantas notas? "))&#10;soma = 0&#10;for i in range(qtd):&#10;    nota = float(input(f"Nota {i + 1}: "))&#10;    soma = soma + nota&#10;print(f"Média: {soma / qtd:.1f}")'>5. Média de N notas</div>
+    </div>
+  </div>
+  <div class="bubble lab-bub" style="right:250px;bottom:150px;opacity:0"></div>
+  <div class="algo lab-algo" data-pose="neutral" style="position:absolute;right:70px;bottom:40px;width:150px"></div>
+</section>
+
+<!-- 8 DESAFIO -->
+<section class="slide hot" id="desafio">
+  <div class="kicker">Terminou tudo? Desafio extra</div>
+  <h2 style="max-width:1150px">Contas que um humano demoraria horas</h2>
+  <div class="steps" style="max-width:1100px">
+    <div class="stp" data-at="1"><div class="n">1</div><div><h3>A soma de 1 até 1000</h3><p>Diz a lenda que o matemático Gauss resolveu de cabeça, criança. Você resolve com 3 linhas!</p></div></div>
+    <div class="stp" data-at="2"><div class="n">2</div><div><h3>Múltiplos de 7</h3><p>Quantos números entre 1 e 500 são divisíveis por 7? Dica: um if com % dentro do for.</p></div></div>
+    <div class="stp" data-at="3"><div class="n">3</div><div><h3>Dinheiro guardado</h3><p>Guardando 5 reais na semana 1, 10 na semana 2, 15 na 3... quanto tem depois de 52 semanas?</p></div></div>
+  </div>
+  <div class="algo" data-pose="think" data-poses="0:think,3:happy" style="position:absolute;right:110px;bottom:70px;width:200px"></div>
+</section>
+
+<!-- 9 FIM -->
+<section class="slide cover" id="fim">
+  <div class="kicker">Pra fechar</div>
+  <h2 style="font-size:60px;max-width:980px">Hoje você fez o for contar de todo jeito: para a frente, para trás e pulando.</h2>
+  <p class="big" style="margin-top:30px;max-width:900px">Na próxima aula tem revisão rapidinha e depois a Tarefa da semana, lá na Sala do Futuro.</p>
+  <div class="floe"></div>
+  <div class="algo" data-pose="wave"></div>
+</section>

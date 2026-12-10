@@ -907,7 +907,7 @@ function pyRun(src,o={}){
    case 'continue':tick(s.ln);throw CNT;
    case 'if':{for(const arm of s.arms){tick(arm.ln);let c;try{c=ev(arm.c)}catch(x){x.ln=arm.ln;throw x}if(truthy(c)){exec(arm.b);return}}if(s.els){tick(s.els.ln);exec(s.els.b)}break}
    case 'while':for(;;){tick(s.ln);let c;try{c=ev(s.c)}catch(x){x.ln=s.ln;throw x}if(!truthy(c))break;try{exec(s.b)}catch(x){if(x===BRK)break;if(x===CNT)continue;throw x}}break;
-   case 'for':{tick(s.ln);let xs;try{xs=iter(ev(s.it))}catch(x){x.ln=s.ln;throw x}for(const x of xs){vars[s.v]=x;tick(s.ln);try{exec(s.b)}catch(y){if(y===BRK)break;if(y===CNT)continue;throw y}}break}
+   case 'for':{curLn=s.ln;let xs;try{xs=iter(ev(s.it))}catch(x){x.ln=s.ln;throw x}let brk=false;for(const x of xs){vars[s.v]=x;tick(s.ln);try{exec(s.b)}catch(y){if(y===BRK){brk=true;break}if(y===CNT)continue;throw y}}if(!brk)tick(s.ln);break}
   }}
  try{
   const prog=parseProg(src);

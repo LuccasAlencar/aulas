@@ -1,0 +1,152 @@
+<!-- 1 CAPA -->
+<section class="slide cover" id="capa">
+  <div class="berg" style="left:900px;bottom:0;width:420px;height:300px"></div>
+  <div class="berg" style="left:1250px;bottom:0;width:300px;height:420px;background:#c6e3ee"></div>
+  <div class="kicker">Semana 14 · Aula 1</div>
+  <h1 style="max-width:1000px">O for: o laço que conta sozinho</h1>
+  <p class="big">Lembra do contador que você criava, testava e somava 1 toda volta? O <b>for</b> faz isso tudo por você, numa linha só.</p>
+  <div class="floe"></div>
+  <div class="algo" data-pose="wave"></div>
+</section>
+
+<!-- 2 GANCHO -->
+<section class="slide hot" id="gancho">
+  <div class="kicker">O mesmo programa, dois jeitos</div>
+  <h2>Contar de 1 até 5</h2>
+  <div class="g2" style="max-width:1250px">
+    <div class="kcard"><h3>Com while</h3><div class="ex">i = 1
+while i &lt;= 5:
+    print(i)
+    i = i + 1</div><p style="margin-top:12px" data-at="1">Três coisas para lembrar: criar o i, testar o i e mudar o i. Esqueceu uma? Bug.</p></div>
+    <div class="kcard" data-at="2"><h3>Com for</h3><div class="ex">for i in range(1, 6):
+    print(i)</div><p style="margin-top:12px" data-at="3">Uma linha cuida de tudo. E não tem como virar laço infinito!</p></div>
+  </div>
+  <div class="algo" data-pose="think" data-poses="0:think,3:happy" style="position:absolute;right:80px;bottom:40px;width:170px"></div>
+</section>
+
+<!-- 3 POR DENTRO -->
+<section class="slide" id="pc">
+  <div class="kicker">Por dentro: a CPU também conta</div>
+  <h2>O contador de programa</h2>
+  <div class="tl-card" style="height:auto;grid-template-columns:560px 1fr">
+    <div class="tl-art" style="height:500px"><svg viewBox="0 0 560 500" aria-label="Uma lista de instruções na memória com uma seta apontando para a instrução atual e uma caixinha contadora">
+      <rect width="560" height="500" fill="#e6f3f8"/>
+      <g font-family="JetBrains Mono" font-size="22" fill="#0d2a44">
+        <g transform="translate(200 50)">
+          <rect width="300" height="64" rx="8" fill="#fff" stroke="#cfe8f1" stroke-width="3"/><text x="20" y="40">0  LER x</text>
+          <rect y="74" width="300" height="64" rx="8" fill="#fff" stroke="#cfe8f1" stroke-width="3"/><text x="20" y="114">1  SOMAR 1</text>
+          <rect y="148" width="300" height="64" rx="8" fill="#ffe7d1" stroke="#ff8a2a" stroke-width="4"/><text x="20" y="188" font-weight="700">2  MOSTRAR x</text>
+          <rect y="222" width="300" height="64" rx="8" fill="#fff" stroke="#cfe8f1" stroke-width="3"/><text x="20" y="262">3  PULAR p/ 1</text>
+          <rect y="296" width="300" height="64" rx="8" fill="#fff" stroke="#cfe8f1" stroke-width="3"/><text x="20" y="336">4  FIM</text></g>
+        <g transform="translate(30 210)"><rect width="130" height="90" rx="14" fill="#0d2a44"/><text x="65" y="34" text-anchor="middle" fill="#9fd3e6" font-size="18">contador</text><text x="65" y="74" text-anchor="middle" fill="#fff" font-size="36" font-weight="700">2</text></g>
+        <path d="M160 254 L194 230" stroke="#ff8a2a" stroke-width="6" stroke-linecap="round"/><path d="M180 222 L196 229 L186 243" fill="none" stroke="#ff8a2a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M510 306 C 545 280, 545 150, 510 136" fill="none" stroke="#17a398" stroke-width="5" stroke-dasharray="10 8"/>
+      </g>
+      <text x="350" y="460" text-anchor="middle" font-family="Fredoka" font-size="18" fill="#5a6f80">instruções na memória, uma depois da outra</text>
+    </svg></div>
+    <div class="tl-txt">
+      <div class="yr">Lá dentro do processador</div><h3>Instrução por instrução</h3>
+      <p>Dentro da CPU existe uma caixinha especial chamada <b>contador de programa</b>. Ela guarda o número da próxima instrução. A CPU lê, executa, soma 1 no contador, e vai para a próxima.</p>
+      <p style="margin-top:12px" data-at="1">Um laço, lá no fundo, é só uma instrução que manda o contador <b>voltar</b> para um número anterior. É a seta verde do desenho!</p>
+      <p class="why" data-at="2">Se a própria CPU vive contando, por que a gente tem que ficar fazendo i = i + 1 na mão? Foi pensando assim que as linguagens criaram o <b>for</b>: um laço que já vem com contador embutido.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 4 RANGE INTERATIVO -->
+<section class="slide alt" id="range">
+  <div class="kicker">Brinca com o range</div>
+  <h2>range(início, fim, passo)</h2>
+  <div class="panel" style="max-width:1400px">
+    <div class="g3" style="gap:30px">
+      <div><h3>Início</h3><div class="slider"><input type="range" min="-5" max="10" value="1" id="r-a" aria-label="Início"><output id="r-ao">1</output></div></div>
+      <div><h3>Fim</h3><div class="slider"><input type="range" min="-5" max="20" value="6" id="r-b" aria-label="Fim"><output id="r-bo">6</output></div></div>
+      <div><h3>Passo</h3><div class="slider"><input type="range" min="-3" max="5" value="1" id="r-s" aria-label="Passo"><output id="r-so">1</output></div></div>
+    </div>
+  </div>
+  <div class="code" id="r-code" style="margin-top:22px;max-width:1400px;padding:18px 30px;font-size:34px"></div>
+  <div id="r-chips" style="display:flex;flex-wrap:wrap;gap:12px;margin-top:22px;max-width:1400px;min-height:80px"></div>
+  <p class="big" id="r-msg" style="margin-top:14px;max-width:1300px"></p>
+  <div class="algo" id="r-algo" data-pose="think" style="position:absolute;right:60px;bottom:30px;width:140px"></div>
+</section>
+
+<!-- 5 ANATOMIA -->
+<section class="slide" id="anatomia">
+  <div class="kicker">Anatomia de um for</div>
+  <h2>"Para cada número da sequência, faça"</h2>
+  <div class="code" style="padding-left:40px;margin-bottom:24px;max-width:1100px"><div class="ln"><span class="no">1</span><span><span class="k">for</span> i <span class="k">in</span> <span class="f">range</span>(<span class="nm">1</span>, <span class="nm">6</span>):</span></div><div class="ln"><span class="no">2</span><span>    <span class="f">print</span>(i)</span></div></div>
+  <div class="g3">
+    <div class="kcard" data-at="1"><h3>for i</h3><p>A variável que recebe um número a cada volta. Pode ter qualquer nome: i, n, dia, volta...</p></div>
+    <div class="kcard" data-at="2"><h3>in range(1, 6)</h3><p>A sequência de números: 1, 2, 3, 4, 5. O range decide quantas voltas.</p></div>
+    <div class="kcard" data-at="3"><h3>: e recuo</h3><p>Igual ao while e ao if. O que está recuado se repete.</p></div>
+  </div>
+</section>
+
+<!-- 6 TRACER TABUADA -->
+<section class="slide alt" id="tab">
+  <div class="kicker">Olha o i mudando sozinho</div>
+  <h2>A tabuada do 3</h2>
+  <div class="tr-body">
+    <div class="code" data-code></div>
+    <div class="side">
+      <div class="panel"><h3>Memória</h3><div class="vars" data-vars></div></div>
+      <div class="panel" style="flex:1"><h3>Tela</h3><div class="term" data-term></div></div>
+    </div>
+  </div>
+  <div class="foot"><div class="narr" data-narr></div><div class="btns">
+    <button class="btn" data-act="back" aria-label="Passo anterior">‹</button>
+    <button class="btn main" data-act="next">Próximo passo</button>
+    <button class="btn" data-act="reset" aria-label="Recomeçar">↺</button></div></div>
+</section>
+
+<!-- 7 REGRAS DO RANGE -->
+<section class="slide hot" id="regras">
+  <div class="kicker">As três manhas do range</div>
+  <h2>Decora essas e não erra mais</h2>
+  <div class="g3" style="max-width:1400px">
+    <div class="kcard" data-at="1"><h3>O fim não entra</h3><div class="ex">range(1, 5) → 1 2 3 4</div><p style="margin-top:10px">Ele para <b>antes</b> do fim. Quer até 5? Escreve 6.</p></div>
+    <div class="kcard" data-at="2"><h3>Um número só? Começa no 0</h3><div class="ex">range(4) → 0 1 2 3</div><p style="margin-top:10px">São 4 voltas, mas contando do zero, igual aos computadores.</p></div>
+    <div class="kcard" data-at="3"><h3>Passo negativo conta para trás</h3><div class="ex">range(5, 0, -1) → 5 4 3 2 1</div><p style="margin-top:10px">O início tem que ser maior que o fim.</p></div>
+  </div>
+  <div class="algo" data-pose="think" data-poses="0:think,3:happy" style="position:absolute;right:50px;bottom:20px;width:130px"></div>
+</section>
+
+<!-- 8 FOR OU WHILE -->
+<section class="slide alt" id="qual">
+  <div class="kicker">Qual laço usar?</div>
+  <h2>for quando você sabe quantas voltas. while quando não sabe.</h2>
+  <div class="sortq" style="max-width:1400px">
+    <div class="sitem"><span style="flex:1">Mostrar a tabuada do 7, de 1 a 10</span><span class="ans" data-r="1">for</span></div>
+    <div class="sitem"><span style="flex:1">Pedir a senha até a pessoa acertar</span><span class="ans" data-r="2">while</span></div>
+    <div class="sitem"><span style="flex:1">Contagem regressiva de 10 até 1</span><span class="ans" data-r="3">for</span></div>
+    <div class="sitem"><span style="flex:1">Somar números até a pessoa digitar 0</span><span class="ans" data-r="4">while</span></div>
+    <div class="sitem"><span style="flex:1">Ler as notas dos 30 alunos da turma</span><span class="ans" data-r="5">for</span></div>
+  </div>
+  <div class="algo" data-pose="think" data-poses="0:think,5:happy" style="position:absolute;right:60px;bottom:30px;width:140px"></div>
+</section>
+
+<!-- 9 TRACER REGRESSIVA -->
+<section class="slide" id="regr">
+  <div class="kicker">Passo negativo</div>
+  <h2>Contagem regressiva do foguete</h2>
+  <div class="tr-body">
+    <div class="code" data-code></div>
+    <div class="side">
+      <div class="panel"><h3>Memória</h3><div class="vars" data-vars></div></div>
+      <div class="panel" style="flex:1"><h3>Tela</h3><div class="term" data-term></div></div>
+    </div>
+  </div>
+  <div class="foot"><div class="narr" data-narr></div><div class="btns">
+    <button class="btn" data-act="back" aria-label="Passo anterior">‹</button>
+    <button class="btn main" data-act="next">Próximo passo</button>
+    <button class="btn" data-act="reset" aria-label="Recomeçar">↺</button></div></div>
+</section>
+
+<!-- 10 FIM -->
+<section class="slide cover" id="fim">
+  <div class="kicker">Pra fechar</div>
+  <h2 style="font-size:58px;max-width:980px">O for pega a sequência do range e dá uma volta para cada número. Sem esquecer de contar!</h2>
+  <p class="big" style="margin-top:30px;max-width:900px">Na próxima aula tem disputa de "qual sequência o range gera?" e depois a gente programa contagens, regressivas e a soma dos pares.</p>
+  <div class="floe"></div>
+  <div class="algo" data-pose="wave"></div>
+</section>
