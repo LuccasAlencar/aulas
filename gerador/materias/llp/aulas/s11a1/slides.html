@@ -1,0 +1,121 @@
+<!-- 1 CAPA -->
+<section class="slide cover" id="capa">
+  <div class="berg" style="left:900px;bottom:0;width:420px;height:300px"></div>
+  <div class="berg" style="left:1250px;bottom:0;width:300px;height:420px;background:#c6e3ee"></div>
+  <div class="kicker">Semana 11 · Aula 1</div>
+  <h1 style="max-width:1000px">O mapa do bimestre</h1>
+  <p class="big">Dez semanas de viagem. Hoje a gente olha para trás, junta tudo num mapa só e descobre o que ainda está meio nebuloso antes da avaliação.</p>
+  <div class="floe"></div>
+  <div class="algo" data-pose="wave"></div>
+</section>
+
+<!-- 2 A SEMANA -->
+<section class="slide hot" id="semana">
+  <div class="kicker">Reta final do bimestre</div>
+  <h2>Como vai ser esta semana</h2>
+  <div class="week" style="grid-template-columns:repeat(3,1fr);max-width:1250px">
+    <div class="wk"><div class="wn">Hoje</div><h3>O mapa</h3><p>A turma monta, junto, o resumo de tudo que a gente viu. Cada um copia no caderno.</p></div>
+    <div class="wk" data-at="1"><div class="wn">Aulas 2 e 3</div><h3>Gincana e lista</h3><p>Disputa em equipes e uma lista de revisão no Colab, com o professor passando de mesa em mesa.</p></div>
+    <div class="wk" data-at="2"><div class="wn">Aula 4</div><h3>Avaliação</h3><p>A prova do bimestre. Com o mapa e a lista feitos, não tem segredo.</p></div>
+  </div>
+  <div class="algo" data-pose="think" data-poses="0:think,2:happy" style="position:absolute;right:100px;bottom:60px;width:180px"></div>
+</section>
+
+<!-- 3 A VIAGEM -->
+<section class="slide alt" id="viagem">
+  <div class="kicker">Lembra de onde a gente saiu?</div>
+  <h2>Uma viagem de dez semanas</h2>
+  <div class="txt" style="max-width:1250px;font-size:27px;line-height:1.5">
+    <p data-at="1">Lá no começo, o computador era uma caixa misteriosa. A gente abriu a tampa: viu a <b>CPU</b> que faz as contas, a <b>RAM</b> que guarda tudo em bits, e descobriu que um programa é só uma <b>receita</b> muito bem explicada, igual às do al-Khwarizmi há mais de mil anos.</p>
+    <p data-at="2">Depois a gente deu nome às gavetas da memória, as <b>variáveis</b>. Aprendeu a conversar com quem usa o programa, com <b>input</b> e <b>print</b>, e a deixar a saída bonita com <b>f-string</b>.</p>
+    <p data-at="3">Aí veio a parte que deixa o programa esperto: <b>comparar</b> e <b>decidir</b>. if, else, elif, if dentro de if. E na semana passada, tudo isso virou um sistema de verdade, a Lanchonete.</p>
+  </div>
+  <div class="algo" data-pose="neutral" data-poses="0:neutral,3:happy" style="position:absolute;right:90px;bottom:50px;width:170px"></div>
+</section>
+
+<!-- 4 O MAPA -->
+<section class="slide" id="mapa">
+  <div class="kicker">Monta com a turma: a resposta aparece quando alguém acertar</div>
+  <h2>O mapa do bimestre</h2>
+  <div class="g3" style="max-width:1400px">
+    <div class="kcard"><h3>1. Algoritmo</h3><p>O que é? E como se desenha?</p><div class="ex"><span class="ans" data-r="1">Passos em ordem para resolver um problema. Desenho: fluxograma.</span></div></div>
+    <div class="kcard"><h3>2. Variáveis</h3><p>O que são? Quais os 4 tipos?</p><div class="ex"><span class="ans" data-r="2">Caixas com nome na memória. int, float, str e bool.</span></div></div>
+    <div class="kcard"><h3>3. Entrada</h3><p>Que função lê o teclado? O que ela devolve?</p><div class="ex"><span class="ans" data-r="3">input(). Sempre devolve texto: usa int() ou float().</span></div></div>
+    <div class="kcard"><h3>4. Saída</h3><p>Como mostrar um número com 2 casas?</p><div class="ex"><span class="ans" data-r="4">f-string: print(f"{x:.2f}")</span></div></div>
+    <div class="kcard"><h3>5. Operadores</h3><p>Aritméticos, relacionais e lógicos?</p><div class="ex"><span class="ans" data-r="5">+ - * / // % ** · == != &gt; &lt; · and or not</span></div></div>
+    <div class="kcard"><h3>6. Decisões</h3><p>Como o programa escolhe um caminho?</p><div class="ex"><span class="ans" data-r="6">if, else e elif, com dois-pontos e recuo.</span></div></div>
+  </div>
+  <div class="algo" data-pose="think" data-poses="0:think,6:happy" style="position:absolute;right:50px;bottom:20px;width:130px"></div>
+</section>
+
+<!-- 5 TUDO NUM PROGRAMA (tracer) -->
+<section class="slide alt" id="tudo">
+  <div class="kicker">O bimestre inteiro em oito linhas</div>
+  <h2>Acha cada assunto do mapa neste código</h2>
+  <div class="tr-body">
+    <div class="code" data-code></div>
+    <div class="side">
+      <div class="panel"><h3>Memória</h3><div class="vars" data-vars></div></div>
+      <div class="panel" style="flex:1"><h3>Tela</h3><div class="term" data-term></div></div>
+    </div>
+  </div>
+  <div class="foot"><div class="narr" data-narr></div><div class="btns">
+    <button class="btn" data-act="back" aria-label="Passo anterior">‹</button>
+    <button class="btn main" data-act="next">Próximo passo</button>
+    <button class="btn" data-act="reset" aria-label="Recomeçar">↺</button></div></div>
+</section>
+
+<!-- 6 ERROS CLÁSSICOS -->
+<section class="slide hot" id="erros">
+  <div class="kicker">Os bugs que mais apareceram</div>
+  <h2>Qual é a causa de cada erro?</h2>
+  <div class="sortq" style="max-width:1400px">
+    <div class="sitem"><span style="flex:1" class="mono">SyntaxError: expected ':'</span><span class="ans" data-r="1">Faltou os dois-pontos no if</span></div>
+    <div class="sitem"><span style="flex:1" class="mono">IndentationError</span><span class="ans" data-r="2">Faltou o recuo de 4 espaços</span></div>
+    <div class="sitem"><span style="flex:1" class="mono">NameError: name 'Nome' is not defined</span><span class="ans" data-r="3">Nome escrito diferente, ou caixa que não existe</span></div>
+    <div class="sitem"><span style="flex:1" class="mono">TypeError: can only concatenate str</span><span class="ans" data-r="4">Texto + número: faltou int() ou float()</span></div>
+    <div class="sitem"><span style="flex:1" class="mono">ValueError: could not convert '7,5'</span><span class="ans" data-r="5">Número com vírgula: em Python é ponto</span></div>
+  </div>
+  <div class="algo" data-pose="confused" data-poses="0:confused,5:happy" style="position:absolute;right:60px;bottom:30px;width:150px"></div>
+</section>
+
+<!-- 7 PREVÊ A SAÍDA -->
+<section class="slide" id="preve">
+  <div class="kicker">Sem rodar: o que aparece na tela?</div>
+  <h2>Três perguntas que costumam cair</h2>
+  <div class="g3" style="max-width:1400px">
+    <div class="kcard"><h3>Divisões</h3><div class="ex mono">print(17 // 5)
+print(17 % 5)</div><p style="margin-top:14px">Resposta: <span class="ans" data-r="1">3 e 2</span></p></div>
+    <div class="kcard"><h3>Lógica</h3><div class="ex mono">x = 8
+print(x &gt; 5 and x &lt; 7)</div><p style="margin-top:14px">Resposta: <span class="ans" data-r="2">False</span></p></div>
+    <div class="kcard"><h3>Escada</h3><div class="ex mono">t = 15
+if t &gt;= 30:
+    print("A")
+elif t &gt;= 10:
+    print("B")
+else:
+    print("C")</div><p style="margin-top:14px">Resposta: <span class="ans" data-r="3">B</span></p></div>
+  </div>
+  <div class="algo" data-pose="think" data-poses="0:think,3:happy" style="position:absolute;right:60px;bottom:30px;width:150px"></div>
+</section>
+
+<!-- 8 COMO ESTUDAR -->
+<section class="slide alt" id="estudar">
+  <div class="kicker">Para chegar tranquilo na avaliação</div>
+  <h2>O plano de estudo do Algo</h2>
+  <div class="steps" style="max-width:1150px">
+    <div class="stp" data-at="1"><div class="n">1</div><div><h3>Marca no mapa o que ainda está nebuloso</h3><p>Uma estrelinha do lado do assunto. É por ele que você começa na lista de revisão.</p></div></div>
+    <div class="stp" data-at="2"><div class="n">2</div><div><h3>Refaz um programa de cada semana</h3><p>Sem olhar a resposta. Travou? Aí sim olha, e tenta de novo no dia seguinte.</p></div></div>
+    <div class="stp" data-at="3"><div class="n">3</div><div><h3>Treina ler código como o computador</h3><p>Linha por linha, anotando o que tem em cada caixa. É exatamente isso que a prova pede.</p></div></div>
+  </div>
+  <div class="algo" data-pose="think" data-poses="0:think,3:happy" style="position:absolute;right:110px;bottom:70px;width:200px"></div>
+</section>
+
+<!-- 9 FIM -->
+<section class="slide cover" id="fim">
+  <div class="kicker">Pra fechar</div>
+  <h2 style="font-size:60px;max-width:980px">O mapa está no caderno. Agora é treinar até ficar fácil.</h2>
+  <p class="big" style="margin-top:30px;max-width:900px">Na próxima aula tem gincana em equipes e a lista de revisão no Colab.</p>
+  <div class="floe"></div>
+  <div class="algo" data-pose="wave"></div>
+</section>

@@ -1,0 +1,2 @@
+Semana 11, aulas 2 e 3: gincana e lista de revisão
+Gincana em dois times com doze perguntas sobre algoritmos, variáveis, entrada e saída, operadores e decisões, seguida de uma lista de revisão no laboratório de Python guiada pelo pinguim Algo. Navega com setas como um deck de slides.
