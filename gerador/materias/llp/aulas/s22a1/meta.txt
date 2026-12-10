@@ -1,0 +1,2 @@
+Semana 22, aula 1: devolutiva da avaliação
+Os erros mais comuns da avaliação do 2º bimestre explicados com o pinguim Algo: laço infinito, range, índice fora da lista, matriz trocada, acumulador que zera e input sem int. Navega com setas como um deck de slides.

@@ -1,0 +1,104 @@
+<!-- 1 CAPA -->
+<section class="slide cover" id="capa">
+  <div class="berg" style="left:900px;bottom:0;width:420px;height:300px"></div>
+  <div class="berg" style="left:1250px;bottom:0;width:300px;height:420px;background:#c6e3ee"></div>
+  <div class="kicker">Semana 22 · Aula 1</div>
+  <h1 style="max-width:1000px">Devolutiva: aprendendo com os erros</h1>
+  <p class="big">A prova voltou! Hoje a gente não procura culpado: a gente caça os erros que mais apareceram, entende por que eles acontecem e conserta todo mundo junto.</p>
+  <div class="floe"></div>
+  <div class="algo" data-pose="wave"></div>
+</section>
+
+<!-- 2 COMBINADO -->
+<section class="slide hot" id="combinado">
+  <div class="kicker">Antes de olhar a nota</div>
+  <h2>Erro é pista, não é castigo</h2>
+  <div class="steps">
+    <div class="stp" data-at="1"><div class="n">1</div><div><h3>Programador profissional erra o dia inteiro</h3><p>A diferença é que ele sabe ler o erro, achar a linha e consertar. É isso que a gente vai treinar hoje.</p></div></div>
+    <div class="stp" data-at="2"><div class="n">2</div><div><h3>Olha a questão, não só o número</h3><p>Pega a sua prova e marca as questões que você errou. Elas vão aparecer aqui na tela.</p></div></div>
+    <div class="stp" data-at="3"><div class="n">3</div><div><h3>Corrige com outra cor</h3><p>Escreve a correção do lado, com caneta de outra cor. Assim você lembra do caminho certo.</p></div></div>
+  </div>
+  <div class="algo" data-pose="think" data-poses="0:think,3:happy" style="position:absolute;right:110px;bottom:70px;width:210px"></div>
+</section>
+
+<!-- 3 ERROS 1 E 2 -->
+<section class="slide" id="erros1">
+  <div class="kicker">Os campeões de erro, parte 1</div>
+  <h2>O laço que não para e o fim que não entra</h2>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:30px;max-width:1420px">
+    <div class="kcard"><h3>Erro 1: esqueceu de andar</h3>
+      <div class="code" style="padding:14px 20px;font-size:28px;line-height:40px;white-space:pre;margin-top:10px">i = 1
+while i &lt;= 5:
+    print(i)</div>
+      <p style="margin-top:14px;font-size:24px;line-height:1.4" data-at="1">Ninguém muda o i, ele fica 1 para sempre: <b>laço infinito</b>. Faltou a linha <span class="mono">i = i + 1</span> dentro do laço.</p></div>
+    <div class="kcard"><h3>Erro 2: queria de 1 até 10</h3>
+      <div class="code" style="padding:14px 20px;font-size:28px;line-height:40px;white-space:pre;margin-top:10px">for i in range(1, 10):
+    print(i)</div>
+      <p style="margin-top:14px;font-size:24px;line-height:1.4" data-at="2">Mostra só até o 9! No range, o fim <b>não entra</b>. Para chegar no 10, escreve <span class="mono">range(1, 11)</span>.</p></div>
+  </div>
+  <div class="algo" data-pose="oops" data-poses="0:oops,2:happy" style="position:absolute;right:40px;bottom:20px;width:120px"></div>
+</section>
+
+<!-- 4 ERROS 3 E 4 -->
+<section class="slide alt" id="erros2">
+  <div class="kicker">Os campeões de erro, parte 2</div>
+  <h2>A posição que não existe e a matriz de ponta-cabeça</h2>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:30px;max-width:1420px">
+    <div class="kcard"><h3>Erro 3: o último da lista</h3>
+      <div class="code" style="padding:14px 20px;font-size:28px;line-height:40px;white-space:pre;margin-top:10px">v = [4, 8, 15]
+print(v[3])</div>
+      <p style="margin-top:14px;font-size:24px;line-height:1.4" data-at="1">A lista tem 3 itens, mas as posições são 0, 1 e 2. O v[3] dá <b>IndexError</b>. O último é <span class="mono">v[2]</span> ou <span class="mono">v[-1]</span>.</p></div>
+    <div class="kcard"><h3>Erro 4: linha e coluna trocadas</h3>
+      <div class="code" style="padding:14px 20px;font-size:28px;line-height:40px;white-space:pre;margin-top:10px">m = [[1, 2, 3],
+     [4, 5, 6]]
+print(m[2][0])</div>
+      <p style="margin-top:14px;font-size:24px;line-height:1.4" data-at="2">Só existem as linhas 0 e 1! Quem queria o 3 precisava de <span class="mono">m[0][2]</span>: <b>primeiro a linha, depois a coluna</b>.</p></div>
+  </div>
+  <div class="algo" data-pose="oops" data-poses="0:oops,2:happy" style="position:absolute;right:40px;bottom:20px;width:120px"></div>
+</section>
+
+<!-- 5 TRACER ACUMULADOR -->
+<section class="slide" id="tbug">
+  <div class="kicker">Erro 5: o pote que zera toda hora</div>
+  <h2>Por que a soma deu só 9?</h2>
+  <div class="tr-body">
+    <div class="code" data-code></div>
+    <div class="side">
+      <div class="panel"><h3>Memória</h3><div class="vars" data-vars></div></div>
+      <div class="panel" style="flex:1"><h3>Tela</h3><div class="term" data-term></div></div>
+    </div>
+  </div>
+  <div class="foot"><div class="narr" data-narr></div><div class="btns">
+    <button class="btn" data-act="back" aria-label="Passo anterior">‹</button>
+    <button class="btn main" data-act="next">Próximo passo</button>
+    <button class="btn" data-act="reset" aria-label="Recomeçar">↺</button></div></div>
+</section>
+
+<!-- 6 ERRO 6 -->
+<section class="slide hot" id="erros3">
+  <div class="kicker">Erro 6: texto não é número</div>
+  <h2>O input sempre devolve texto</h2>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:30px;max-width:1420px">
+    <div class="kcard"><h3>Como estava</h3>
+      <div class="code" style="padding:14px 20px;font-size:28px;line-height:40px;white-space:pre;margin-top:10px">n = input("Quantos? ")
+for i in range(n):
+    print("Oi")</div>
+      <p style="margin-top:14px;font-size:24px;line-height:1.4" data-at="1">O n é o texto "3", e o range não sabe contar texto: <b>TypeError</b>.</p></div>
+    <div class="kcard"><h3>Consertado</h3>
+      <div class="code" style="padding:14px 20px;font-size:28px;line-height:40px;white-space:pre;margin-top:10px">n = int(input("Quantos? "))
+for i in range(n):
+    print("Oi")</div>
+      <p style="margin-top:14px;font-size:24px;line-height:1.4" data-at="2">Com o <b>int</b> em volta, o "3" vira o número 3 e o laço roda três vezes.</p></div>
+  </div>
+  <p class="big" data-at="3" style="margin-top:22px;max-width:1300px">Agora é com vocês: cada um refaz as questões que errou, e quem acertou tudo ajuda um colega.</p>
+  <div class="algo" data-pose="think" data-poses="0:think,2:happy" style="position:absolute;right:40px;bottom:20px;width:120px"></div>
+</section>
+
+<!-- 7 FIM -->
+<section class="slide cover" id="fim">
+  <div class="kicker">Pra fechar</div>
+  <h2 style="font-size:58px;max-width:1000px">Cada erro que você entendeu hoje é um erro que você não vai repetir.</h2>
+  <p class="big" style="margin-top:30px;max-width:900px">Na próxima aula tem a <b>disputa final</b> do semestre e o último tempo para entregar o que ficou pendente na Tarefa.</p>
+  <div class="floe"></div>
+  <div class="algo" data-pose="wave"></div>
+</section>

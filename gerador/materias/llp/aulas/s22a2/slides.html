@@ -1,0 +1,74 @@
+<!-- 1 CAPA -->
+<section class="slide cover" id="capa">
+  <div class="berg" style="left:900px;bottom:0;width:420px;height:300px"></div>
+  <div class="berg" style="left:1250px;bottom:0;width:300px;height:420px;background:#c6e3ee"></div>
+  <div class="kicker">Semana 22 · Aula 2</div>
+  <h1 style="max-width:1000px">Disputa final do semestre</h1>
+  <p class="big">Último encontro antes das férias! Time A contra Time B com perguntas do semestre inteiro, depois cada um refaz o que precisa e fecha as pendências da Tarefa.</p>
+  <div class="floe"></div>
+  <div class="algo" data-pose="wave"></div>
+</section>
+
+<!-- 2 REGRAS -->
+<section class="slide hot" id="regras">
+  <div class="kicker">Como funciona a disputa</div>
+  <h2>Valendo o título do semestre</h2>
+  <div class="steps">
+    <div class="stp" data-at="1"><div class="n">1</div><div><h3>Dois times, metade da sala cada</h3><p>Cada time escolhe um porta-voz por rodada. Ninguém responde duas vezes seguidas!</p></div></div>
+    <div class="stp" data-at="2"><div class="n">2</div><div><h3>20 segundos para o time combinar</h3><p>Quando o tempo acaba, o porta-voz fala a letra. Valeu a primeira resposta.</p></div></div>
+    <div class="stp" data-at="3"><div class="n">3</div><div><h3>Acertou? Ponto e explicação</h3><p>O time que acertou explica o porquê. Explicou bem, todo mundo aprende junto.</p></div></div>
+  </div>
+  <div class="algo" data-pose="think" data-poses="0:think,3:happy" style="position:absolute;right:110px;bottom:70px;width:210px"></div>
+</section>
+
+<!-- 3 GINCANA -->
+<section class="slide" id="gincana"></section>
+
+<!-- 4 LISTA -->
+<section class="slide alt" id="lista">
+  <div class="kicker">Depois da disputa</div>
+  <h2 style="max-width:1150px">Cada um no seu caminho</h2>
+  <div class="steps" style="max-width:1150px">
+    <div class="stp" data-at="1"><div class="n">1</div><div><h3>Errou questões na avaliação?</h3><p>Refaz os exercícios-chave da lista ao lado: são os mesmos tipos de questão que caíram na prova.</p></div></div>
+    <div class="stp" data-at="2"><div class="n">2</div><div><h3>Foi bem na avaliação?</h3><p>Pega os desafios 5 e 6, e depois ajuda um colega a achar o erro dele, sem dar a resposta pronta.</p></div></div>
+    <div class="stp" data-at="3"><div class="n">3</div><div><h3>Tarefa pendente?</h3><p>Antes de sair, confere na Sala do Futuro se ficou alguma Tarefa do bimestre sem entregar. É a última chance!</p></div></div>
+  </div>
+  <div class="algo" data-pose="think" data-poses="0:think,3:happy" style="position:absolute;right:110px;bottom:70px;width:200px"></div>
+</section>
+
+<!-- 5 LAB -->
+<section class="slide" id="lab">
+  <div class="kicker">Exercícios-chave e desafios</div>
+  <h2>Refazendo o que mais caiu</h2>
+  <div class="lab2-grid">
+    <div class="nb" data-lab style="align-self:start;width:100%">
+      <div class="nb-tools"><span>+ Código</span><span>+ Texto</span><span style="margin-left:auto;background:none;color:var(--ink2)">Shift + Enter executa · Tab recua</span></div>
+      <div class="nb-body"><div class="cell-c"><button class="run" aria-label="Executar">▶</button>
+        <textarea class="lab-area" spellcheck="false" aria-label="Célula de código" style="min-height:330px">i = 1
+while i &lt;= 5:
+    print(i)
+    i = i + 1</textarea>
+        <div class="outp"></div></div></div>
+    </div>
+    <div class="chal">
+      <p class="small">Clica para ver uma resposta possível:</p>
+      <div data-code="soma = 0&#10;n = int(input(&quot;Número (0 para parar): &quot;))&#10;while n != 0:&#10;    soma = soma + n&#10;    n = int(input(&quot;Número (0 para parar): &quot;))&#10;print(&quot;Soma:&quot;, soma)">1. Soma com sentinela</div>
+      <div data-code="n = int(input(&quot;Tabuada do: &quot;))&#10;for i in range(1, 11):&#10;    print(f&quot;{n} x {i} = {n * i}&quot;)">2. Tabuada com for e range</div>
+      <div data-code="notas = [8, 4, 6.5, 9, 3]&#10;aprovados = 0&#10;for n in notas:&#10;    if n &gt;= 6:&#10;        aprovados = aprovados + 1&#10;print(&quot;Aprovados:&quot;, aprovados)&#10;print(&quot;Última nota:&quot;, notas[-1])">3. Contar aprovados na lista</div>
+      <div data-code="m = [[2, 4, 6], [1, 3, 5]]&#10;total = 0&#10;for linha in m:&#10;    for x in linha:&#10;        total = total + x&#10;print(&quot;Total:&quot;, total)&#10;print(&quot;m[0][2] =&quot;, m[0][2])">4. Total da matriz</div>
+      <div data-code="def maior_e_menor(lista):&#10;    maior = lista[0]&#10;    menor = lista[0]&#10;    for x in lista:&#10;        if x &gt; maior:&#10;            maior = x&#10;        if x &lt; menor:&#10;            menor = x&#10;    return maior - menor&#10;&#10;print(&quot;Amplitude:&quot;, maior_e_menor([18, 25, 21, 30, 16]))">5. Desafio: maior e menor numa função</div>
+      <div data-code="def palindromo(p):&#10;    p = p.lower()&#10;    return p == p[::-1]&#10;&#10;palavra = input(&quot;Palavra: &quot;)&#10;if palindromo(palavra):&#10;    print(&quot;É palíndromo!&quot;)&#10;else:&#10;    print(&quot;Não é palíndromo.&quot;)">6. Desafio: palíndromo com função</div>
+    </div>
+  </div>
+  <div class="bubble lab-bub" style="right:250px;bottom:150px;opacity:0"></div>
+  <div class="algo lab-algo" data-pose="neutral" style="position:absolute;right:70px;bottom:40px;width:150px"></div>
+</section>
+
+<!-- 6 FIM -->
+<section class="slide cover" id="fim">
+  <div class="kicker">Fim do 1º semestre</div>
+  <h2 style="font-size:58px;max-width:1000px">Metade do ano, e você já programa com decisões, laços, listas, matrizes e funções!</h2>
+  <p class="big" style="margin-top:30px;max-width:900px">Boas férias! Descansa, joga, sai com os amigos. Na volta, no fim de julho, o Algo vai estar esperando com assunto novo.</p>
+  <div class="floe"></div>
+  <div class="algo" data-pose="wave"></div>
+</section>
