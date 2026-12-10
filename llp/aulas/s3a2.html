@@ -853,6 +853,10 @@ function autoTrace(code,inputs,notes){const T=[];let prevOut=[];
  if(r.err&&T.length){const t=T[T.length-1];t.o=t.o.concat(['❌ '+r.err]);t.p='confused'}
  return T}
 
+/* encolhe a fonte do código quando alguma linha é comprida demais para o quadro */
+setTimeout(()=>$$('.tr-body .code[data-code]').forEach(c=>{const n=Math.max(...$$('.ln',c).map(l=>l.textContent.length-String($('.no',l)?.textContent||'').length));
+ const fs=Math.min(31,Math.floor(678/(n*0.6)));if(fs<31)c.style.fontSize=Math.max(20,fs)+'px'}),0);
+
 /* ===== ajudantes genéricos =====
    .ans[data-r=n]: resposta que aparece no passo n (antes mostra "?").
    .algo[data-poses="0:think,2:happy"]: pose do Algo em cada passo do slide. */

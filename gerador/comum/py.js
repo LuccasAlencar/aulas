@@ -269,3 +269,7 @@ function autoTrace(code,inputs,notes){const T=[];let prevOut=[];
    const n=notes&&notes[i];t.n=Array.isArray(n)?n[0]:(n||'');t.p=Array.isArray(n)?n[1]:(i===T.length-1?'happy':'neutral')});
  if(r.err&&T.length){const t=T[T.length-1];t.o=t.o.concat(['❌ '+r.err]);t.p='confused'}
  return T}
+
+/* encolhe a fonte do código quando alguma linha é comprida demais para o quadro */
+setTimeout(()=>$$('.tr-body .code[data-code]').forEach(c=>{const n=Math.max(...$$('.ln',c).map(l=>l.textContent.length-String($('.no',l)?.textContent||'').length));
+ const fs=Math.min(31,Math.floor(678/(n*0.6)));if(fs<31)c.style.fontSize=Math.max(20,fs)+'px'}),0);

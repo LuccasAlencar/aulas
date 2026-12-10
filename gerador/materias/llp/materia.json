@@ -77,6 +77,26 @@
     "Revisão e Tarefa",
     "Desafio do valor final e Tarefa na Sala do Futuro"
    ]
+  ],
+  "4": [
+   [
+    "s4a1",
+    "Aula 1",
+    "O programa começa a conversar",
+    "Von Neumann, entrada, processamento e saída, input()"
+   ],
+   [
+    "s4a2",
+    "Aulas 2 e 3",
+    "Quiz e programas que perguntam",
+    "Média, conversor de temperatura e laboratório com input"
+   ],
+   [
+    "s4a4",
+    "Aula 4",
+    "Revisão e Tarefa",
+    "Caça ao erro e Tarefa na Sala do Futuro"
+   ]
   ]
  }
 }

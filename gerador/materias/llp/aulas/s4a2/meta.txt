@@ -1,0 +1,2 @@
+Semana 4, aulas 2 e 3: quiz e programas com entrada
+Quiz sobre entrada, processamento e saída e conversão de tipos, seguido de prática guiada pelo pinguim Algo: média de notas, idade daqui a 10 anos, conversor de temperatura e um laboratório de Python com input() que roda na própria página. Navega com setas como um deck de slides.

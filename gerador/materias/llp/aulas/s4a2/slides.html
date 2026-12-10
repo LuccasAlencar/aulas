@@ -1,0 +1,117 @@
+<!-- 1 CAPA -->
+<section class="slide cover" id="capa">
+  <div class="berg" style="left:900px;bottom:0;width:420px;height:300px"></div>
+  <div class="berg" style="left:1250px;bottom:0;width:300px;height:420px;background:#c6e3ee"></div>
+  <div class="kicker">Semana 4 · Aulas 2 e 3</div>
+  <h1 style="max-width:980px">Quiz e programas que perguntam</h1>
+  <p class="big">Primeiro um quiz sobre entrada, processamento e saída. Depois você cria programas que perguntam, calculam e respondem.</p>
+  <div class="floe"></div>
+  <div class="algo" data-pose="wave"></div>
+</section>
+
+<!-- 2 REGRAS -->
+<section class="slide hot" id="regras">
+  <div class="kicker">Como funciona o quiz</div>
+  <h2>Todo mundo responde, ao mesmo tempo</h2>
+  <div class="steps">
+    <div class="stp" data-at="1"><div class="n">1</div><div><h3>Lê a pergunta e pensa sozinho</h3><p>Vocês têm 30 segundos para cada uma.</p></div></div>
+    <div class="stp" data-at="2"><div class="n">2</div><div><h3>Mostra a resposta com os dedos</h3><p>Um dedo é A, dois é B, três é C e quatro é D. Todo mundo levanta junto no "já!".</p></div></div>
+    <div class="stp" data-at="3"><div class="n">3</div><div><h3>Presta atenção na explicação</h3><p>Ela aparece logo depois de cada resposta, e ajuda muito na prática.</p></div></div>
+  </div>
+  <div class="algo" data-pose="think" data-poses="0:think,3:happy" style="position:absolute;right:110px;bottom:70px;width:210px"></div>
+</section>
+
+<!-- 3 QUIZ -->
+<section class="slide" id="quiz4"></section>
+
+<!-- 4 PRÁTICA -->
+<section class="slide alt" id="pratica">
+  <div class="kicker">Agora é hora da prática</div>
+  <h2 style="max-width:1150px">A receita de todo programa de hoje tem três partes</h2>
+  <div class="g3" style="max-width:1200px">
+    <div class="kcard" data-at="1"><h3>1. Pergunta</h3><p>Usa input() e já converte com int() ou float() se for número.</p><div class="ex">n = int(input("..."))</div></div>
+    <div class="kcard" data-at="2"><h3>2. Calcula</h3><p>Faz a conta e guarda o resultado numa variável nova.</p><div class="ex">dobro = n * 2</div></div>
+    <div class="kcard" data-at="3"><h3>3. Mostra</h3><p>Usa print() com uma mensagem que faça sentido.</p><div class="ex">print("Dobro:", dobro)</div></div>
+  </div>
+  <div class="algo" data-pose="think" data-poses="0:think,3:happy" style="position:absolute;right:110px;bottom:60px;width:180px"></div>
+</section>
+
+<!-- 5 MÉDIA (tracer) -->
+<section class="slide" id="media">
+  <div class="kicker">Exemplo 1: a média do bimestre</div>
+  <h2>Três notas entram, uma média sai</h2>
+  <div class="tr-body">
+    <div class="code" data-code></div>
+    <div class="side">
+      <div class="panel"><h3>Memória</h3><div class="vars" data-vars></div></div>
+      <div class="panel" style="flex:1"><h3>Tela</h3><div class="term" data-term></div></div>
+    </div>
+  </div>
+  <div class="foot"><div class="narr" data-narr></div><div class="btns">
+    <button class="btn" data-act="back" aria-label="Passo anterior">‹</button>
+    <button class="btn main" data-act="next">Próximo passo</button>
+    <button class="btn" data-act="reset" aria-label="Recomeçar">↺</button></div></div>
+</section>
+
+<!-- 6 TEMPERATURA (tracer) -->
+<section class="slide alt" id="temp">
+  <div class="kicker">Exemplo 2: viajando para os Estados Unidos</div>
+  <h2>Conversor de Celsius para Fahrenheit</h2>
+  <div class="tr-body">
+    <div class="code" data-code></div>
+    <div class="side">
+      <div class="panel"><h3>Memória</h3><div class="vars" data-vars></div></div>
+      <div class="panel" style="flex:1"><h3>Tela</h3><div class="term" data-term></div></div>
+    </div>
+  </div>
+  <div class="foot"><div class="narr" data-narr></div><div class="btns">
+    <button class="btn" data-act="back" aria-label="Passo anterior">‹</button>
+    <button class="btn main" data-act="next">Próximo passo</button>
+    <button class="btn" data-act="reset" aria-label="Recomeçar">↺</button></div></div>
+</section>
+
+<!-- 7 LAB -->
+<section class="slide" id="lab">
+  <div class="kicker">Agora no Colab de verdade</div>
+  <h2>Cria programas que conversam com você</h2>
+  <div class="lab2-grid">
+    <div class="nb" data-lab style="align-self:start;width:100%">
+      <div class="nb-tools"><span>+ Código</span><span>+ Texto</span><span style="margin-left:auto;background:none;color:var(--ink2)">Shift + Enter executa</span></div>
+      <div class="nb-body"><div class="cell-c"><button class="run" aria-label="Executar">▶</button>
+        <textarea class="lab-area" spellcheck="false" aria-label="Célula de código">nome = input("Qual é o seu nome? ")
+print("Oi,", nome)</textarea>
+        <div class="outp"></div></div></div>
+    </div>
+    <div class="chal">
+      <p class="small">Clica para testar aqui, depois faz no seu Colab:</p>
+      <div data-code='a = int(input("Primeiro número: "))&#10;b = int(input("Segundo número: "))&#10;soma = a + b&#10;print("A soma é", soma)'>1. Soma de dois números</div>
+      <div data-code='n1 = float(input("Nota 1: "))&#10;n2 = float(input("Nota 2: "))&#10;n3 = float(input("Nota 3: "))&#10;media = (n1 + n2 + n3) / 3&#10;print("Média:", media)'>2. Média de três notas</div>
+      <div data-code='idade = int(input("Sua idade: "))&#10;futuro = idade + 10&#10;print("Daqui a 10 anos você vai ter", futuro, "anos")'>3. Idade daqui a 10 anos</div>
+      <div data-code='c = float(input("Temperatura em °C: "))&#10;f = c * 9 / 5 + 32&#10;print("Em Fahrenheit:", f)'>4. Conversor de temperatura</div>
+      <div data-code='idade = input("Sua idade: ")&#10;print(idade * 2)'>5. Mistério: por que dá 1515?</div>
+    </div>
+  </div>
+  <div class="bubble lab-bub" style="right:250px;bottom:150px;opacity:0"></div>
+  <div class="algo lab-algo" data-pose="neutral" style="position:absolute;right:70px;bottom:40px;width:150px"></div>
+</section>
+
+<!-- 8 DESAFIO -->
+<section class="slide hot" id="desafio">
+  <div class="kicker">Terminou tudo? Desafio extra</div>
+  <h2 style="max-width:1150px">Inventa o seu próprio programa de três partes</h2>
+  <div class="steps" style="max-width:1100px">
+    <div class="stp" data-at="1"><div class="n">1</div><div><h3>Quanto você gasta de lanche por mês?</h3><p>Pergunta o preço do lanche e quantos dias de aula tem no mês.</p></div></div>
+    <div class="stp" data-at="2"><div class="n">2</div><div><h3>Quantos minutos você já viveu?</h3><p>Pergunta a idade e multiplica: 365 dias, 24 horas, 60 minutos.</p></div></div>
+    <div class="stp" data-at="3"><div class="n">3</div><div><h3>Ou um que só você ia pensar</h3><p>Mostra para o colega do lado e deixa ele testar com os números dele.</p></div></div>
+  </div>
+  <div class="algo" data-pose="think" data-poses="0:think,3:happy" style="position:absolute;right:110px;bottom:70px;width:200px"></div>
+</section>
+
+<!-- 9 FIM -->
+<section class="slide cover" id="fim">
+  <div class="kicker">Pra fechar</div>
+  <h2 style="font-size:60px;max-width:960px">Hoje os seus programas aprenderam a perguntar, calcular e responder.</h2>
+  <p class="big" style="margin-top:30px;max-width:900px">Na próxima aula tem revisão rapidinha e depois a Tarefa da semana, lá na Sala do Futuro.</p>
+  <div class="floe"></div>
+  <div class="algo" data-pose="wave"></div>
+</section>

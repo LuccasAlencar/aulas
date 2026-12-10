@@ -1,0 +1,72 @@
+<!-- 1 CAPA -->
+<section class="slide cover" id="capa">
+  <div class="berg" style="left:900px;bottom:0;width:420px;height:300px"></div>
+  <div class="berg" style="left:1250px;bottom:0;width:300px;height:420px;background:#c6e3ee"></div>
+  <div class="kicker">Semana 4 · Aula 4</div>
+  <h1 style="max-width:980px">Revisão e Tarefa</h1>
+  <p class="big">Antes de abrir a Tarefa na Sala do Futuro, bora relembrar como um programa recebe, processa e mostra informações.</p>
+  <div class="floe"></div>
+  <div class="algo" data-pose="wave"></div>
+</section>
+
+<!-- 2 REVISÃO -->
+<section class="slide hot" id="revisao">
+  <div class="kicker">A semana em três ideias</div>
+  <h2>O que não pode faltar na sua cabeça hoje</h2>
+  <div class="steps" style="max-width:1100px">
+    <div class="stp"><div class="n">1</div><div><h3>Entrada, processamento e saída</h3><p>Todo programa recebe alguma coisa, trabalha com ela e mostra um resultado.</p></div></div>
+    <div class="stp" data-at="1"><div class="n">2</div><div><h3>O input() pergunta e sempre devolve texto</h3><p>Ele mostra a pergunta, espera o Enter e entrega o que foi digitado como str.</p></div></div>
+    <div class="stp" data-at="2"><div class="n">3</div><div><h3>Para fazer conta, converte</h3><p>int() para inteiros, float() para decimais com ponto. Tudo junto: int(input("...")).</p></div></div>
+  </div>
+  <div class="algo" data-pose="think" data-poses="0:think,2:happy" style="position:absolute;right:110px;bottom:70px;width:200px"></div>
+</section>
+
+<!-- 3 BUG -->
+<section class="slide" id="bug">
+  <div class="kicker">Caça ao erro</div>
+  <h2>Esse programa trava. Quem acha o problema?</h2>
+  <div class="duo2" style="grid-template-columns:900px 1fr">
+    <div class="code" style="padding-left:40px;flex:none;align-self:start;font-size:27px"><div class="ln"><span class="no">1</span><span>ano = input("Ano em que você nasceu: ")</span></div><div class="ln"><span class="no">2</span><span>idade = 2027 - ano</span></div><div class="ln"><span class="no">3</span><span>print("Em 2027 você faz", idade, "anos")</span></div></div>
+    <div style="display:flex;flex-direction:column;gap:18px">
+      <div class="fact" data-at="1" style="border-left-color:#e4572e"><b style="color:#e4572e">TypeError</b><br>A linha 2 tenta fazer 2027 menos um <b>texto</b>. Não dá!</div>
+      <div class="fact" data-at="2">A correção é converter logo na linha 1:<br><span class="mono">ano = int(input("..."))</span></div>
+    </div>
+  </div>
+  <div class="algo" data-pose="confused" data-poses="0:confused,1:think,2:happy" style="position:absolute;right:110px;bottom:60px;width:190px"></div>
+</section>
+
+<!-- 4 DESAFIO (tracer) -->
+<section class="slide alt" id="desafio">
+  <div class="kicker">Agora consertado</div>
+  <h2>Olha ele funcionando, passo a passo</h2>
+  <div class="tr-body">
+    <div class="code" data-code></div>
+    <div class="side">
+      <div class="panel"><h3>Memória</h3><div class="vars" data-vars></div></div>
+      <div class="panel" style="flex:1"><h3>Tela</h3><div class="term" data-term></div></div>
+    </div>
+  </div>
+  <div class="foot"><div class="narr" data-narr></div><div class="btns">
+    <button class="btn" data-act="back" aria-label="Passo anterior">‹</button>
+    <button class="btn main" data-act="next">Próximo passo</button>
+    <button class="btn" data-act="reset" aria-label="Recomeçar">↺</button></div></div>
+</section>
+
+<!-- 5 CRONÔMETRO -->
+<section class="slide" id="tempo">
+  <div class="kicker">Mão na massa</div>
+  <h2>Agora é com você: abre a Tarefa na Sala do Futuro</h2>
+  <div class="timer-big" id="tb" data-min="40">40:00</div>
+  <div class="btns" style="margin-top:28px"><button class="btn main" id="tb-go">Começar</button><button class="btn" id="tb-m">− 5 min</button><button class="btn" id="tb-p">+ 5 min</button><button class="btn" id="tb-r">Zerar</button></div>
+  <p class="big" style="margin-top:34px;max-width:1000px">Em cada pergunta, procura o E, o P e o S. E quando aparecer um input, lembra: ele sempre devolve texto.</p>
+  <div class="algo" id="tb-algo" data-pose="neutral" style="position:absolute;right:110px;bottom:70px;width:200px"></div>
+</section>
+
+<!-- 6 FIM -->
+<section class="slide cover" id="fim">
+  <div class="kicker">Pra fechar a semana</div>
+  <h2 style="font-size:60px;max-width:960px">Seus programas agora conversam: perguntam, calculam e respondem.</h2>
+  <p class="big" style="margin-top:30px;max-width:900px">Semana que vem a gente deixa essas respostas bonitas, com mensagens caprichadas e números arredondados.</p>
+  <div class="floe"></div>
+  <div class="algo" data-pose="happy"></div>
+</section>

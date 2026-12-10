@@ -1,0 +1,2 @@
+Semana 4, aula 1: entrada e processamento de dados
+Aula interativa sobre o modelo entrada, processamento e saída e a ideia de von Neumann, com a animação do caminho de uma informação do teclado à tela, a função input() do Python, a pegadinha do texto e as conversões int(), float() e str(), guiada pelo pinguim Algo. Navega com setas como um deck de slides.
