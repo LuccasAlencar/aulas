@@ -571,6 +571,26 @@
     "Revisão e Tarefa",
     "A compra no log e o tempo da Tarefa"
    ]
+  ],
+  "29": [
+   [
+    "s29a1",
+    "Aula 1",
+    "Programas que não esquecem",
+    "RAM contra disco, open com with e o leitor interativo de arquivos"
+   ],
+   [
+    "s29a2",
+    "Aulas 2 e 3",
+    "Caça ao arquivo",
+    "Quiz de modos e leitura, compras, boletim e Ctrl+F caseiro"
+   ],
+   [
+    "s29a4",
+    "Aula 4",
+    "Revisão e Tarefa",
+    "O recorde do placar e o tempo da Tarefa"
+   ]
   ]
  }
 }

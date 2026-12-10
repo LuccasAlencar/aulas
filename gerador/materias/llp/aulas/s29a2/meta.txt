@@ -1,0 +1,2 @@
+Semana 29, aulas 2 e 3: caça ao arquivo
+Quiz sobre modos de abertura e leitura de arquivos e prática com lista de compras, boletim, poema e um Ctrl+F caseiro, com passo a passo e laboratório guiados pelo pinguim Algo. Navega com setas como um deck de slides.

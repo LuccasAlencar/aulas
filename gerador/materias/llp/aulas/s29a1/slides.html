@@ -1,0 +1,139 @@
+<!-- 1 CAPA -->
+<section class="slide cover" id="capa">
+  <div class="berg" style="left:900px;bottom:0;width:420px;height:300px"></div>
+  <div class="berg" style="left:1250px;bottom:0;width:300px;height:420px;background:#c6e3ee"></div>
+  <div class="kicker">Semana 29 · Aula 1</div>
+  <h1 style="max-width:1000px">Programas que não esquecem</h1>
+  <p class="big">Até hoje, todo programa seu esquecia tudo quando terminava: as notas, os nomes, o placar. Hoje ele ganha memória de verdade, com arquivos que continuam lá mesmo depois de desligar o computador.</p>
+  <div class="floe"></div>
+  <div class="algo" data-pose="wave"></div>
+</section>
+
+<!-- 2 HISTÓRIA -->
+<section class="slide" id="historia">
+  <div class="kicker">Por dentro: a RAM esquece, o disco guarda</div>
+  <h2>Da fita de papel à nuvem</h2>
+  <div class="tl-card" style="height:auto;grid-template-columns:560px 1fr">
+    <div class="tl-art" style="height:500px"><svg viewBox="0 0 560 500" aria-label="Uma linha do tempo com fita de papel perfurada, rolo de fita magnética, disquete, pendrive e uma nuvem">
+      <rect width="560" height="500" fill="#e6f3f8"/>
+      <path d="M40 260h480" stroke="#0d2a44" stroke-width="6" stroke-dasharray="4 10"/>
+      <g><rect x="40" y="110" width="90" height="40" fill="#fffaf0" stroke="#8a6a40" stroke-width="3"/><g fill="#0d2a44"><circle cx="55" cy="122" r="4"/><circle cx="75" cy="138" r="4"/><circle cx="95" cy="122" r="4"/><circle cx="115" cy="138" r="4"/></g><text x="85" y="300" text-anchor="middle" font-family="Fredoka" font-size="20" font-weight="700" fill="#0d2a44">1940</text><text x="85" y="325" text-anchor="middle" font-family="Nunito" font-size="16" fill="#0d2a44">fita de papel</text></g>
+      <g><circle cx="190" cy="130" r="42" fill="#0d2a44"/><circle cx="190" cy="130" r="14" fill="#e6f3f8"/><circle cx="190" cy="130" r="30" fill="none" stroke="#5a7a90" stroke-width="3"/><text x="190" y="300" text-anchor="middle" font-family="Fredoka" font-size="20" font-weight="700" fill="#0d2a44">1951</text><text x="190" y="325" text-anchor="middle" font-family="Nunito" font-size="16" fill="#0d2a44">fita magnética</text></g>
+      <g><rect x="255" y="90" width="80" height="80" rx="6" fill="#17a398"/><rect x="275" y="90" width="40" height="26" fill="#cfe8f1"/><rect x="268" y="135" width="54" height="30" rx="3" fill="#fff"/><text x="295" y="300" text-anchor="middle" font-family="Fredoka" font-size="20" font-weight="700" fill="#0d2a44">1971</text><text x="295" y="325" text-anchor="middle" font-family="Nunito" font-size="16" fill="#0d2a44">disquete</text></g>
+      <g><rect x="375" y="100" width="36" height="70" rx="8" fill="#ff8a2a"/><rect x="381" y="80" width="24" height="24" fill="#cfd8dc" stroke="#5a7a90" stroke-width="2"/><text x="393" y="300" text-anchor="middle" font-family="Fredoka" font-size="20" font-weight="700" fill="#0d2a44">2000</text><text x="393" y="325" text-anchor="middle" font-family="Nunito" font-size="16" fill="#0d2a44">pendrive</text></g>
+      <g><path d="M450 160a28 28 0 0 1 10-52a36 36 0 0 1 66 10a24 24 0 0 1 4 42z" fill="#fff" stroke="#0d2a44" stroke-width="4"/><text x="490" y="300" text-anchor="middle" font-family="Fredoka" font-size="20" font-weight="700" fill="#0d2a44">hoje</text><text x="490" y="325" text-anchor="middle" font-family="Nunito" font-size="16" fill="#0d2a44">nuvem</text></g>
+      <rect x="60" y="370" width="440" height="80" rx="18" fill="#0d2a44"/><text x="280" y="420" text-anchor="middle" font-family="Nunito" font-size="22" font-weight="800" fill="#fff">o disquete de 1971 guardava uns 80 KB</text>
+    </svg></div>
+    <div class="tl-txt">
+      <div class="yr">Lembra da semana 1?</div><h3>Duas memórias, dois trabalhos</h3>
+      <p>A <b>memória RAM</b> é rapidíssima, mas é como um quadro branco: quando a energia acaba, apaga tudo. É lá que moram as suas variáveis. O <b>disco</b> é mais lento, mas é como um caderno: o que está escrito fica.</p>
+      <p style="margin-top:12px" data-at="1">Os computadores já guardaram dados em fita de papel furada, em rolos de fita magnética do tamanho de uma pizza e em disquetes. O disquete de 1971 guardava uns 80 KB: não cabia nem uma foto de celular de hoje! Depois vieram o HD, o pendrive e a nuvem.</p>
+      <p class="why" data-at="2">Para guardar no disco, o programa usa um <b>arquivo</b>. E no Colab tem uma pegadinha: o computador dele é emprestado e é apagado quando a sessão fecha. Para não perder nada, salva no seu <b>Google Drive</b>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 3 RAM X DISCO -->
+<section class="slide alt" id="desliga">
+  <div class="kicker">Vamos ver na prática</div>
+  <h2>O que sobrevive quando o computador desliga?</h2>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:30px;max-width:1300px">
+    <div class="kcard" style="min-height:330px"><h3>⚡ Memória RAM</h3><div id="dl-ram" style="display:flex;flex-wrap:wrap;gap:12px;margin-top:10px;transition:opacity .8s"><div class="var"><div class="vn">nome</div><div class="vv">"Ana"</div></div><div class="var"><div class="vn">nota</div><div class="vv">9.5</div></div><div class="var"><div class="vn">placar</div><div class="vv">3</div></div></div></div>
+    <div class="kcard" style="min-height:330px"><h3>💾 Disco</h3><div style="margin-top:10px;background:#fffaf0;border:3px dashed #ff8a2a;border-radius:14px;padding:14px 18px"><b style="font:700 22px Nunito">📄 notas.txt</b><pre style="margin:8px 0 0;font:500 24px JetBrains Mono">Ana,9.5
+Beto,7.0</pre></div></div>
+  </div>
+  <div style="display:flex;gap:14px;margin-top:24px"><button class="btn main" id="dl-off">⏻ Desligar</button><button class="btn" id="dl-on">Ligar de novo</button></div>
+  <p class="big" id="dl-txt" style="margin-top:16px;font-size:28px">Clica em desligar e vê o que acontece.</p>
+  <div class="algo" id="dl-algo" data-pose="think" style="position:absolute;right:40px;bottom:20px;width:120px"></div>
+</section>
+
+<!-- 4 OPEN -->
+<section class="slide" id="abrir">
+  <div class="kicker">Abrindo um arquivo</div>
+  <h2>with open(nome, modo) as arq:</h2>
+  <div class="code" style="padding:18px 26px;font-size:30px;line-height:46px;white-space:pre;max-width:1100px"><span class="k">with</span> <span class="f">open</span>(<span class="s">"notas.txt"</span>, <span class="s">"r"</span>) <span class="k">as</span> arq:
+    texto = arq.read()
+<span class="c"># aqui fora, o arquivo já foi fechado sozinho</span></div>
+  <div class="g3" style="max-width:1300px;margin-top:20px">
+    <div class="kcard" data-at="1"><h3>"r" de read</h3><p>Só lê. É o modo padrão. Se o arquivo não existir: FileNotFoundError.</p></div>
+    <div class="kcard" data-at="2"><h3>"w" de write</h3><p>Escreve do zero. <b>Cuidado: apaga tudo que tinha antes!</b> Se não existir, cria.</p></div>
+    <div class="kcard" data-at="3"><h3>"a" de append</h3><p>Acrescenta no final, sem apagar nada. Perfeito para logs e diários.</p></div>
+  </div>
+  <p class="big" data-at="4" style="margin-top:18px;max-width:1300px;font-size:28px">E o <b>with</b>? Ele fecha o arquivo sozinho quando o bloco termina, mesmo se der erro no meio. Arquivo esquecido aberto pode perder dados!</p>
+  <div class="algo" data-pose="think" data-poses="0:think,2:oops,4:happy" style="position:absolute;right:40px;bottom:20px;width:110px"></div>
+</section>
+
+<!-- 5 LEITOR -->
+<section class="slide alt" id="leitor">
+  <div class="kicker">Três jeitos de ler</div>
+  <h2>Aperta e acompanha o cursor de leitura</h2>
+  <div class="duo2" style="grid-template-columns:640px 1fr;gap:36px;max-width:1420px;align-items:start">
+    <div><div style="font:700 24px Nunito;margin-bottom:8px">📄 diario.txt</div><div id="lt-file" style="background:#fffaf0;border:3px dashed #ff8a2a;border-radius:16px;padding:16px 20px;font:500 30px/50px JetBrains Mono;white-space:pre"></div>
+      <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap"><button class="btn" data-lt="readline">arq.readline()</button><button class="btn" data-lt="read">arq.read()</button><button class="btn" data-lt="readlines">arq.readlines()</button><button class="btn" data-lt="reset">↺ abrir de novo</button></div></div>
+    <div><div class="code" id="lt-out" style="padding:18px 24px;font-size:26px;line-height:40px;white-space:pre-wrap;min-height:200px"></div>
+      <p class="big" id="lt-txt" style="margin-top:14px;font-size:26px"></p></div>
+  </div>
+</section>
+
+<!-- 6 TRACER CONTAR -->
+<section class="slide" id="tcontar">
+  <div class="kicker">Lendo linha por linha com for</div>
+  <h2>Quantas linhas e palavras tem o diário?</h2>
+  <div class="tr-body">
+    <div class="code" data-code></div>
+    <div class="side compact">
+      <div class="panel fpan" style="flex:none"><pre><b style="font-family:Nunito">📄 diario.txt</b>
+Hoje nadei muito
+Comi três peixes
+Dormi no gelo</pre></div>
+      <div class="panel"><h3>Memória</h3><div class="vars" data-vars></div></div>
+      <div class="panel" style="flex:1"><h3>Tela</h3><div class="term" data-term></div></div>
+    </div>
+  </div>
+  <div class="foot"><div class="narr" data-narr></div><div class="btns">
+    <button class="btn" data-act="back" aria-label="Passo anterior">‹</button>
+    <button class="btn main" data-act="next">Próximo passo</button>
+    <button class="btn" data-act="reset" aria-label="Recomeçar">↺</button></div></div>
+</section>
+
+<!-- 7 TRACER BUSCAR -->
+<section class="slide alt" id="tbuscar">
+  <div class="kicker">Procurando um termo</div>
+  <h2>Em que linha o Algo falou de peixe?</h2>
+  <div class="tr-body">
+    <div class="code" data-code></div>
+    <div class="side compact">
+      <div class="panel fpan" style="flex:none"><pre><b style="font-family:Nunito">📄 diario.txt</b>
+Hoje nadei muito
+Comi três peixes
+Dormi no gelo</pre></div>
+      <div class="panel"><h3>Memória</h3><div class="vars" data-vars></div></div>
+      <div class="panel" style="flex:1"><h3>Tela</h3><div class="term" data-term></div></div>
+    </div>
+  </div>
+  <div class="foot"><div class="narr" data-narr></div><div class="btns">
+    <button class="btn" data-act="back" aria-label="Passo anterior">‹</button>
+    <button class="btn main" data-act="next">Próximo passo</button>
+    <button class="btn" data-act="reset" aria-label="Recomeçar">↺</button></div></div>
+</section>
+
+<!-- 8 COLAB DRIVE -->
+<section class="slide hot" id="drive">
+  <div class="kicker">No Colab: não perde o seu arquivo!</div>
+  <h2>Ligando o Colab no seu Google Drive</h2>
+  <div class="steps" style="max-width:1250px">
+    <div class="stp" data-at="1"><div class="n">1</div><div><h3>Roda esta célula uma vez</h3><p><span class="mono">from google.colab import drive</span><br><span class="mono">drive.mount("/content/drive")</span></p></div></div>
+    <div class="stp" data-at="2"><div class="n">2</div><div><h3>Aceita o acesso</h3><p>Escolhe a sua conta Google da escola e clica em permitir.</p></div></div>
+    <div class="stp" data-at="3"><div class="n">3</div><div><h3>Usa o caminho do Drive</h3><p><span class="mono">open("/content/drive/MyDrive/notas.txt")</span>. Agora o arquivo fica guardado no seu Drive para sempre.</p></div></div>
+  </div>
+  <div class="algo" data-pose="think" data-poses="0:think,3:happy" style="position:absolute;right:60px;bottom:30px;width:150px"></div>
+</section>
+
+<!-- 9 FIM -->
+<section class="slide cover" id="fim">
+  <div class="kicker">Pra fechar</div>
+  <h2 style="font-size:58px;max-width:1000px">Variável vive na RAM e esquece. Arquivo vive no disco e lembra.</h2>
+  <p class="big" style="margin-top:30px;max-width:900px">Na próxima aula tem quiz de "qual modo apaga o arquivo?" e a gente vai ler, contar e procurar coisas em arquivos de verdade.</p>
+  <div class="floe"></div>
+  <div class="algo" data-pose="wave"></div>
+</section>

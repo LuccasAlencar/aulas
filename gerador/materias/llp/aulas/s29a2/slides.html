@@ -1,0 +1,126 @@
+<!-- CAPA -->
+<section class="slide cover" id="capa">
+  <div class="berg" style="left:900px;bottom:0;width:420px;height:300px"></div>
+  <div class="berg" style="left:1250px;bottom:0;width:300px;height:420px;background:#c6e3ee"></div>
+  <div class="kicker">Semana 29 · Aulas 2 e 3</div>
+  <h1 style="max-width:1000px">Caça ao arquivo</h1>
+  <p class="big">Qual modo apaga tudo? O que o readline devolve? Primeiro um quiz para aquecer, depois a gente abre listas de compras, boletins e poemas guardados no disco.</p>
+  <div class="floe"></div>
+  <div class="algo" data-pose="wave"></div>
+</section>
+
+<!-- REGRAS -->
+<section class="slide hot" id="regras">
+  <div class="kicker">Como funciona o quiz</div>
+  <h2>Pensa no cursor!</h2>
+  <div class="steps">
+    <div class="stp" data-at="1"><div class="n">1</div><div><h3>Leia o código com calma</h3><p>Toda pergunta tem um arquivo escondido. Imagina o conteúdo dele linha por linha.</p></div></div>
+    <div class="stp" data-at="2"><div class="n">2</div><div><h3>Lembra do cursor</h3><p>Ler é como um marcador de livro: o que já foi lido não volta, a não ser que abra de novo.</p></div></div>
+    <div class="stp" data-at="3"><div class="n">3</div><div><h3>Cada linha tem um \n no final</h3><p>Quase toda pegadinha de hoje mora nesse enter invisível.</p></div></div>
+  </div>
+  <div class="algo" data-pose="think" data-poses="0:think,3:happy" style="position:absolute;right:110px;bottom:70px;width:210px"></div>
+</section>
+
+<!-- QUIZ -->
+<section class="slide" id="quiz29"></section>
+
+<!-- PRÁTICA -->
+<section class="slide alt" id="pratica">
+  <div class="kicker">Agora é hora da prática</div>
+  <h2 style="max-width:1150px">O que a gente vai ler hoje</h2>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:1300px">
+    <div class="kcard" data-at="1"><h3>Lista de compras</h3><p>readlines traz o arquivo inteiro como uma lista. Dá para contar, pegar o primeiro e o último.</p></div>
+    <div class="kcard" data-at="2"><h3>Boletim</h3><p>Cada linha é uma nota em texto. float transforma em número e a gente tira a média.</p></div>
+    <div class="kcard" data-at="3"><h3>Poema</h3><p>Contar linhas e palavras, igual o editor de texto faz com a sua redação.</p></div>
+    <div class="kcard" data-at="4"><h3>Ctrl+F caseiro</h3><p>O usuário digita uma palavra e o programa diz em quais linhas ela aparece.</p></div>
+  </div>
+  <div class="algo" data-pose="think" data-poses="0:think,3:happy" style="position:absolute;right:60px;bottom:30px;width:150px"></div>
+</section>
+
+<section class="slide" id="tcompras">
+  <div class="kicker">Exemplo resolvido 1</div>
+  <h2>Quantos itens tem a lista?</h2>
+  <div class="tr-body">
+    <div class="code" data-code></div>
+    <div class="side compact">
+      <div class="panel fpan" style="flex:none"><pre><b style="font-family:Nunito">📄 compras.txt</b>
+pão
+leite
+peixe
+gelo</pre></div>
+      <div class="panel"><h3>Memória</h3><div class="vars" data-vars></div></div>
+      <div class="panel" style="flex:1"><h3>Tela</h3><div class="term" data-term></div></div>
+    </div>
+  </div>
+  <div class="foot"><div class="narr" data-narr></div><div class="btns">
+    <button class="btn" data-act="back" aria-label="Passo anterior">‹</button>
+    <button class="btn main" data-act="next">Próximo passo</button>
+    <button class="btn" data-act="reset" aria-label="Recomeçar">↺</button></div></div>
+</section>
+
+<section class="slide alt" id="tnotas">
+  <div class="kicker">Exemplo resolvido 2</div>
+  <h2>Qual a média do boletim?</h2>
+  <div class="tr-body">
+    <div class="code" data-code></div>
+    <div class="side compact">
+      <div class="panel fpan" style="flex:none"><pre><b style="font-family:Nunito">📄 notas.txt</b>
+7.5
+9
+6</pre></div>
+      <div class="panel"><h3>Memória</h3><div class="vars" data-vars></div></div>
+      <div class="panel" style="flex:1"><h3>Tela</h3><div class="term" data-term></div></div>
+    </div>
+  </div>
+  <div class="foot"><div class="narr" data-narr></div><div class="btns">
+    <button class="btn" data-act="back" aria-label="Passo anterior">‹</button>
+    <button class="btn main" data-act="next">Próximo passo</button>
+    <button class="btn" data-act="reset" aria-label="Recomeçar">↺</button></div></div>
+</section>
+
+<!-- LAB -->
+<section class="slide" id="lab">
+  <div class="kicker">Agora no Colab de verdade</div>
+  <h2>Abrindo arquivos de verdade</h2>
+  <div class="lab2-grid">
+    <div class="nb" data-lab data-files="{&quot;poema.txt&quot;: &quot;O gelo derrete devagar\no peixe nada sem pensar\no Algo olha para o mar\ne volta pra casa pra jantar\n&quot;, &quot;notas.txt&quot;: &quot;7.5\n9\n6\n8\n&quot;, &quot;compras.txt&quot;: &quot;pão\nleite\npeixe\ngelo\n&quot;}" style="align-self:start;width:100%">
+      <div class="nb-tools"><span>+ Código</span><span>+ Texto</span><span style="margin-left:auto;background:none;color:var(--ink2)">Shift + Enter executa · Tab recua</span></div>
+      <div class="nb-body"><div class="cell-c"><button class="run" aria-label="Executar">▶</button>
+        <textarea class="lab-area" spellcheck="false" aria-label="Célula de código" style="min-height:330px">with open("poema.txt") as arq:
+    texto = arq.read()
+print(texto)</textarea>
+        <div class="outp"></div></div></div>
+    </div>
+    <div class="chal">
+      <p class="small">Os arquivos poema.txt, notas.txt e compras.txt já estão aqui. Clica para ver uma resposta possível:</p>
+      <div data-code="n = 1&#10;with open(&quot;compras.txt&quot;) as arq:&#10;    for linha in arq:&#10;        print(f&quot;{n}. {linha.strip()}&quot;)&#10;        n = n + 1">1. Lista numerada</div>
+      <div data-code="total = 0&#10;qtd = 0&#10;with open(&quot;notas.txt&quot;) as arq:&#10;    for linha in arq:&#10;        total = total + float(linha)&#10;        qtd = qtd + 1&#10;print(f&quot;Média: {total / qtd:.1f}&quot;)">2. Média do boletim</div>
+      <div data-code="linhas = 0&#10;palavras = 0&#10;with open(&quot;poema.txt&quot;) as arq:&#10;    for linha in arq:&#10;        linhas = linhas + 1&#10;        palavras = palavras + len(linha.split())&#10;print(linhas, &quot;linhas e&quot;, palavras, &quot;palavras&quot;)">3. Linhas e palavras</div>
+      <div data-code="termo = input(&quot;Procurar: &quot;).lower()&#10;n = 0&#10;achou = 0&#10;with open(&quot;poema.txt&quot;) as arq:&#10;    for linha in arq:&#10;        n = n + 1&#10;        if termo in linha.lower():&#10;            print(f&quot;Linha {n}: {linha.strip()}&quot;)&#10;            achou = achou + 1&#10;print(&quot;Encontrado em&quot;, achou, &quot;linhas&quot;)">4. Ctrl+F caseiro</div>
+      <div data-code="with open(&quot;notas.txt&quot;) as arq:&#10;    notas = []&#10;    for linha in arq:&#10;        notas.append(float(linha))&#10;print(&quot;Maior:&quot;, max(notas))&#10;print(&quot;Menor:&quot;, min(notas))">5. Maior nota</div>
+    </div>
+  </div>
+  <div class="bubble lab-bub" style="right:250px;bottom:150px;opacity:0"></div>
+  <div class="algo lab-algo" data-pose="neutral" style="position:absolute;right:70px;bottom:40px;width:150px"></div>
+</section>
+
+<!-- DESAFIO -->
+<section class="slide hot" id="desafio">
+  <div class="kicker">Terminou tudo? Desafio extra</div>
+  <h2 style="max-width:1150px">Leitores avançados</h2>
+  <div class="steps" style="max-width:1100px">
+    <div class="stp" data-at="1"><div class="n">1</div><div><h3>Linha mais longa</h3><p>Descobre qual linha do poema tem mais letras e mostra ela.</p></div></div>
+    <div class="stp" data-at="2"><div class="n">2</div><div><h3>Arquivo que não existe</h3><p>Tenta abrir "segredo.txt". Lê o erro com calma: o que o FileNotFoundError está dizendo?</p></div></div>
+    <div class="stp" data-at="3"><div class="n">3</div><div><h3>Rima pobre</h3><p>Mostra só as linhas do poema que terminam com "ar". Dica: strip e endswith.</p></div></div>
+  </div>
+  <div class="algo" data-pose="think" data-poses="0:think,3:happy" style="position:absolute;right:110px;bottom:70px;width:200px"></div>
+</section>
+
+<!-- FIM -->
+<section class="slide cover" id="fim">
+  <div class="kicker">Pra fechar</div>
+  <h2 style="font-size:58px;max-width:1000px">Agora seus programas sabem ler o que ficou guardado no disco!</h2>
+  <p class="big" style="margin-top:30px;max-width:900px">Na próxima aula tem revisão rapidinha e depois a Tarefa da semana, lá na Sala do Futuro.</p>
+  <div class="floe"></div>
+  <div class="algo" data-pose="wave"></div>
+</section>

@@ -1,0 +1,2 @@
+Semana 29, aula 1: arquivos, abrir e ler
+RAM contra disco, da fita de papel à nuvem, open com with e os modos r, w e a, um leitor interativo de readline, read e readlines e passo a passo lendo e procurando em arquivos, com o pinguim Algo. Navega com setas como um deck de slides.
