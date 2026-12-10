@@ -1,0 +1,120 @@
+<!-- 1 CAPA -->
+<section class="slide cover" id="capa">
+  <div class="berg" style="left:900px;bottom:0;width:420px;height:300px"></div>
+  <div class="berg" style="left:1250px;bottom:0;width:300px;height:420px;background:#c6e3ee"></div>
+  <div class="kicker">Semana 21 · Aulas 2 e 3</div>
+  <h1 style="max-width:1000px">Fábrica de funções</h1>
+  <p class="big">Primeiro um quiz: o que esta função devolve? Essa variável existe lá fora? Depois você pega programas que já fez no bimestre e transforma cada um numa função caprichada.</p>
+  <div class="floe"></div>
+  <div class="algo" data-pose="wave"></div>
+</section>
+
+<!-- 2 REGRAS -->
+<section class="slide hot" id="regras">
+  <div class="kicker">Como funciona o quiz</div>
+  <h2>Siga a chamada, não o def</h2>
+  <div class="steps">
+    <div class="stp" data-at="1"><div class="n">1</div><div><h3>Comece pela chamada</h3><p>O def só guarda a receita. A história começa quando alguém escreve nome(valor).</p></div></div>
+    <div class="stp" data-at="2"><div class="n">2</div><div><h3>Troque o parâmetro pelo valor</h3><p>Se chamou dobro(4), em todo lugar que tem x, pensa 4.</p></div></div>
+    <div class="stp" data-at="3"><div class="n">3</div><div><h3>Resposta com os dedos, no "já!"</h3><p>30 segundos por pergunta.</p></div></div>
+  </div>
+  <div class="algo" data-pose="think" data-poses="0:think,3:happy" style="position:absolute;right:110px;bottom:70px;width:210px"></div>
+</section>
+
+<!-- 3 QUIZ -->
+<section class="slide" id="quiz21"></section>
+
+<!-- 4 PRÁTICA -->
+<section class="slide alt" id="pratica">
+  <div class="kicker">Agora é hora da prática</div>
+  <h2 style="max-width:1150px">Reformando programas antigos</h2>
+  <p class="big" style="max-width:1300px">Lembra dos programas de média, de classificação e da tabuada? Eles funcionam, mas estão soltos. A missão de hoje é dar um nome para cada um e deixar pronto para reusar.</p>
+  <div class="steps" style="max-width:1200px;margin-top:20px">
+    <div class="stp" data-at="1"><div class="n">1</div><div><h3>Descobre o que entra</h3><p>Os valores que mudam de uma vez para outra viram parâmetros.</p></div></div>
+    <div class="stp" data-at="2"><div class="n">2</div><div><h3>Descobre o que sai</h3><p>O resultado vira o return. Se a função só mostra coisas na tela, ela pode não ter return.</p></div></div>
+    <div class="stp" data-at="3"><div class="n">3</div><div><h3>Testa com várias chamadas</h3><p>Uma função boa funciona para qualquer valor, não só para o do exemplo.</p></div></div>
+  </div>
+  <div class="algo" data-pose="think" data-poses="0:think,3:happy" style="position:absolute;right:60px;bottom:30px;width:150px"></div>
+</section>
+
+<!-- 5 TRACER MÉDIA -->
+<section class="slide" id="tmedia">
+  <div class="kicker">Exemplo resolvido 1</div>
+  <h2>A média que nunca mais erra a conta</h2>
+  <div class="tr-body">
+    <div class="code" data-code></div>
+    <div class="side">
+      <div class="panel"><h3>Memória</h3><div class="vars" data-vars></div></div>
+      <div class="panel" style="flex:1"><h3>Tela</h3><div class="term" data-term></div></div>
+    </div>
+  </div>
+  <div class="foot"><div class="narr" data-narr></div><div class="btns">
+    <button class="btn" data-act="back" aria-label="Passo anterior">‹</button>
+    <button class="btn main" data-act="next">Próximo passo</button>
+    <button class="btn" data-act="reset" aria-label="Recomeçar">↺</button></div></div>
+</section>
+
+<!-- 6 TRACER CLASSIFICAR -->
+<section class="slide alt" id="tclass">
+  <div class="kicker">Exemplo resolvido 2</div>
+  <h2>Classificar com if, elif e return</h2>
+  <div class="tr-body">
+    <div class="code" data-code></div>
+    <div class="side">
+      <div class="panel"><h3>Memória</h3><div class="vars" data-vars></div></div>
+      <div class="panel" style="flex:1"><h3>Tela</h3><div class="term" data-term></div></div>
+    </div>
+  </div>
+  <div class="foot"><div class="narr" data-narr></div><div class="btns">
+    <button class="btn" data-act="back" aria-label="Passo anterior">‹</button>
+    <button class="btn main" data-act="next">Próximo passo</button>
+    <button class="btn" data-act="reset" aria-label="Recomeçar">↺</button></div></div>
+</section>
+
+<!-- 7 LAB -->
+<section class="slide" id="lab">
+  <div class="kicker">Agora no Colab de verdade</div>
+  <h2>Sua fábrica de funções</h2>
+  <div class="lab2-grid">
+    <div class="nb" data-lab style="align-self:start;width:100%">
+      <div class="nb-tools"><span>+ Código</span><span>+ Texto</span><span style="margin-left:auto;background:none;color:var(--ink2)">Shift + Enter executa · Tab recua</span></div>
+      <div class="nb-body"><div class="cell-c"><button class="run" aria-label="Executar">▶</button>
+        <textarea class="lab-area" spellcheck="false" aria-label="Célula de código" style="min-height:330px">def dobro(x):
+    return x * 2
+
+print(dobro(7))</textarea>
+        <div class="outp"></div></div></div>
+    </div>
+    <div class="chal">
+      <p class="small">Clica para ver uma resposta possível:</p>
+      <div data-code="def media(a, b, c):&#10;    return (a + b + c) / 3&#10;&#10;print(f&quot;{media(7, 8, 6):.1f}&quot;)&#10;print(f&quot;{media(5, 9, 10):.1f}&quot;)">1. Função media</div>
+      <div data-code="def classificar(nota):&#10;    if nota &gt;= 9:&#10;        return &quot;Ótimo&quot;&#10;    elif nota &gt;= 6:&#10;        return &quot;Bom&quot;&#10;    else:&#10;        return &quot;Estudar mais&quot;&#10;&#10;n = float(input(&quot;Nota: &quot;))&#10;print(classificar(n))">2. Função classificar</div>
+      <div data-code="def tabuada(n):&#10;    for i in range(1, 11):&#10;        print(f&quot;{n} x {i} = {n * i}&quot;)&#10;&#10;tabuada(7)">3. Função tabuada (sem return)</div>
+      <div data-code="def maior(lista):&#10;    m = lista[0]&#10;    for x in lista:&#10;        if x &gt; m:&#10;            m = x&#10;    return m&#10;&#10;print(maior([4, 9, 2, 7]))&#10;print(maior([-3, -8, -1]))">4. Função maior, sem usar max</div>
+      <div data-code="def contar_vogais(texto):&#10;    c = 0&#10;    for letra in texto.lower():&#10;        if letra in &quot;aeiou&quot;:&#10;            c = c + 1&#10;    return c&#10;&#10;palavra = input(&quot;Palavra: &quot;)&#10;print(&quot;Vogais:&quot;, contar_vogais(palavra))">5. Função contar_vogais</div>
+    </div>
+  </div>
+  <div class="bubble lab-bub" style="right:250px;bottom:150px;opacity:0"></div>
+  <div class="algo lab-algo" data-pose="neutral" style="position:absolute;right:70px;bottom:40px;width:150px"></div>
+</section>
+
+<!-- 8 DESAFIO -->
+<section class="slide hot" id="desafio">
+  <div class="kicker">Terminou tudo? Desafio extra</div>
+  <h2 style="max-width:1150px">Funções turbinadas</h2>
+  <div class="steps" style="max-width:1100px">
+    <div class="stp" data-at="1"><div class="n">1</div><div><h3>Conversor de temperatura</h3><p>Cria celsius_para_f(c) que devolve c * 9 / 5 + 32, e mostra a conversão de 0, 25 e 100 graus.</p></div></div>
+    <div class="stp" data-at="2"><div class="n">2</div><div><h3>É primo?</h3><p>Cria eh_primo(n) que devolve True ou False. Dica: conta quantos divisores ele tem com um for.</p></div></div>
+    <div class="stp" data-at="3"><div class="n">3</div><div><h3>Função que chama função</h3><p>Usa a sua media dentro de uma função boletim(a, b, c) que mostra a média e a classificação juntas.</p></div></div>
+  </div>
+  <div class="algo" data-pose="think" data-poses="0:think,3:happy" style="position:absolute;right:110px;bottom:70px;width:200px"></div>
+</section>
+
+<!-- 9 FIM -->
+<section class="slide cover" id="fim">
+  <div class="kicker">Pra fechar</div>
+  <h2 style="font-size:60px;max-width:980px">Programa organizado é programa feito de funções pequenas, cada uma com um trabalho.</h2>
+  <p class="big" style="margin-top:30px;max-width:900px">Na próxima aula tem revisão rapidinha e depois a Tarefa da semana, lá na Sala do Futuro.</p>
+  <div class="floe"></div>
+  <div class="algo" data-pose="wave"></div>
+</section>

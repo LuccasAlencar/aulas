@@ -1,0 +1,214 @@
+<!-- 1 CAPA -->
+<section class="slide cover" id="capa">
+  <div class="berg" style="left:900px;bottom:0;width:420px;height:300px"></div>
+  <div class="berg" style="left:1250px;bottom:0;width:300px;height:420px;background:#c6e3ee"></div>
+  <div class="kicker">Semana 21 · Aula 1</div>
+  <h1 style="max-width:1000px">Funções: dando nome a um pedaço de código</h1>
+  <p class="big">Você já usou um monte delas sem perceber: <b>print</b>, <b>input</b>, <b>len</b>, <b>sum</b>. Hoje você vai criar as suas, do jeitinho que quiser.</p>
+  <div class="floe"></div>
+  <div class="algo" data-pose="wave"></div>
+</section>
+
+<!-- 2 GANCHO -->
+<section class="slide hot" id="gancho">
+  <div class="kicker">O problema do copia e cola</div>
+  <h2>O Algo calculou a média de três turmas assim...</h2>
+  <div class="duo2" style="grid-template-columns:620px 1fr;gap:40px;max-width:1420px;align-items:start">
+    <div class="code" style="padding:22px 28px;font-size:26px;line-height:42px;white-space:pre">m1 = (7 + 8 + 6) / 3
+print("Turma A:", m1)
+m2 = (5 + 9 + 10) / 3
+print("Turma B:", m2)
+m3 = (8 + 6 + 4) <span style="background:#ff8a2a;color:#fff;border-radius:6px;padding:0 6px">/ 2</span>
+print("Turma C:", m3)</div>
+    <div>
+      <div class="kcard" data-at="1"><h3>Achou o erro?</h3><p>Na Turma C ele copiou, colou e trocou o 3 por 2 sem querer. A média saiu errada e ninguém percebeu.</p></div>
+      <div class="kcard" data-at="2" style="margin-top:16px"><h3>E se a regra mudar?</h3><p>A escola decidiu que a média agora tem peso. Vai ter que caçar e mudar a conta em todo lugar que ela foi colada.</p></div>
+      <p class="big" data-at="3" style="margin-top:20px">Solução: escrever a conta <b>uma vez só</b>, dar um nome para ela e chamar sempre que precisar. Isso é uma <b>função</b>.</p>
+    </div>
+  </div>
+  <div class="algo" data-pose="think" data-poses="0:think,1:oops,3:happy" style="position:absolute;right:50px;bottom:24px;width:130px"></div>
+</section>
+
+<!-- 3 HISTÓRIA MATEMÁTICA -->
+<section class="slide" id="historia">
+  <div class="kicker">De onde vem: a matemática</div>
+  <h2>A máquina f(x)</h2>
+  <div class="tl-card" style="height:auto;grid-template-columns:560px 1fr">
+    <div class="tl-art" style="height:500px"><svg viewBox="0 0 560 500" aria-label="Uma máquina com funil em cima recebendo o número 3 e uma saída embaixo soltando o número 7, com a placa f(x) = 2x + 1">
+      <rect width="560" height="500" fill="#e6f3f8"/>
+      <path d="M200 60h160l-40 70h-80z" fill="#17a398"/>
+      <circle cx="280" cy="35" r="28" fill="#fff" stroke="#0d2a44" stroke-width="4"/><text x="280" y="46" text-anchor="middle" font-family="Fredoka" font-size="32" font-weight="700" fill="#0d2a44">3</text>
+      <rect x="130" y="130" width="300" height="210" rx="26" fill="#0d2a44"/>
+      <rect x="160" y="160" width="240" height="70" rx="12" fill="#fff"/>
+      <text x="280" y="207" text-anchor="middle" font-family="JetBrains Mono" font-size="30" font-weight="700" fill="#0d2a44">f(x) = 2x + 1</text>
+      <g fill="#ff8a2a"><circle cx="200" cy="285" r="22"/><circle cx="280" cy="285" r="22"/><circle cx="360" cy="285" r="22"/></g>
+      <g fill="#0d2a44"><rect x="196" y="268" width="8" height="34" rx="3"/><rect x="276" y="268" width="8" height="34" rx="3" transform="rotate(45 280 285)"/><rect x="356" y="268" width="8" height="34" rx="3" transform="rotate(-30 360 285)"/></g>
+      <path d="M250 340h60v50h-60z" fill="#17a398"/>
+      <circle cx="280" cy="430" r="36" fill="#ff8a2a"/><text x="280" y="444" text-anchor="middle" font-family="Fredoka" font-size="40" font-weight="700" fill="#fff">7</text>
+      <text x="70" y="40" font-family="Nunito" font-size="20" fill="#0d2a44">entra</text><text x="360" y="440" font-family="Nunito" font-size="20" fill="#0d2a44">sai</text>
+    </svg></div>
+    <div class="tl-txt">
+      <div class="yr">Leonhard Euler, 1734</div><h3>Entra um número, sai outro</h3>
+      <p>Lá em 1734, o matemático suíço <b>Leonhard Euler</b> começou a escrever <b>f(x)</b> para falar de uma regra que transforma um valor em outro. Você já viu isso na aula de matemática: se f(x) = 2x + 1, então f(3) = 7.</p>
+      <p style="margin-top:12px" data-at="1">Pensa numa máquina: você joga o 3 no funil, as engrenagens fazem a conta e sai o 7 lá embaixo. Você nem precisa saber como ela funciona por dentro, só o que entra e o que sai.</p>
+      <p class="why" data-at="2">A função do Python é a mesma ideia: o valor que entra se chama <b>parâmetro</b> e o que sai se chama <b>retorno</b>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 4 HISTÓRIA EDSAC -->
+<section class="slide alt" id="edsac">
+  <div class="kicker">De onde vem: os primeiros computadores</div>
+  <h2>A biblioteca de sub-rotinas</h2>
+  <div class="tl-card" style="height:auto;grid-template-columns:560px 1fr">
+    <div class="tl-art" style="height:500px"><svg viewBox="0 0 560 500" aria-label="Uma estante com fitas de papel perfurado enroladas, cada uma com uma etiqueta: raiz, seno, imprimir">
+      <rect width="560" height="500" fill="#cfe8f1"/>
+      <rect x="60" y="50" width="440" height="400" rx="16" fill="#b98a5a"/>
+      <rect x="80" y="70" width="400" height="110" fill="#e9d3b4"/><rect x="80" y="200" width="400" height="110" fill="#e9d3b4"/><rect x="80" y="330" width="400" height="100" fill="#e9d3b4"/>
+      <g fill="#fffaf0" stroke="#8a6a40" stroke-width="3">
+        <circle cx="150" cy="125" r="42"/><circle cx="280" cy="125" r="42"/><circle cx="410" cy="125" r="42"/>
+        <circle cx="150" cy="255" r="42"/><circle cx="280" cy="255" r="42"/><circle cx="410" cy="255" r="42"/></g>
+      <g fill="#8a6a40"><circle cx="150" cy="125" r="10"/><circle cx="280" cy="125" r="10"/><circle cx="410" cy="125" r="10"/><circle cx="150" cy="255" r="10"/><circle cx="280" cy="255" r="10"/><circle cx="410" cy="255" r="10"/></g>
+      <g font-family="JetBrains Mono" font-size="17" font-weight="700" fill="#0d2a44" text-anchor="middle">
+        <rect x="105" y="170" width="90" height="26" rx="5" fill="#ff8a2a"/><text x="150" y="189" fill="#fff">raiz</text>
+        <rect x="235" y="170" width="90" height="26" rx="5" fill="#17a398"/><text x="280" y="189" fill="#fff">seno</text>
+        <rect x="365" y="170" width="90" height="26" rx="5" fill="#0d2a44"/><text x="410" y="189" fill="#fff">print</text></g>
+      <path d="M100 360h360v8H100zM100 385h300v8H100zM100 410h340v8H100z" fill="#fffaf0"/>
+      <g fill="#0d2a44"><circle cx="130" cy="364" r="3"/><circle cx="170" cy="364" r="3"/><circle cx="230" cy="364" r="3"/><circle cx="300" cy="389" r="3"/><circle cx="160" cy="414" r="3"/><circle cx="380" cy="414" r="3"/></g>
+    </svg></div>
+    <div class="tl-txt">
+      <div class="yr">EDSAC, Cambridge, 1949</div><h3>Não reinventar a roda</h3>
+      <p>Na Universidade de Cambridge, na Inglaterra, funcionava o <b>EDSAC</b>, um dos primeiros computadores. Os programas eram fitas de papel cheias de furinhos, e todo mundo precisava de cálculos parecidos: raiz quadrada, seno, imprimir números.</p>
+      <p style="margin-top:12px" data-at="1">Um aluno de lá, <b>David Wheeler</b>, inventou um truque: o programa "pulava" para um pedaço de código guardado, fazia a conta e <b>voltava</b> para onde estava. Nasceu a <b>sub-rotina</b>. A equipe montou uma estante com as fitas prontas, uma biblioteca para qualquer um usar.</p>
+      <p class="why" data-at="2">Quando você escreve <b>len(lista)</b>, está fazendo exatamente isso: pulando para um código que alguém escreveu, e voltando com a resposta.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 5 MÁQUINA INTERATIVA -->
+<section class="slide" id="maquina">
+  <div class="kicker">Brinca com a máquina</div>
+  <h2>Escolhe a função e joga um número</h2>
+  <div class="duo2" style="grid-template-columns:1fr 1fr;gap:40px;max-width:1420px;align-items:start">
+    <div>
+      <div class="pills" id="mq-fns" style="display:flex;gap:10px;flex-wrap:wrap"></div>
+      <div style="display:flex;align-items:center;gap:18px;margin-top:24px">
+        <button class="btn" id="mq-menos" aria-label="Diminuir">−</button>
+        <div id="mq-x" style="font:700 64px Fredoka;width:120px;text-align:center">3</div>
+        <button class="btn" id="mq-mais" aria-label="Aumentar">+</button>
+        <button class="btn main" id="mq-go">Jogar na máquina</button>
+      </div>
+      <div class="code" id="mq-code" style="margin-top:24px;padding:18px 26px;font-size:24px;line-height:36px;white-space:pre"></div>
+    </div>
+    <div style="position:relative;height:560px">
+      <div id="mq-box" style="position:absolute;left:60px;top:150px;width:460px;height:200px;border-radius:28px;background:#0d2a44;color:#fff;display:flex;align-items:center;justify-content:center;font:700 34px 'JetBrains Mono';transition:transform .2s"></div>
+      <div id="mq-in" style="position:absolute;left:250px;top:20px;width:90px;height:90px;border-radius:50%;background:#fff;border:4px solid #0d2a44;font:700 40px Fredoka;display:flex;align-items:center;justify-content:center;transition:all .6s"></div>
+      <div id="mq-out" style="position:absolute;left:230px;top:400px;min-width:120px;height:110px;padding:0 18px;border-radius:60px;background:#ff8a2a;color:#fff;font:700 44px Fredoka;display:flex;align-items:center;justify-content:center;opacity:0;transition:all .6s"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 ANATOMIA -->
+<section class="slide alt" id="anatomia">
+  <div class="kicker">Anatomia de uma função</div>
+  <h2>Primeiro a gente define, depois a gente chama</h2>
+  <div class="duo2" style="grid-template-columns:600px 1fr;gap:30px;max-width:1440px;align-items:start">
+    <div class="code" style="padding:22px 30px;font-size:28px;line-height:50px;white-space:pre"><span class="k">def</span> <span style="background:#ff8a2a;color:#fff;border-radius:6px;padding:0 6px">dobro</span>(<span style="background:#17a398;color:#fff;border-radius:6px;padding:0 6px">x</span>):
+    r = x * 2
+    <span class="k">return</span> r
+
+<span style="background:#cfe8f1;border-radius:6px;padding:0 6px">dobro(5)</span>
+print(dobro(5))</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+      <div class="kcard" data-at="1"><h3>def + nome</h3><p><b>def</b> vem de "definir". O nome segue as regras das variáveis: sem espaço, sem acento, sem começar com número.</p></div>
+      <div class="kcard" data-at="2"><h3>Parâmetro entre parênteses</h3><p>É uma caixinha que recebe o valor que vier na chamada. Pode ter vários, separados por vírgula.</p></div>
+      <div class="kcard" data-at="3"><h3>Corpo com recuo e return</h3><p>Igual ao if e ao for: o que está para dentro pertence à função. O <b>return</b> devolve o resultado e encerra a função.</p></div>
+      <div class="kcard" data-at="4"><h3>A chamada</h3><p>Definir não executa nada! Só quando você escreve <b>dobro(5)</b> é que a máquina liga.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 TRACER DOBRO -->
+<section class="slide" id="tdobro">
+  <div class="kicker">Passo a passo</div>
+  <h2>O programa pula para a função e volta</h2>
+  <div class="tr-body">
+    <div class="code" data-code></div>
+    <div class="side">
+      <div class="panel"><h3>Memória</h3><div class="vars" data-vars></div></div>
+      <div class="panel" style="flex:1"><h3>Tela</h3><div class="term" data-term></div></div>
+    </div>
+  </div>
+  <div class="foot"><div class="narr" data-narr></div><div class="btns">
+    <button class="btn" data-act="back" aria-label="Passo anterior">‹</button>
+    <button class="btn main" data-act="next">Próximo passo</button>
+    <button class="btn" data-act="reset" aria-label="Recomeçar">↺</button></div></div>
+</section>
+
+<!-- 8 PRINT X RETURN -->
+<section class="slide hot" id="printreturn">
+  <div class="kicker">A pegadinha clássica</div>
+  <h2>print mostra, return devolve</h2>
+  <div class="g2" style="display:grid;grid-template-columns:1fr 1fr;gap:30px;max-width:1420px">
+    <div class="kcard"><h3>Com print</h3><div class="code" style="padding:14px 20px;font-size:22px;line-height:32px;white-space:pre;margin-top:10px">def dobro(x):
+    print(x * 2)
+
+r = dobro(5) + 1</div><p style="margin-top:12px" data-at="1">Aparece 10 na tela, mas a função não devolve nada. O r tenta somar <b>None + 1</b> e dá erro!</p></div>
+    <div class="kcard"><h3>Com return</h3><div class="code" style="padding:14px 20px;font-size:22px;line-height:32px;white-space:pre;margin-top:10px">def dobro(x):
+    return x * 2
+
+r = dobro(5) + 1</div><p style="margin-top:12px" data-at="2">Nada aparece na tela, mas o 10 volta para quem chamou. O r vale <b>11</b> e dá para usar em outras contas.</p></div>
+  </div>
+  <p class="big" data-at="3" style="margin-top:22px;max-width:1300px">Pensa assim: print é falar em voz alta, return é entregar na mão. Quem chamou só recebe o que foi entregue.</p>
+  <div class="algo" data-pose="think" data-poses="0:think,1:oops,2:happy" style="position:absolute;right:40px;bottom:20px;width:120px"></div>
+</section>
+
+<!-- 9 ESCOPO -->
+<section class="slide" id="escopo">
+  <div class="kicker">Escopo: o que acontece na função fica na função</div>
+  <h2>Essa variável existe lá fora?</h2>
+  <div class="duo2" style="grid-template-columns:600px 1fr;gap:40px;max-width:1420px;align-items:start">
+    <div class="code" style="padding:20px 28px;font-size:26px;line-height:40px;white-space:pre">taxa = 2
+
+def media(a, b):
+    m = (a + b) / 2
+    return m
+
+r = media(6, 9)
+print(r)
+print(m)</div>
+    <div class="sortq">
+      <div class="sitem"><span style="flex:1">O <b>r</b> existe lá fora?</span><span class="ans" data-r="1">Sim, vale 7.5</span></div>
+      <div class="sitem"><span style="flex:1">E o <b>m</b>?</span><span class="ans" data-r="2">Não! NameError no último print</span></div>
+      <div class="sitem"><span style="flex:1">E o <b>a</b> e o <b>b</b>?</span><span class="ans" data-r="3">Também não, são da função</span></div>
+      <div class="sitem"><span style="flex:1">A função consegue ler a <b>taxa</b>?</span><span class="ans" data-r="4">Sim, ela foi criada lá fora</span></div>
+      <p class="big" data-at="5" style="margin-top:16px;font-size:26px">Cada chamada ganha um <b>quarto só dela</b>. Quando a função termina, o quarto é desmontado e as variáveis de dentro somem. Só o return sai pela porta.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 10 TRACER SITUAÇÃO -->
+<section class="slide alt" id="tsituacao">
+  <div class="kicker">Função com decisão</div>
+  <h2>Uma função, várias chamadas</h2>
+  <div class="tr-body">
+    <div class="code" data-code></div>
+    <div class="side">
+      <div class="panel"><h3>Memória</h3><div class="vars" data-vars></div></div>
+      <div class="panel" style="flex:1"><h3>Tela</h3><div class="term" data-term></div></div>
+    </div>
+  </div>
+  <div class="foot"><div class="narr" data-narr></div><div class="btns">
+    <button class="btn" data-act="back" aria-label="Passo anterior">‹</button>
+    <button class="btn main" data-act="next">Próximo passo</button>
+    <button class="btn" data-act="reset" aria-label="Recomeçar">↺</button></div></div>
+</section>
+
+<!-- 11 FIM -->
+<section class="slide cover" id="fim">
+  <div class="kicker">Pra fechar</div>
+  <h2 style="font-size:58px;max-width:1000px">Função é uma máquina com nome: define uma vez com def, chama quantas vezes quiser.</h2>
+  <p class="big" style="margin-top:30px;max-width:900px">Na próxima aula tem o quiz "o que esta função retorna?" e a gente vai transformar programas antigos em funções.</p>
+  <div class="floe"></div>
+  <div class="algo" data-pose="wave"></div>
+</section>

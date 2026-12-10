@@ -1,0 +1,2 @@
+Semana 21, aulas 2 e 3: fábrica de funções
+Quiz sobre o que as funções retornam e escopo, exemplos resolvidos de média e classificação e um laboratório de Python para transformar programas antigos em funções, com o pinguim Algo. Navega com setas como um deck de slides.

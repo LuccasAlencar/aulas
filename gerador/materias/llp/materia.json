@@ -417,6 +417,26 @@
     "Avaliação do 2º bimestre",
     "Combinados, dicas e o cronômetro da prova"
    ]
+  ],
+  "21": [
+   [
+    "s21a1",
+    "Aula 1",
+    "Funções: def, parâmetros e return",
+    "O f(x) de Euler, as sub-rotinas do EDSAC, a máquina de funções e o escopo"
+   ],
+   [
+    "s21a2",
+    "Aulas 2 e 3",
+    "Fábrica de funções",
+    "Quiz do que a função retorna e programas antigos virando funções"
+   ],
+   [
+    "s21a4",
+    "Aula 4",
+    "Revisão e Tarefa",
+    "O preço do lanche e o tempo da Tarefa"
+   ]
   ]
  }
 }

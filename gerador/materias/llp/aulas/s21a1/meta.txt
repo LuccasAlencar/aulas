@@ -1,0 +1,2 @@
+Semana 21, aula 1: funções
+De onde vêm as funções (o f(x) de Euler e as sub-rotinas do EDSAC), uma máquina de funções interativa, def, parâmetros, return, print contra return e escopo, com passo a passo guiado pelo pinguim Algo. Navega com setas como um deck de slides.
