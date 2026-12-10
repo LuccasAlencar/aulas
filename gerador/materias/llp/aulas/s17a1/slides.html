@@ -1,0 +1,157 @@
+<!-- 1 CAPA -->
+<section class="slide cover" id="capa">
+  <div class="berg" style="left:900px;bottom:0;width:420px;height:300px"></div>
+  <div class="berg" style="left:1250px;bottom:0;width:300px;height:420px;background:#c6e3ee"></div>
+  <div class="kicker">Semana 17 · Aula 1</div>
+  <h1 style="max-width:1000px">Listas: uma variável, vários valores</h1>
+  <p class="big">Até agora cada variável guardava <b>uma</b> coisa. Hoje a gente conhece a lista: uma variável que guarda uma fila inteira de valores, igual à lista de chamada.</p>
+  <div class="floe"></div>
+  <div class="algo" data-pose="wave"></div>
+</section>
+
+<!-- 2 GANCHO -->
+<section class="slide hot" id="gancho">
+  <div class="kicker">O problema das 30 notas</div>
+  <h2 style="max-width:1150px">Como guardar a nota de cada aluno da sala?</h2>
+  <div class="g2" style="max-width:1250px">
+    <div class="kcard" data-at="1"><h3>Uma variável para cada</h3><div class="ex">nota1 = 7
+nota2 = 5
+nota3 = 9
+... até nota30</div><p style="margin-top:10px">E para somar? nota1 + nota2 + ... Cansa só de pensar!</p></div>
+    <div class="kcard" data-at="2"><h3>Uma lista</h3><div class="ex">notas = [7, 5, 9, 8, 6]</div><p style="margin-top:10px" data-at="3">Uma variável só, com todas as notas em fila. E dá para percorrer com for, somar, contar, procurar...</p></div>
+  </div>
+  <div class="algo" data-pose="confused" data-poses="0:confused,2:think,3:happy" style="position:absolute;right:80px;bottom:40px;width:170px"></div>
+</section>
+
+<!-- 3 POR DENTRO -->
+<section class="slide" id="memoria">
+  <div class="kicker">Por dentro: por que o índice começa no 0?</div>
+  <h2>Gavetas vizinhas e passos desde o começo</h2>
+  <div class="tl-card" style="height:auto;grid-template-columns:560px 1fr">
+    <div class="tl-art" style="height:500px"><svg viewBox="0 0 560 500" aria-label="Uma fileira de gavetas de memória com os valores 7, 5, 9 e 8, e setas mostrando 0, 1, 2 e 3 passos a partir do começo da lista">
+      <rect width="560" height="500" fill="#e6f3f8"/>
+      <g font-family="JetBrains Mono" text-anchor="middle">
+        <text x="280" y="70" font-family="Fredoka" font-size="24" fill="#0d2a44">notas começa aqui ↓</text>
+        <g transform="translate(40 110)">
+          <rect width="110" height="120" rx="10" fill="#fff" stroke="#0d2a44" stroke-width="4"/><text x="55" y="78" font-size="52" font-weight="700" fill="#0d2a44">7</text>
+          <rect x="120" width="110" height="120" rx="10" fill="#fff" stroke="#0d2a44" stroke-width="4"/><text x="175" y="78" font-size="52" font-weight="700" fill="#0d2a44">5</text>
+          <rect x="240" width="110" height="120" rx="10" fill="#ffe7d1" stroke="#ff8a2a" stroke-width="5"/><text x="295" y="78" font-size="52" font-weight="700" fill="#0d2a44">9</text>
+          <rect x="360" width="110" height="120" rx="10" fill="#fff" stroke="#0d2a44" stroke-width="4"/><text x="415" y="78" font-size="52" font-weight="700" fill="#0d2a44">8</text>
+          <g font-size="24" fill="#17a398" font-weight="700"><text x="55" y="160">[0]</text><text x="175" y="160">[1]</text><text x="295" y="160">[2]</text><text x="415" y="160">[3]</text></g>
+          <g fill="none" stroke="#ff8a2a" stroke-width="5" stroke-linecap="round"><path d="M55 200 C 100 250, 140 250, 175 205"/><path d="M175 205 C 220 255, 260 255, 295 205"/></g>
+          <text x="235" y="290" font-family="Fredoka" font-size="22" fill="#0d2a44">notas[2] = 2 passos depois do começo</text></g>
+      </g>
+    </svg></div>
+    <div class="tl-txt">
+      <div class="yr">Endereço + deslocamento</div><h3>O índice conta passos, não posições</h3>
+      <p>Os itens de uma lista ficam em gavetas <b>vizinhas</b> da memória. O computador só precisa saber onde a lista começa. Para achar um item, ele calcula: começo + quantos passos andar.</p>
+      <p style="margin-top:12px" data-at="1">O primeiro item está a <b>zero passos</b> do começo. Por isso ele é o notas[0]. O segundo está a um passo: notas[1]. E assim por diante.</p>
+      <p class="why" data-at="2">Esse jeito de contar vem das primeiras linguagens de programação, lá nos anos 1960 e 1970, e pegou: Python, Java, JavaScript, C... quase todas começam do zero. Parece estranho no começo, mas em uma semana vira natural.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 4 BRINQUEDO DA LISTA -->
+<section class="slide alt" id="brinca">
+  <div class="kicker">Mexe na lista</div>
+  <h2>A lista do Algo</h2>
+  <div class="code" id="ls-code" style="max-width:1400px;padding:16px 30px;font-size:30px"></div>
+  <div id="ls-row" style="display:flex;gap:14px;margin-top:26px;min-height:190px;flex-wrap:wrap"></div>
+  <div class="panel" style="max-width:1400px;margin-top:10px;display:flex;gap:14px;align-items:center;flex-wrap:wrap">
+    <button class="btn main" id="ls-add">append(peixe)</button>
+    <button class="btn" id="ls-pop">pop()</button>
+    <span style="margin-left:20px;font:700 26px JetBrains Mono">peixes[<input id="ls-i" value="0" aria-label="Índice" style="width:70px;font:700 26px JetBrains Mono;text-align:center;border:3px solid #cfe8f1;border-radius:8px">]</span>
+    <button class="btn" id="ls-get">Acessar</button>
+  </div>
+  <p class="big" id="ls-msg" style="margin-top:16px;max-width:1250px"></p>
+  <div class="algo" id="ls-algo" data-pose="neutral" style="position:absolute;right:60px;bottom:30px;width:140px"></div>
+</section>
+
+<!-- 5 O BÁSICO -->
+<section class="slide" id="basico">
+  <div class="kicker">O kit básico da lista</div>
+  <h2>Criar, acessar, mudar, crescer e medir</h2>
+  <div class="g3" style="max-width:1400px">
+    <div class="kcard"><h3>Criar</h3><div class="ex">notas = [7, 5, 9]
+vazia = []</div></div>
+    <div class="kcard" data-at="1"><h3>Acessar</h3><div class="ex">notas[0]   → 7
+notas[-1]  → 9</div><p style="margin-top:8px">O -1 é o último!</p></div>
+    <div class="kcard" data-at="2"><h3>Mudar</h3><div class="ex">notas[1] = 6
+→ [7, 6, 9]</div></div>
+    <div class="kcard" data-at="3"><h3>Crescer</h3><div class="ex">notas.append(10)
+→ [7, 6, 9, 10]</div></div>
+    <div class="kcard" data-at="4"><h3>Medir</h3><div class="ex">len(notas) → 4</div><p style="margin-top:8px">O último índice é sempre len - 1.</p></div>
+    <div class="kcard" data-at="5"><h3>Percorrer</h3><div class="ex">for n in notas:
+    print(n)</div></div>
+  </div>
+  <div class="algo" data-pose="think" data-poses="0:think,5:happy" style="position:absolute;right:50px;bottom:20px;width:120px"></div>
+</section>
+
+<!-- 6 TRACER APPEND -->
+<section class="slide alt" id="compras">
+  <div class="kicker">Montando a lista com input</div>
+  <h2>A lista de compras</h2>
+  <div class="tr-body">
+    <div class="code" data-code></div>
+    <div class="side">
+      <div class="panel"><h3>Memória</h3><div class="vars" data-vars></div></div>
+      <div class="panel" style="flex:1"><h3>Tela</h3><div class="term" data-term></div></div>
+    </div>
+  </div>
+  <div class="foot"><div class="narr" data-narr></div><div class="btns">
+    <button class="btn" data-act="back" aria-label="Passo anterior">‹</button>
+    <button class="btn main" data-act="next">Próximo passo</button>
+    <button class="btn" data-act="reset" aria-label="Recomeçar">↺</button></div></div>
+</section>
+
+<!-- 7 TRACER MÉDIA -->
+<section class="slide" id="media">
+  <div class="kicker">Percorrendo e somando</div>
+  <h2>A média das notas</h2>
+  <div class="tr-body">
+    <div class="code" data-code></div>
+    <div class="side">
+      <div class="panel"><h3>Memória</h3><div class="vars" data-vars></div></div>
+      <div class="panel" style="flex:1"><h3>Tela</h3><div class="term" data-term></div></div>
+    </div>
+  </div>
+  <div class="foot"><div class="narr" data-narr></div><div class="btns">
+    <button class="btn" data-act="back" aria-label="Passo anterior">‹</button>
+    <button class="btn main" data-act="next">Próximo passo</button>
+    <button class="btn" data-act="reset" aria-label="Recomeçar">↺</button></div></div>
+</section>
+
+<!-- 8 DOIS JEITOS -->
+<section class="slide hot" id="jeitos">
+  <div class="kicker">Dois jeitos de percorrer</div>
+  <h2>Pelo valor ou pela posição?</h2>
+  <div class="g2" style="max-width:1350px">
+    <div class="kcard" data-at="1"><h3>Pelo valor</h3><div class="ex">for nome in turma:
+    print(nome)</div><p style="margin-top:10px">Mais simples. Use quando só precisa do item.</p></div>
+    <div class="kcard" data-at="2"><h3>Pela posição</h3><div class="ex">for i in range(len(turma)):
+    print(i + 1, turma[i])</div><p style="margin-top:10px">Use quando precisa saber <b>onde</b> o item está: número da chamada, posição no ranking...</p></div>
+  </div>
+  <div class="algo" data-pose="think" data-poses="0:think,2:happy" style="position:absolute;right:70px;bottom:40px;width:150px"></div>
+</section>
+
+<!-- 9 ERROS -->
+<section class="slide alt" id="erros">
+  <div class="kicker">Os tropeços mais comuns</div>
+  <h2>Cuidado com esses</h2>
+  <div class="sortq" style="max-width:1400px">
+    <div class="sitem"><span style="flex:1" class="mono">notas = [7, 5, 9]  →  notas[3]</span><span class="ans" data-r="1">IndexError: o último é o [2]</span></div>
+    <div class="sitem"><span style="flex:1" class="mono">notas[1.0]</span><span class="ans" data-r="2">TypeError: índice tem que ser int</span></div>
+    <div class="sitem"><span style="flex:1" class="mono">notas.append 8</span><span class="ans" data-r="3">Faltou o parênteses: append(8)</span></div>
+    <div class="sitem"><span style="flex:1" class="mono">nomes = [Ana, Bia]</span><span class="ans" data-r="4">Texto precisa de aspas: ["Ana", "Bia"]</span></div>
+  </div>
+  <div class="algo" data-pose="confused" data-poses="0:confused,4:happy" style="position:absolute;right:60px;bottom:30px;width:140px"></div>
+</section>
+
+<!-- 10 FIM -->
+<section class="slide cover" id="fim">
+  <div class="kicker">Pra fechar</div>
+  <h2 style="font-size:58px;max-width:980px">Uma lista é uma fila de gavetas vizinhas. O índice diz quantos passos andar desde o começo.</h2>
+  <p class="big" style="margin-top:30px;max-width:900px">Na próxima aula tem quiz de "qual é o valor de notas[2]?" e depois a gente monta listas com input, soma e calcula médias.</p>
+  <div class="floe"></div>
+  <div class="algo" data-pose="wave"></div>
+</section>

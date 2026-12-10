@@ -1,0 +1,2 @@
+Semana 17, aula 1: listas, criar e percorrer
+Aula interativa sobre listas: o problema das 30 notas, por que o índice começa no 0 com gavetas vizinhas da memória, uma lista de peixes para mexer com append, pop e índices, o kit básico, a lista de compras montada com input e a média das notas, guiada pelo pinguim Algo. Navega com setas como um deck de slides.

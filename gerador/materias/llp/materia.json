@@ -337,6 +337,26 @@
     "Revisão e Tarefa",
     "Os jogos do campeonato e o tempo da Tarefa"
    ]
+  ],
+  "17": [
+   [
+    "s17a1",
+    "Aula 1",
+    "Listas: uma variável, vários valores",
+    "Índice que começa no 0, a lista de peixes e a média"
+   ],
+   [
+    "s17a2",
+    "Aulas 2 e 3",
+    "Mão na lista",
+    "Quiz de índices, chamada numerada e notas com input"
+   ],
+   [
+    "s17a4",
+    "Aula 4",
+    "Revisão e Tarefa",
+    "O vencedor com duas listas e o tempo da Tarefa"
+   ]
   ]
  }
 }

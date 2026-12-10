@@ -1,0 +1,2 @@
+Semana 17, aulas 2 e 3: quiz de índices e prática com listas
+Quiz sobre índices, append, len e percorrer listas, seguido de prática guiada pelo pinguim Algo: acessar itens de uma lista de frutas, a lista de chamada numerada, as notas do bimestre com input e um laboratório de Python com listas de filmes, médias, sum, max, min e placar. Navega com setas como um deck de slides.

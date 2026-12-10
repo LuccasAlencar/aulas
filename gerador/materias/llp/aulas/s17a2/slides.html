@@ -1,0 +1,121 @@
+<!-- 1 CAPA -->
+<section class="slide cover" id="capa">
+  <div class="berg" style="left:900px;bottom:0;width:420px;height:300px"></div>
+  <div class="berg" style="left:1250px;bottom:0;width:300px;height:420px;background:#c6e3ee"></div>
+  <div class="kicker">Semana 17 · Aulas 2 e 3</div>
+  <h1 style="max-width:1000px">Mão na lista</h1>
+  <p class="big">Primeiro um quiz de índices: quem está na posição 2? E na -1? Depois você monta listas com input, mostra, soma e calcula a média.</p>
+  <div class="floe"></div>
+  <div class="algo" data-pose="wave"></div>
+</section>
+
+<!-- 2 REGRAS -->
+<section class="slide hot" id="regras">
+  <div class="kicker">Como funciona o quiz</div>
+  <h2>Conta os passos desde o começo</h2>
+  <div class="steps">
+    <div class="stp" data-at="1"><div class="n">1</div><div><h3>O primeiro é o [0]</h3><p>O índice diz quantos passos andar. O último é len - 1.</p></div></div>
+    <div class="stp" data-at="2"><div class="n">2</div><div><h3>Negativo conta do fim</h3><p>[-1] é o último, [-2] o penúltimo.</p></div></div>
+    <div class="stp" data-at="3"><div class="n">3</div><div><h3>Resposta com os dedos, no "já!"</h3><p>30 segundos por pergunta.</p></div></div>
+  </div>
+  <div class="algo" data-pose="think" data-poses="0:think,3:happy" style="position:absolute;right:110px;bottom:70px;width:210px"></div>
+</section>
+
+<!-- 3 QUIZ -->
+<section class="slide" id="quiz17"></section>
+
+<!-- 4 PRÁTICA -->
+<section class="slide alt" id="pratica">
+  <div class="kicker">Agora é hora da prática</div>
+  <h2 style="max-width:1150px">Responde de cabeça</h2>
+  <div class="code" style="max-width:1400px;padding:14px 30px;font-size:30px;margin-bottom:18px">frutas = [<span class="s">"uva"</span>, <span class="s">"kiwi"</span>, <span class="s">"pera"</span>, <span class="s">"maçã"</span>]</div>
+  <div class="sortq" style="max-width:1400px">
+    <div class="sitem"><span style="flex:1" class="mono">frutas[1]</span><span class="ans mono" data-r="1">"kiwi"</span></div>
+    <div class="sitem"><span style="flex:1" class="mono">frutas[-1]</span><span class="ans mono" data-r="2">"maçã"</span></div>
+    <div class="sitem"><span style="flex:1" class="mono">len(frutas)</span><span class="ans mono" data-r="3">4</span></div>
+    <div class="sitem"><span style="flex:1" class="mono">frutas[4]</span><span class="ans" data-r="4">IndexError!</span></div>
+  </div>
+  <div class="algo" data-pose="think" data-poses="0:think,4:happy" style="position:absolute;right:60px;bottom:30px;width:150px"></div>
+</section>
+
+<!-- 5 TRACER CONTAGEM -->
+<section class="slide" id="chamada">
+  <div class="kicker">Exemplo resolvido: a lista de chamada</div>
+  <h2>Mostrando o número de cada um</h2>
+  <div class="tr-body">
+    <div class="code" data-code></div>
+    <div class="side">
+      <div class="panel"><h3>Memória</h3><div class="vars" data-vars></div></div>
+      <div class="panel" style="flex:1"><h3>Tela</h3><div class="term" data-term></div></div>
+    </div>
+  </div>
+  <div class="foot"><div class="narr" data-narr></div><div class="btns">
+    <button class="btn" data-act="back" aria-label="Passo anterior">‹</button>
+    <button class="btn main" data-act="next">Próximo passo</button>
+    <button class="btn" data-act="reset" aria-label="Recomeçar">↺</button></div></div>
+</section>
+
+<!-- 6 TRACER COFRINHO -->
+<section class="slide alt" id="notas">
+  <div class="kicker">Exemplo 2: lista com input</div>
+  <h2>As notas do bimestre</h2>
+  <div class="tr-body">
+    <div class="code" data-code></div>
+    <div class="side">
+      <div class="panel"><h3>Memória</h3><div class="vars" data-vars></div></div>
+      <div class="panel" style="flex:1"><h3>Tela</h3><div class="term" data-term></div></div>
+    </div>
+  </div>
+  <div class="foot"><div class="narr" data-narr></div><div class="btns">
+    <button class="btn" data-act="back" aria-label="Passo anterior">‹</button>
+    <button class="btn main" data-act="next">Próximo passo</button>
+    <button class="btn" data-act="reset" aria-label="Recomeçar">↺</button></div></div>
+</section>
+
+<!-- 7 LAB -->
+<section class="slide" id="lab">
+  <div class="kicker">Agora no Colab de verdade</div>
+  <h2>Monta, mostra e soma</h2>
+  <div class="lab2-grid">
+    <div class="nb" data-lab style="align-self:start;width:100%">
+      <div class="nb-tools"><span>+ Código</span><span>+ Texto</span><span style="margin-left:auto;background:none;color:var(--ink2)">Shift + Enter executa · Tab recua</span></div>
+      <div class="nb-body"><div class="cell-c"><button class="run" aria-label="Executar">▶</button>
+        <textarea class="lab-area" spellcheck="false" aria-label="Célula de código" style="min-height:330px">notas = [7, 5, 9, 8]
+print(notas[0])
+print(notas[-1])
+print(len(notas))</textarea>
+        <div class="outp"></div></div></div>
+    </div>
+    <div class="chal">
+      <p class="small">Clica para testar aqui, depois faz no seu Colab:</p>
+      <div data-code='filmes = []&#10;for i in range(3):&#10;    f = input("Um filme que você gosta: ")&#10;    filmes.append(f)&#10;print("Seus filmes:", filmes)'>1. Lista com input</div>
+      <div data-code='turma = ["Ana", "Bia", "Caio", "Davi"]&#10;for i in range(len(turma)):&#10;    print(f"{i + 1}. {turma[i]}")'>2. Lista de chamada numerada</div>
+      <div data-code='notas = []&#10;for i in range(4):&#10;    notas.append(float(input(f"Nota {i + 1}: ")))&#10;soma = 0&#10;for n in notas:&#10;    soma = soma + n&#10;print(f"Média: {soma / len(notas):.1f}")'>3. Média das notas</div>
+      <div data-code='gols = [2, 0, 3, 1, 4]&#10;print("Total:", sum(gols))&#10;print("Maior:", max(gols))&#10;print("Menor:", min(gols))&#10;print("Jogos:", len(gols))'>4. Atalhos: sum, max, min</div>
+      <div data-code='placar = [0, 0]&#10;placar[0] = placar[0] + 3&#10;placar[1] = placar[1] + 1&#10;print(f"Time A {placar[0]} x {placar[1]} Time B")'>5. Mudando itens</div>
+    </div>
+  </div>
+  <div class="bubble lab-bub" style="right:250px;bottom:150px;opacity:0"></div>
+  <div class="algo lab-algo" data-pose="neutral" style="position:absolute;right:70px;bottom:40px;width:150px"></div>
+</section>
+
+<!-- 8 DESAFIO -->
+<section class="slide hot" id="desafio">
+  <div class="kicker">Terminou tudo? Desafio extra</div>
+  <h2 style="max-width:1150px">Listas que fazem coisas</h2>
+  <div class="steps" style="max-width:1100px">
+    <div class="stp" data-at="1"><div class="n">1</div><div><h3>Lista de compras com sentinela</h3><p>Vai pedindo itens até a pessoa digitar "fim". Depois mostra a lista numerada.</p></div></div>
+    <div class="stp" data-at="2"><div class="n">2</div><div><h3>Ao contrário</h3><p>Mostra os itens da lista do último para o primeiro. Dica: range com passo -1.</p></div></div>
+    <div class="stp" data-at="3"><div class="n">3</div><div><h3>Dobrando os preços</h3><p>Uma lista de preços: muda cada item para o dobro, usando o índice.</p></div></div>
+  </div>
+  <div class="algo" data-pose="think" data-poses="0:think,3:happy" style="position:absolute;right:110px;bottom:70px;width:200px"></div>
+</section>
+
+<!-- 9 FIM -->
+<section class="slide cover" id="fim">
+  <div class="kicker">Pra fechar</div>
+  <h2 style="font-size:60px;max-width:980px">Hoje você montou listas, andou por elas e fez contas com todas de uma vez.</h2>
+  <p class="big" style="margin-top:30px;max-width:900px">Na próxima aula tem revisão rapidinha e depois a Tarefa da semana, lá na Sala do Futuro.</p>
+  <div class="floe"></div>
+  <div class="algo" data-pose="wave"></div>
+</section>
