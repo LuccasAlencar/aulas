@@ -1,0 +1,119 @@
+<!-- 1 CAPA -->
+<section class="slide cover" id="capa">
+  <div class="berg" style="left:900px;bottom:0;width:420px;height:300px"></div>
+  <div class="berg" style="left:1250px;bottom:0;width:300px;height:420px;background:#c6e3ee"></div>
+  <div class="kicker">Semana 9 · Aulas 2 e 3</div>
+  <h1 style="max-width:980px">Quiz e programas de muitas faixas</h1>
+  <p class="big">Primeiro um quiz de "qual caminho o programa segue?". Depois você programa IMC, uma calculadora e um sistema de descontos.</p>
+  <div class="floe"></div>
+  <div class="algo" data-pose="wave"></div>
+</section>
+
+<!-- 2 REGRAS -->
+<section class="slide hot" id="regras">
+  <div class="kicker">Como funciona o quiz</div>
+  <h2>Desce a escada com calma</h2>
+  <div class="steps">
+    <div class="stp" data-at="1"><div class="n">1</div><div><h3>Testa as condições de cima para baixo</h3><p>A primeira que der True ganha. As outras nem são olhadas.</p></div></div>
+    <div class="stp" data-at="2"><div class="n">2</div><div><h3>Nos ifs aninhados, olha o recuo</h3><p>O if de dentro só é testado se o de fora deu True.</p></div></div>
+    <div class="stp" data-at="3"><div class="n">3</div><div><h3>Resposta com os dedos, no "já!"</h3><p>30 segundos por pergunta.</p></div></div>
+  </div>
+  <div class="algo" data-pose="think" data-poses="0:think,3:happy" style="position:absolute;right:110px;bottom:70px;width:210px"></div>
+</section>
+
+<!-- 3 QUIZ -->
+<section class="slide" id="quiz9"></section>
+
+<!-- 4 PRÁTICA -->
+<section class="slide alt" id="pratica">
+  <div class="kicker">Agora é hora da prática</div>
+  <h2 style="max-width:1150px">Antes do código, desenha as faixas</h2>
+  <p class="big" style="max-width:1050px" data-at="1">Faz uma reguinha no caderno com os limites de cada faixa. Depois escreve a escada começando pela <b>faixa mais exigente</b>, e testa um valor em cada degrau.</p>
+  <div class="algo" data-pose="think" data-poses="0:think,1:happy" style="position:absolute;right:110px;bottom:70px;width:200px"></div>
+</section>
+
+<!-- 5 IMC (tracer) -->
+<section class="slide" id="imc">
+  <div class="kicker">Exemplo resolvido: IMC com faixas</div>
+  <h2>O índice de massa corporal</h2>
+  <div class="tr-body">
+    <div class="code" data-code></div>
+    <div class="side">
+      <div class="panel"><h3>Memória</h3><div class="vars" data-vars></div></div>
+      <div class="panel" style="flex:1"><h3>Tela</h3><div class="term" data-term></div></div>
+    </div>
+  </div>
+  <div class="foot"><div class="narr" data-narr></div><div class="btns">
+    <button class="btn" data-act="back" aria-label="Passo anterior">‹</button>
+    <button class="btn main" data-act="next">Próximo passo</button>
+    <button class="btn" data-act="reset" aria-label="Recomeçar">↺</button></div></div>
+</section>
+
+<!-- 6 CALCULADORA (tracer) -->
+<section class="slide alt" id="calc">
+  <div class="kicker">Exemplo 2: calculadora</div>
+  <h2>A pessoa escolhe a operação</h2>
+  <div class="tr-body">
+    <div class="code" data-code></div>
+    <div class="side">
+      <div class="panel"><h3>Memória</h3><div class="vars" data-vars></div></div>
+      <div class="panel" style="flex:1"><h3>Tela</h3><div class="term" data-term></div></div>
+    </div>
+  </div>
+  <div class="foot"><div class="narr" data-narr></div><div class="btns">
+    <button class="btn" data-act="back" aria-label="Passo anterior">‹</button>
+    <button class="btn main" data-act="next">Próximo passo</button>
+    <button class="btn" data-act="reset" aria-label="Recomeçar">↺</button></div></div>
+</section>
+
+<!-- 7 LAB -->
+<section class="slide" id="lab">
+  <div class="kicker">Agora no Colab de verdade</div>
+  <h2>Testa um valor em cada faixa</h2>
+  <div class="lab2-grid">
+    <div class="nb" data-lab style="align-self:start;width:100%">
+      <div class="nb-tools"><span>+ Código</span><span>+ Texto</span><span style="margin-left:auto;background:none;color:var(--ink2)">Shift + Enter executa · Tab recua</span></div>
+      <div class="nb-body"><div class="cell-c"><button class="run" aria-label="Executar">▶</button>
+        <textarea class="lab-area" spellcheck="false" aria-label="Célula de código" style="min-height:330px">nota = float(input("Nota: "))
+if nota >= 9:
+    print("A")
+elif nota >= 7:
+    print("B")
+elif nota >= 5:
+    print("C")
+else:
+    print("D")</textarea>
+        <div class="outp"></div></div></div>
+    </div>
+    <div class="chal">
+      <p class="small">Clica para testar aqui, depois faz no seu Colab:</p>
+      <div data-code='peso = float(input("Peso (kg): "))&#10;altura = float(input("Altura (m): "))&#10;imc = peso / altura ** 2&#10;print(f"IMC: {imc:.1f}")&#10;if imc < 18.5:&#10;    print("Abaixo do peso")&#10;elif imc < 25:&#10;    print("Peso adequado")&#10;elif imc < 30:&#10;    print("Sobrepeso")&#10;else:&#10;    print("Obesidade")'>1. IMC com faixas</div>
+      <div data-code='a = float(input("Primeiro número: "))&#10;op = input("Operação (+ - * /): ")&#10;b = float(input("Segundo número: "))&#10;if op == "+":&#10;    print(a + b)&#10;elif op == "-":&#10;    print(a - b)&#10;elif op == "*":&#10;    print(a * b)&#10;elif op == "/":&#10;    print(a / b)&#10;else:&#10;    print("Operação inválida")'>2. Calculadora</div>
+      <div data-code='total = float(input("Valor da compra: "))&#10;cliente = input("Tem cartão fidelidade? (s/n) ")&#10;if total >= 200:&#10;    desconto = 0.15&#10;elif total >= 100:&#10;    desconto = 0.10&#10;else:&#10;    desconto = 0&#10;if cliente == "s":&#10;    desconto = desconto + 0.05&#10;final = total * (1 - desconto)&#10;print(f"Você paga R$ {final:.2f}")'>3. Desconto por faixa e por cliente</div>
+      <div data-code='idade = int(input("Idade: "))&#10;if idade >= 16:&#10;    if idade >= 18 and idade <= 70:&#10;        print("Voto obrigatório")&#10;    else:&#10;        print("Voto opcional")&#10;else:&#10;    print("Ainda não vota")'>4. Voto (if dentro de if)</div>
+    </div>
+  </div>
+  <div class="bubble lab-bub" style="right:250px;bottom:150px;opacity:0"></div>
+  <div class="algo lab-algo" data-pose="neutral" style="position:absolute;right:70px;bottom:40px;width:150px"></div>
+</section>
+
+<!-- 8 DESAFIO -->
+<section class="slide hot" id="desafio">
+  <div class="kicker">Terminou tudo? Desafio extra</div>
+  <h2 style="max-width:1150px">Monta a sua própria árvore de decisão</h2>
+  <div class="steps" style="max-width:1100px">
+    <div class="stp" data-at="1"><div class="n">1</div><div><h3>Atendimento eletrônico</h3><p>"Digite 1 para saldo, 2 para recarga, 3 para falar com atendente." E se for recarga, pergunta o valor!</p></div></div>
+    <div class="stp" data-at="2"><div class="n">2</div><div><h3>Roupa para o dia</h3><p>Pergunta a temperatura e se vai chover. Recomenda a roupa para cada combinação.</p></div></div>
+    <div class="stp" data-at="3"><div class="n">3</div><div><h3>Triagem do Algo</h3><p>Inventa três perguntas em ordem de gravidade, e dá uma cor de pulseira no final.</p></div></div>
+  </div>
+  <div class="algo" data-pose="think" data-poses="0:think,3:happy" style="position:absolute;right:110px;bottom:70px;width:200px"></div>
+</section>
+
+<!-- 9 FIM -->
+<section class="slide cover" id="fim">
+  <div class="kicker">Pra fechar</div>
+  <h2 style="font-size:60px;max-width:960px">Hoje os seus programas escolheram entre muitos caminhos, igual a sistema de verdade.</h2>
+  <p class="big" style="margin-top:30px;max-width:900px">Na próxima aula tem revisão rapidinha e depois a Tarefa da semana, lá na Sala do Futuro.</p>
+  <div class="floe"></div>
+  <div class="algo" data-pose="wave"></div>
+</section>

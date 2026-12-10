@@ -1,0 +1,137 @@
+<!-- 1 CAPA -->
+<section class="slide cover" id="capa">
+  <div class="berg" style="left:900px;bottom:0;width:420px;height:300px"></div>
+  <div class="berg" style="left:1250px;bottom:0;width:300px;height:420px;background:#c6e3ee"></div>
+  <div class="kicker">Semana 9 · Aula 1</div>
+  <h1 style="max-width:1000px">Quando a vida tem muitos caminhos</h1>
+  <p class="big">Dois caminhos já não dão conta? Hoje o Algo aprende o <b>elif</b> e descobre que dá para colocar um if dentro do outro.</p>
+  <div class="floe"></div>
+  <div class="algo" data-pose="wave"></div>
+</section>
+
+<!-- 2 GANCHO -->
+<section class="slide hot" id="gancho">
+  <div class="kicker">Pensa no boletim</div>
+  <h2 style="max-width:1150px;font-size:56px">A escola não diz só "passou" ou "não passou". Ela dá conceito: A, B, C ou D.</h2>
+  <p class="big" style="max-width:1050px" data-at="1">Com if/else, você só tem dois caminhos. Para quatro, a gente precisa perguntar várias coisas <b>em sequência</b>: é maior que 9? Não? Então é maior que 7? Não? Então...</p>
+  <p class="big" style="max-width:1050px;margin-top:22px" data-at="2">Esse "senão, se" tem um nome curtinho em Python: <b>elif</b>, que é o else e o if grudados.</p>
+  <div class="algo" data-pose="think" data-poses="0:think,2:happy" style="position:absolute;right:100px;bottom:60px;width:190px"></div>
+</section>
+
+<!-- 3 MUNDO REAL -->
+<section class="slide" id="triagem">
+  <div class="kicker">No mundo real: árvores de decisão</div>
+  <h2>A pulseira colorida do pronto-socorro</h2>
+  <div class="tl-card" style="height:auto;grid-template-columns:560px 1fr">
+    <div class="tl-art" style="height:500px"><svg viewBox="0 0 560 500" aria-label="Cinco pulseiras de hospital nas cores vermelha, laranja, amarela, verde e azul">
+      <rect width="560" height="500" fill="#e6f3f8"/>
+      <g font-family="Fredoka" font-weight="600" font-size="24" fill="#0d2a44">
+        <g transform="translate(60 50)"><rect width="300" height="54" rx="27" fill="#e4572e"/><rect x="230" y="10" width="50" height="34" rx="6" fill="#fff"/><text x="320" y="36">emergência</text></g>
+        <g transform="translate(60 135)"><rect width="300" height="54" rx="27" fill="#ff8a2a"/><rect x="230" y="10" width="50" height="34" rx="6" fill="#fff"/><text x="320" y="36">muito urgente</text></g>
+        <g transform="translate(60 220)"><rect width="300" height="54" rx="27" fill="#ffd56b"/><rect x="230" y="10" width="50" height="34" rx="6" fill="#fff"/><text x="320" y="36">urgente</text></g>
+        <g transform="translate(60 305)"><rect width="300" height="54" rx="27" fill="#17a398"/><rect x="230" y="10" width="50" height="34" rx="6" fill="#fff"/><text x="320" y="36">pouco urgente</text></g>
+        <g transform="translate(60 390)"><rect width="300" height="54" rx="27" fill="#5b8fd9"/><rect x="230" y="10" width="50" height="34" rx="6" fill="#fff"/><text x="320" y="36">não urgente</text></g></g>
+    </svg></div>
+    <div class="tl-txt">
+      <div class="yr">Protocolo de Manchester</div><h3>Perguntas em ordem, uma cor no final</h3>
+      <p>Quando você chega no pronto-socorro, a enfermeira faz perguntas numa <b>ordem certa</b>: a pessoa está respirando bem? Está sangrando muito? Está com dor forte?</p>
+      <p style="margin-top:12px" data-at="1">Na primeira resposta grave, ela já decide a cor da pulseira e <b>para de perguntar</b>. Se nada for grave, a pessoa recebe azul. Esse método foi criado em Manchester, na Inglaterra, e é usado em muitos hospitais do Brasil.</p>
+      <p class="why" data-at="2">E sabe o atendimento eletrônico, "digite 1 para financeiro, 2 para suporte"? Também é uma árvore de decisão. Hoje você aprende a programar as duas!</p>
+    </div>
+  </div>
+</section>
+
+<!-- 4 ESCADA (tracer) -->
+<section class="slide alt" id="escada">
+  <div class="kicker">elif: a escada de perguntas</div>
+  <h2>O Algo desce até achar o primeiro True</h2>
+  <div class="tr-body">
+    <div class="code" data-code></div>
+    <div class="side">
+      <div class="panel"><h3>Nota</h3><div class="slider"><input type="range" min="0" max="10" step="0.5" value="8" id="es-v" aria-label="Nota"><output id="es-o">8</output></div></div>
+      <div class="panel"><h3>Palpite da turma: qual conceito?</h3><div class="pred"><button class="btn" data-pred="A">A</button><button class="btn" data-pred="B">B</button><button class="btn" data-pred="C">C</button><button class="btn" data-pred="D">D</button></div></div>
+      <div class="panel" style="flex:1"><h3>Tela</h3><div class="term" data-term></div></div>
+    </div>
+  </div>
+  <div class="foot"><div class="narr" data-narr></div><div class="btns">
+    <button class="btn" data-act="back" aria-label="Passo anterior">‹</button>
+    <button class="btn main" data-act="next">Próximo passo</button>
+    <button class="btn" data-act="reset" aria-label="Recomeçar">↺</button></div></div>
+</section>
+
+<!-- 5 REGRAS ELIF -->
+<section class="slide" id="regras">
+  <div class="kicker">As regras do elif</div>
+  <h2>Quatro coisas para guardar</h2>
+  <div class="g4">
+    <div class="kcard"><h3>1. Começa com if</h3><p>A primeira pergunta é sempre um if. O elif só vem depois.</p></div>
+    <div class="kcard" data-at="1"><h3>2. Quantos elif quiser</h3><p>Cada um com a sua condição e os seus dois-pontos.</p></div>
+    <div class="kcard" data-at="2"><h3>3. Para no primeiro True</h3><p>Achou um True, roda aquele bloco e pula todo o resto da escada.</p></div>
+    <div class="kcard" data-at="3"><h3>4. else no final</h3><p>Opcional. Ele pega todos os casos que sobraram.</p></div>
+  </div>
+  <div class="algo" data-pose="think" data-poses="0:think,3:happy" style="position:absolute;right:100px;bottom:50px;width:170px"></div>
+</section>
+
+<!-- 6 ORDEM -->
+<section class="slide hot" id="ordem">
+  <div class="kicker">Cuidado: a ordem importa!</div>
+  <h2>Esse programa tem um bug escondido</h2>
+  <div class="g2" style="max-width:1400px">
+    <div class="panel"><h3>Ordem errada</h3><div class="code" style="padding:18px 18px 18px 30px;font-size:24px;line-height:44px;box-shadow:none"><div class="ln"><span class="no">1</span><span>nota = <span class="nm">10</span></span></div><div class="ln"><span class="no">2</span><span><span class="k">if</span> nota &gt;= <span class="nm">5</span>:</span></div><div class="ln"><span class="no">3</span><span>    <span class="f">print</span>(<span class="s">"C"</span>)</span></div><div class="ln"><span class="no">4</span><span><span class="k">elif</span> nota &gt;= <span class="nm">9</span>:</span></div><div class="ln"><span class="no">5</span><span>    <span class="f">print</span>(<span class="s">"A"</span>)</span></div></div>
+      <div class="term" data-at="1" style="margin-top:10px;min-height:50px"><div><span class="pr">&gt; </span>C</div></div></div>
+    <div class="panel" data-at="2"><h3>Ordem certa</h3><div class="code" style="padding:18px 18px 18px 30px;font-size:24px;line-height:44px;box-shadow:none"><div class="ln"><span class="no">1</span><span>nota = <span class="nm">10</span></span></div><div class="ln"><span class="no">2</span><span><span class="k">if</span> nota &gt;= <span class="nm">9</span>:</span></div><div class="ln"><span class="no">3</span><span>    <span class="f">print</span>(<span class="s">"A"</span>)</span></div><div class="ln"><span class="no">4</span><span><span class="k">elif</span> nota &gt;= <span class="nm">5</span>:</span></div><div class="ln"><span class="no">5</span><span>    <span class="f">print</span>(<span class="s">"C"</span>)</span></div></div>
+      <div class="term" data-at="3" style="margin-top:10px;min-height:50px"><div><span class="pr">&gt; </span>A</div></div></div>
+  </div>
+  <p class="big" data-at="4" style="margin-top:18px;max-width:1300px">Nota 10 também é maior que 5, então a escada parou no primeiro degrau. Dica de ouro: começa pela faixa <b>mais exigente</b>.</p>
+</section>
+
+<!-- 7 ANINHADO (flow) -->
+<section class="slide alt" id="ura">
+  <div class="kicker">Decisão aninhada: um if dentro do outro</div>
+  <h2 style="margin-bottom:12px">Uma pergunta que só existe depois de outra</h2>
+  <div class="fl-body">
+    <div class="flow" id="ura-flow"></div>
+    <div class="fl-side">
+      <div class="panel"><h3>Já é cliente?</h3><div class="toggle" id="ura-c"><button class="btn sel" data-v="1">Sim</button><button class="btn" data-v="0">Não</button></div></div>
+      <div class="panel"><h3>Senha certa?</h3><div class="toggle" id="ura-s"><button class="btn sel" data-v="1">Sim</button><button class="btn" data-v="0">Não</button></div></div>
+      <div class="narr" id="ura-narr"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 ANINHADO (tracer) -->
+<section class="slide" id="aninh">
+  <div class="kicker">O mesmo, em Python</div>
+  <h2>Repara nos dois níveis de recuo</h2>
+  <div class="tr-body">
+    <div class="code" data-code></div>
+    <div class="side">
+      <div class="panel"><h3>Memória</h3><div class="vars" data-vars></div></div>
+      <div class="panel" style="flex:1"><h3>Tela</h3><div class="term" data-term></div></div>
+    </div>
+  </div>
+  <div class="foot"><div class="narr" data-narr></div><div class="btns">
+    <button class="btn" data-act="back" aria-label="Passo anterior">‹</button>
+    <button class="btn main" data-act="next">Próximo passo</button>
+    <button class="btn" data-act="reset" aria-label="Recomeçar">↺</button></div></div>
+</section>
+
+<!-- 9 QUANDO USAR -->
+<section class="slide hot" id="quando">
+  <div class="kicker">E quando eu uso cada um?</div>
+  <h2>elif ou if dentro de if?</h2>
+  <div class="g2" style="max-width:1300px">
+    <div class="kcard"><h3>Use elif</h3><p>Quando é <b>uma</b> coisa só sendo medida em várias faixas: nota, idade, temperatura, IMC.</p><div class="ex">if nota &gt;= 9: ... elif nota &gt;= 7: ...</div></div>
+    <div class="kcard" data-at="1"><h3>Use if dentro de if</h3><p>Quando a segunda pergunta só faz sentido se a primeira deu certo: só pede a senha de quem é cliente.</p><div class="ex">if cliente:<br>    if senha_ok: ...</div></div>
+  </div>
+  <div class="algo" data-pose="think" data-poses="0:think,1:happy" style="position:absolute;right:100px;bottom:60px;width:180px"></div>
+</section>
+
+<!-- 10 FIM -->
+<section class="slide cover" id="fim">
+  <div class="kicker">Pra fechar</div>
+  <h2 style="font-size:58px;max-width:980px">O elif cria uma escada que para no primeiro True, e o if dentro do if faz perguntas em camadas. Igual à triagem do hospital.</h2>
+  <p class="big" style="margin-top:30px;max-width:900px">Na próxima aula tem quiz de "qual faixa?" e depois a gente programa conceito de nota, IMC e uma calculadora.</p>
+  <div class="floe"></div>
+  <div class="algo" data-pose="wave"></div>
+</section>

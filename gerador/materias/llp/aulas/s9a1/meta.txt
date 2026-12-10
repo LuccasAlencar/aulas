@@ -1,0 +1,2 @@
+Semana 9, aula 1: várias condições com elif e decisões aninhadas
+Aula interativa sobre árvores de decisão no mundo real, como a triagem de pronto-socorro e o atendimento eletrônico, a escada de elif com controle deslizante de nota, a importância da ordem das condições e ifs aninhados num fluxograma e num tracer, guiada pelo pinguim Algo. Navega com setas como um deck de slides.

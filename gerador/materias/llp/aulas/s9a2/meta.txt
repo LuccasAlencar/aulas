@@ -1,0 +1,2 @@
+Semana 9, aulas 2 e 3: quiz e programas de muitas faixas
+Quiz sobre qual faixa ou caminho o programa segue com elif e ifs aninhados, seguido de prática guiada pelo pinguim Algo: IMC com faixas, calculadora com escolha de operação, desconto por faixa e por cliente e um laboratório de Python que roda na própria página. Navega com setas como um deck de slides.
