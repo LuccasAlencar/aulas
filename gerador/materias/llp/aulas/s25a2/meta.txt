@@ -1,0 +1,2 @@
+Semana 25, aulas 2 e 3: biblioteca de utilidades
+Quiz de boas práticas e revisão, prática montando eh_numero, formatar_moeda e media e revisão de código em dupla, com passo a passo e laboratório guiados pelo pinguim Algo. Navega com setas como um deck de slides.

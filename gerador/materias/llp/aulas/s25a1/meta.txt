@@ -1,0 +1,2 @@
+Semana 25, aula 1: revisão de código e biblioteca de utilidades
+Como equipes de software revisam código (do Linux às empresas), a lista de conferência do revisor, um treino de revisão clicável, como dar feedback e uma biblioteca de funções úteis, com o pinguim Algo. Navega com setas como um deck de slides.

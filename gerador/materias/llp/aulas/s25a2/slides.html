@@ -1,0 +1,118 @@
+<!-- CAPA -->
+<section class="slide cover" id="capa">
+  <div class="berg" style="left:900px;bottom:0;width:420px;height:300px"></div>
+  <div class="berg" style="left:1250px;bottom:0;width:300px;height:420px;background:#c6e3ee"></div>
+  <div class="kicker">Semana 25 · Aulas 2 e 3</div>
+  <h1 style="max-width:1000px">Biblioteca de utilidades</h1>
+  <p class="big">Primeiro um quiz: este código segue as boas práticas? O que você mudaria? Depois cada um monta a sua caixa de ferramentas em Python e troca com o colega para uma revisão de verdade.</p>
+  <div class="floe"></div>
+  <div class="algo" data-pose="wave"></div>
+</section>
+
+<!-- REGRAS -->
+<section class="slide hot" id="regras">
+  <div class="kicker">Como funciona o quiz</div>
+  <h2>Olho de revisor</h2>
+  <div class="steps">
+    <div class="stp" data-at="1"><div class="n">1</div><div><h3>Lê antes de julgar</h3><p>Entende o que o código faz. Depois pensa: funciona? Dá para entender? Tem repetição? E os casos estranhos?</p></div></div>
+    <div class="stp" data-at="2"><div class="n">2</div><div><h3>Procura o que dá para melhorar</h3><p>Às vezes o código funciona, mas um nome ou uma função deixariam ele bem melhor.</p></div></div>
+    <div class="stp" data-at="3"><div class="n">3</div><div><h3>Resposta com os dedos, no "já!"</h3><p>30 segundos por pergunta.</p></div></div>
+  </div>
+  <div class="algo" data-pose="think" data-poses="0:think,3:happy" style="position:absolute;right:110px;bottom:70px;width:210px"></div>
+</section>
+
+<!-- QUIZ -->
+<section class="slide" id="quiz25"></section>
+
+<!-- PRÁTICA -->
+<section class="slide alt" id="pratica">
+  <div class="kicker">Agora é hora da prática</div>
+  <h2 style="max-width:1150px">Sua biblioteca e a revisão em dupla</h2>
+  <div class="steps" style="max-width:1250px">
+    <div class="stp" data-at="1"><div class="n">1</div><div><h3>Monta três ferramentas</h3><p>eh_numero(texto), formatar_moeda(valor) e media(lista). Cada uma com nome claro e um exemplo de uso embaixo.</p></div></div>
+    <div class="stp" data-at="2"><div class="n">2</div><div><h3>Troca com o colega</h3><p>Cada um lê o código do outro com a lista do revisor: funciona, dá para entender, tem repetição, e os casos estranhos?</p></div></div>
+    <div class="stp" data-at="3"><div class="n">3</div><div><h3>Escreve um comentário de cada tipo</h3><p>Um elogio específico, uma pergunta e uma sugestão. Depois cada um melhora o próprio código.</p></div></div>
+  </div>
+  <div class="algo" data-pose="think" data-poses="0:think,3:happy" style="position:absolute;right:60px;bottom:30px;width:150px"></div>
+</section>
+
+<section class="slide" id="teh">
+  <div class="kicker">Ferramenta 1</div>
+  <h2>eh_numero: confere antes de converter</h2>
+  <div class="tr-body">
+    <div class="code" data-code></div>
+    <div class="side">
+      <div class="panel"><h3>Memória</h3><div class="vars" data-vars></div></div>
+      <div class="panel" style="flex:1"><h3>Tela</h3><div class="term" data-term></div></div>
+    </div>
+  </div>
+  <div class="foot"><div class="narr" data-narr></div><div class="btns">
+    <button class="btn" data-act="back" aria-label="Passo anterior">‹</button>
+    <button class="btn main" data-act="next">Próximo passo</button>
+    <button class="btn" data-act="reset" aria-label="Recomeçar">↺</button></div></div>
+</section>
+
+<section class="slide alt" id="tmoeda">
+  <div class="kicker">Ferramenta 2</div>
+  <h2>formatar_moeda: dinheiro com vírgula</h2>
+  <div class="tr-body">
+    <div class="code" data-code></div>
+    <div class="side">
+      <div class="panel"><h3>Memória</h3><div class="vars" data-vars></div></div>
+      <div class="panel" style="flex:1"><h3>Tela</h3><div class="term" data-term></div></div>
+    </div>
+  </div>
+  <div class="foot"><div class="narr" data-narr></div><div class="btns">
+    <button class="btn" data-act="back" aria-label="Passo anterior">‹</button>
+    <button class="btn main" data-act="next">Próximo passo</button>
+    <button class="btn" data-act="reset" aria-label="Recomeçar">↺</button></div></div>
+</section>
+
+<!-- LAB -->
+<section class="slide" id="lab">
+  <div class="kicker">Agora no Colab de verdade</div>
+  <h2>Monta a sua caixa de ferramentas</h2>
+  <div class="lab2-grid">
+    <div class="nb" data-lab style="align-self:start;width:100%">
+      <div class="nb-tools"><span>+ Código</span><span>+ Texto</span><span style="margin-left:auto;background:none;color:var(--ink2)">Shift + Enter executa · Tab recua</span></div>
+      <div class="nb-body"><div class="cell-c"><button class="run" aria-label="Executar">▶</button>
+        <textarea class="lab-area" spellcheck="false" aria-label="Célula de código" style="min-height:330px">def eh_numero(texto):
+    return texto.isdigit()
+
+print(eh_numero("42"))
+print(eh_numero("quarenta"))</textarea>
+        <div class="outp"></div></div></div>
+    </div>
+    <div class="chal">
+      <p class="small">Clica para ver uma resposta possível:</p>
+      <div data-code="def eh_numero(texto):&#10;    return texto.isdigit()&#10;&#10;idade = input(&quot;Sua idade: &quot;)&#10;if eh_numero(idade):&#10;    print(&quot;Ano que vem você terá&quot;, int(idade) + 1)&#10;else:&#10;    print(&quot;Digita só números, por favor!&quot;)">1. eh_numero</div>
+      <div data-code="def formatar_moeda(valor):&#10;    return f&quot;R$ {valor:.2f}&quot;.replace(&quot;.&quot;, &quot;,&quot;)&#10;&#10;print(formatar_moeda(7))&#10;print(formatar_moeda(19.9))">2. formatar_moeda</div>
+      <div data-code="def media(lista):&#10;    if len(lista) == 0:&#10;        return 0&#10;    return sum(lista) / len(lista)&#10;&#10;print(media([8, 6, 7]))&#10;print(media([]))">3. media protegida</div>
+      <div data-code="def eh_numero(texto):&#10;    return texto.isdigit()&#10;&#10;def formatar_moeda(valor):&#10;    return f&quot;R$ {valor:.2f}&quot;.replace(&quot;.&quot;, &quot;,&quot;)&#10;&#10;def media(lista):&#10;    if len(lista) == 0:&#10;        return 0&#10;    return sum(lista) / len(lista)&#10;&#10;precos = []&#10;for i in range(3):&#10;    p = input(&quot;Preço em reais (inteiro): &quot;)&#10;    if eh_numero(p):&#10;        precos.append(int(p))&#10;print(&quot;Preço médio:&quot;, formatar_moeda(media(precos)))">4. Usando tudo junto</div>
+      <div data-code="def contar_maiores(lista, limite):&#10;    total = 0&#10;    for x in lista:&#10;        if x &gt; limite:&#10;            total = total + 1&#10;    return total&#10;&#10;notas = [8, 4, 6.5, 9, 3]&#10;print(&quot;Acima de 6:&quot;, contar_maiores(notas, 6))">5. Ferramenta bônus: maior_que</div>
+    </div>
+  </div>
+  <div class="bubble lab-bub" style="right:250px;bottom:150px;opacity:0"></div>
+  <div class="algo lab-algo" data-pose="neutral" style="position:absolute;right:70px;bottom:40px;width:150px"></div>
+</section>
+
+<!-- DESAFIO -->
+<section class="slide hot" id="desafio">
+  <div class="kicker">Terminou tudo? Desafio extra</div>
+  <h2 style="max-width:1150px">Mais ferramentas</h2>
+  <div class="steps" style="max-width:1100px">
+    <div class="stp" data-at="1"><div class="n">1</div><div><h3>primeira_maiuscula(nome)</h3><p>Recebe "ana sOUza" e devolve "Ana Souza". Dica: o método title().</p></div></div>
+    <div class="stp" data-at="2"><div class="n">2</div><div><h3>porcentagem(parte, total)</h3><p>Devolve quanto por cento a parte é do total. Protege contra total igual a zero!</p></div></div>
+    <div class="stp" data-at="3"><div class="n">3</div><div><h3>Revisão em trio</h3><p>Troca a biblioteca com outra dupla e deixa três comentários: elogio, pergunta e sugestão.</p></div></div>
+  </div>
+  <div class="algo" data-pose="think" data-poses="0:think,3:happy" style="position:absolute;right:110px;bottom:70px;width:200px"></div>
+</section>
+
+<!-- FIM -->
+<section class="slide cover" id="fim">
+  <div class="kicker">Pra fechar</div>
+  <h2 style="font-size:58px;max-width:1000px">Você montou uma caixa de ferramentas e revisou o código de um colega, igual às equipes de verdade.</h2>
+  <p class="big" style="margin-top:30px;max-width:900px">Na próxima aula tem revisão rapidinha e depois a Tarefa da semana, lá na Sala do Futuro.</p>
+  <div class="floe"></div>
+  <div class="algo" data-pose="wave"></div>
+</section>
