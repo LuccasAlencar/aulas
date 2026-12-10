@@ -1,0 +1,2 @@
+Semana 27, aula 1: métodos de texto
+Os primeiros emojis e a tabela Unicode, um visor do número de cada letra, strings imutáveis, uma caixa interativa de métodos (upper, lower, strip, replace, count, find, split) e passo a passo com o pinguim Algo. Navega com setas como um deck de slides.

@@ -218,6 +218,8 @@ function pyRun(src,o={}){
   range:a=>{const n=a.map(x=>{if(x.t!=='int'&&x.t!=='bool')throw PyE('TypeError',"'"+x.t+"' object cannot be interpreted as an integer");return numV(x)});
    if(n.length===1)return{t:'range',a:0,b:n[0],s:1};if(n[2]===0)throw PyE('ValueError','range() arg 3 must not be zero');return{t:'range',a:n[0],b:n[1],s:n[2]||1}},
   list:a=>PV.list(a.length?iter(a[0]):[]),
+  ord:a=>{if(!a[0]||a[0].t!=='str'||[...a[0].v].length!==1)throw PyE('TypeError','ord() expected a character');return PV.int(a[0].v.codePointAt(0))},
+  chr:a=>{if(!a[0]||a[0].t!=='int')throw PyE('TypeError','chr() requires an int');return PV.str(String.fromCodePoint(a[0].v))},
   open:(a,kw)=>{if(!a.length)throw PyE('TypeError',"open() missing required argument 'file'");const n=pyStr(a[0]),md=a[1]?pyStr(a[1]):kw.mode?pyStr(kw.mode):'r';
    if(!['r','w','a'].includes(md))throw PyE('ValueError',"invalid mode: '"+md+"'");
    if(md==='r'&&!(n in FS))throw PyE('FileNotFoundError',"[Errno 2] No such file or directory: '"+n+"'");

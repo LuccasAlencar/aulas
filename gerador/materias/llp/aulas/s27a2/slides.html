@@ -1,0 +1,117 @@
+<!-- CAPA -->
+<section class="slide cover" id="capa">
+  <div class="berg" style="left:900px;bottom:0;width:420px;height:300px"></div>
+  <div class="berg" style="left:1250px;bottom:0;width:300px;height:420px;background:#c6e3ee"></div>
+  <div class="kicker">Semana 27 · Aulas 2 e 3</div>
+  <h1 style="max-width:1000px">Oficina de textos</h1>
+  <p class="big">Primeiro um quiz: qual o resultado deste método? Depois a oficina: contar vogais, padronizar nomes, trocar palavras e separar frases, tudo com os métodos de string.</p>
+  <div class="floe"></div>
+  <div class="algo" data-pose="wave"></div>
+</section>
+
+<!-- REGRAS -->
+<section class="slide hot" id="regras">
+  <div class="kicker">Como funciona o quiz</div>
+  <h2>Lê o método com calma</h2>
+  <div class="steps">
+    <div class="stp" data-at="1"><div class="n">1</div><div><h3>Olha maiúsculas e espaços</h3><p>Para o Python, "A" e "a" são diferentes, e o espaço também é um caractere.</p></div></div>
+    <div class="stp" data-at="2"><div class="n">2</div><div><h3>Lembra: o texto original não muda</h3><p>O método devolve um texto novo. Se ninguém guardou, ele se perde.</p></div></div>
+    <div class="stp" data-at="3"><div class="n">3</div><div><h3>Resposta com os dedos, no "já!"</h3><p>30 segundos por pergunta.</p></div></div>
+  </div>
+  <div class="algo" data-pose="think" data-poses="0:think,3:happy" style="position:absolute;right:110px;bottom:70px;width:210px"></div>
+</section>
+
+<!-- QUIZ -->
+<section class="slide" id="quiz27"></section>
+
+<!-- PRÁTICA -->
+<section class="slide alt" id="pratica">
+  <div class="kicker">Agora é hora da prática</div>
+  <h2 style="max-width:1150px">A oficina de textos</h2>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:1300px">
+    <div class="kcard" data-at="1"><h3>Contar vogais</h3><p>for + in "aeiou", com lower() para não esquecer as maiúsculas.</p></div>
+    <div class="kcard" data-at="2"><h3>Padronizar nomes</h3><p>strip() e title() deixam qualquer cadastro bonitinho.</p></div>
+    <div class="kcard" data-at="3"><h3>Trocar palavras</h3><p>replace() é o filtro de palavrão de todo jogo online.</p></div>
+    <div class="kcard" data-at="4"><h3>Separar frases</h3><p>split() quebra o texto numa lista de palavras.</p></div>
+  </div>
+  <div class="algo" data-pose="think" data-poses="0:think,3:happy" style="position:absolute;right:60px;bottom:30px;width:150px"></div>
+</section>
+
+<section class="slide" id="tvogais">
+  <div class="kicker">Exemplo resolvido 1</div>
+  <h2>Contando vogais sem esquecer as maiúsculas</h2>
+  <div class="tr-body">
+    <div class="code" data-code></div>
+    <div class="side">
+      <div class="panel"><h3>Memória</h3><div class="vars" data-vars></div></div>
+      <div class="panel" style="flex:1"><h3>Tela</h3><div class="term" data-term></div></div>
+    </div>
+  </div>
+  <div class="foot"><div class="narr" data-narr></div><div class="btns">
+    <button class="btn" data-act="back" aria-label="Passo anterior">‹</button>
+    <button class="btn main" data-act="next">Próximo passo</button>
+    <button class="btn" data-act="reset" aria-label="Recomeçar">↺</button></div></div>
+</section>
+
+<section class="slide alt" id="tfiltro">
+  <div class="kicker">Exemplo resolvido 2</div>
+  <h2>O filtro de palavras do chat</h2>
+  <div class="tr-body">
+    <div class="code" data-code></div>
+    <div class="side">
+      <div class="panel"><h3>Memória</h3><div class="vars" data-vars></div></div>
+      <div class="panel" style="flex:1"><h3>Tela</h3><div class="term" data-term></div></div>
+    </div>
+  </div>
+  <div class="foot"><div class="narr" data-narr></div><div class="btns">
+    <button class="btn" data-act="back" aria-label="Passo anterior">‹</button>
+    <button class="btn main" data-act="next">Próximo passo</button>
+    <button class="btn" data-act="reset" aria-label="Recomeçar">↺</button></div></div>
+</section>
+
+<!-- LAB -->
+<section class="slide" id="lab">
+  <div class="kicker">Agora no Colab de verdade</div>
+  <h2>Mão na massa com textos</h2>
+  <div class="lab2-grid">
+    <div class="nb" data-lab style="align-self:start;width:100%">
+      <div class="nb-tools"><span>+ Código</span><span>+ Texto</span><span style="margin-left:auto;background:none;color:var(--ink2)">Shift + Enter executa · Tab recua</span></div>
+      <div class="nb-body"><div class="cell-c"><button class="run" aria-label="Executar">▶</button>
+        <textarea class="lab-area" spellcheck="false" aria-label="Célula de código" style="min-height:330px">nome = input("Seu nome: ")
+print(nome.upper())
+print(len(nome), "letras")</textarea>
+        <div class="outp"></div></div></div>
+    </div>
+    <div class="chal">
+      <p class="small">Clica para ver uma resposta possível:</p>
+      <div data-code="def contar_vogais(texto):&#10;    c = 0&#10;    for letra in texto.lower():&#10;        if letra in &quot;aeiou&quot;:&#10;            c = c + 1&#10;    return c&#10;&#10;frase = input(&quot;Uma frase: &quot;)&#10;print(&quot;Vogais:&quot;, contar_vogais(frase))">1. Contar vogais</div>
+      <div data-code="nomes = [&quot;  ana SOUZA&quot;, &quot;BETO lima &quot;, &quot;cris  &quot;]&#10;for n in nomes:&#10;    print(n.strip().title())">2. Padronizar nomes</div>
+      <div data-code="proibidas = [&quot;chato&quot;, &quot;feio&quot;]&#10;msg = input(&quot;Mensagem: &quot;)&#10;for p in proibidas:&#10;    msg = msg.replace(p, &quot;*&quot; * len(p))&#10;print(msg)">3. Filtro do chat</div>
+      <div data-code="frase = input(&quot;Uma frase: &quot;)&#10;palavras = frase.split()&#10;print(&quot;Palavras:&quot;, len(palavras))&#10;for p in palavras:&#10;    print(p, &quot;tem&quot;, len(p), &quot;letras&quot;)">4. Separar e contar palavras</div>
+      <div data-code="nome = input(&quot;Nome completo: &quot;)&#10;partes = nome.lower().split()&#10;usuario = partes[0] + &quot;.&quot; + partes[-1]&#10;print(&quot;Seu usuário:&quot;, usuario)">5. Nome de usuário</div>
+    </div>
+  </div>
+  <div class="bubble lab-bub" style="right:250px;bottom:150px;opacity:0"></div>
+  <div class="algo lab-algo" data-pose="neutral" style="position:absolute;right:70px;bottom:40px;width:150px"></div>
+</section>
+
+<!-- DESAFIO -->
+<section class="slide hot" id="desafio">
+  <div class="kicker">Terminou tudo? Desafio extra</div>
+  <h2 style="max-width:1150px">Desafios de texto</h2>
+  <div class="steps" style="max-width:1100px">
+    <div class="stp" data-at="1"><div class="n">1</div><div><h3>Iniciais</h3><p>Recebe um nome completo e mostra só as iniciais em maiúsculo: "ana maria souza" vira "A.M.S."</p></div></div>
+    <div class="stp" data-at="2"><div class="n">2</div><div><h3>Maior palavra</h3><p>Mostra a palavra mais comprida de uma frase. Dica: um for no split() e uma variável guardando a maior.</p></div></div>
+    <div class="stp" data-at="3"><div class="n">3</div><div><h3>Código secreto</h3><p>Troca cada vogal por um número: a vira 4, e vira 3, o vira 0. Mostra a mensagem codificada.</p></div></div>
+  </div>
+  <div class="algo" data-pose="think" data-poses="0:think,3:happy" style="position:absolute;right:110px;bottom:70px;width:200px"></div>
+</section>
+
+<!-- FIM -->
+<section class="slide cover" id="fim">
+  <div class="kicker">Pra fechar</div>
+  <h2 style="font-size:58px;max-width:1000px">Você contou, padronizou, filtrou e desmontou textos. O chat de qualquer jogo faz exatamente isso!</h2>
+  <p class="big" style="margin-top:30px;max-width:900px">Na próxima aula tem revisão rapidinha e depois a Tarefa da semana, lá na Sala do Futuro.</p>
+  <div class="floe"></div>
+  <div class="algo" data-pose="wave"></div>
+</section>

@@ -1,0 +1,2 @@
+Semana 27, aula 4: revisão e Tarefa
+Revisão rápida dos métodos de texto, um passo a passo criando um nome de usuário e o cronômetro para a Tarefa da semana, com o pinguim Algo. Navega com setas como um deck de slides.

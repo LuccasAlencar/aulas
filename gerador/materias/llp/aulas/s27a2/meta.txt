@@ -1,0 +1,2 @@
+Semana 27, aulas 2 e 3: oficina de textos
+Quiz de métodos de string e prática contando vogais, padronizando nomes, filtrando palavras e separando frases, com passo a passo e laboratório guiados pelo pinguim Algo. Navega com setas como um deck de slides.

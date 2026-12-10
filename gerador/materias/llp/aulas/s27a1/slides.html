@@ -1,0 +1,113 @@
+<!-- 1 CAPA -->
+<section class="slide cover" id="capa">
+  <div class="berg" style="left:900px;bottom:0;width:420px;height:300px"></div>
+  <div class="berg" style="left:1250px;bottom:0;width:300px;height:420px;background:#c6e3ee"></div>
+  <div class="kicker">Semana 27 · Aula 1</div>
+  <h1 style="max-width:1000px">Textos com superpoderes</h1>
+  <p class="big">Nome de usuário, mensagem, senha, legenda de foto: quase tudo que você digita é texto. Hoje você descobre como o computador guarda até os emojis e aprende os métodos que transformam qualquer texto.</p>
+  <div class="floe"></div>
+  <div class="algo" data-pose="wave"></div>
+</section>
+
+<!-- 2 HISTÓRIA -->
+<section class="slide" id="historia">
+  <div class="kicker">Por dentro: letras que viram números</div>
+  <h2>O homem que desenhou os primeiros emojis</h2>
+  <div class="tl-card" style="height:auto;grid-template-columns:560px 1fr">
+    <div class="tl-art" style="height:500px"><svg viewBox="0 0 560 500" aria-label="Um celular antigo de flip com um coração pixelado na tela e, ao lado, o número 128512 ligado a um rostinho sorridente">
+      <rect width="560" height="500" fill="#e6f3f8"/>
+      <rect x="70" y="60" width="200" height="380" rx="30" fill="#0d2a44"/>
+      <rect x="95" y="95" width="150" height="150" rx="8" fill="#b7e3a5"/>
+      <g fill="#ff3b5c" transform="translate(110 115)"><rect x="12" y="12" width="24" height="12"/><rect x="60" y="12" width="24" height="12"/><rect x="0" y="24" width="48" height="12"/><rect x="48" y="24" width="48" height="12"/><rect x="0" y="36" width="120" height="24"/><rect x="12" y="60" width="96" height="12"/><rect x="24" y="72" width="72" height="12"/><rect x="36" y="84" width="48" height="12"/><rect x="48" y="96" width="24" height="12"/></g>
+      <g fill="#cfe8f1"><rect x="105" y="275" width="35" height="25" rx="6"/><rect x="152" y="275" width="35" height="25" rx="6"/><rect x="199" y="275" width="35" height="25" rx="6"/><rect x="105" y="312" width="35" height="25" rx="6"/><rect x="152" y="312" width="35" height="25" rx="6"/><rect x="199" y="312" width="35" height="25" rx="6"/><rect x="105" y="349" width="35" height="25" rx="6"/><rect x="152" y="349" width="35" height="25" rx="6"/><rect x="199" y="349" width="35" height="25" rx="6"/></g>
+      <circle cx="420" cy="170" r="70" fill="#ffc94a"/><circle cx="395" cy="150" r="10" fill="#0d2a44"/><circle cx="445" cy="150" r="10" fill="#0d2a44"/><path d="M380 190q40 40 80 0" stroke="#0d2a44" stroke-width="10" fill="none" stroke-linecap="round"/>
+      <rect x="330" y="280" width="180" height="60" rx="14" fill="#fff" stroke="#0d2a44" stroke-width="4"/><text x="420" y="322" text-anchor="middle" font-family="JetBrains Mono" font-size="30" font-weight="700" fill="#0d2a44">128512</text>
+      <path d="M420 245v30" stroke="#0d2a44" stroke-width="4" stroke-dasharray="6 6"/>
+    </svg></div>
+    <div class="tl-txt">
+      <div class="yr">Japão, 1999</div><h3>12 por 12 pixels de sentimento</h3>
+      <p>O designer japonês <b>Shigetaka Kurita</b> trabalhava numa empresa de celular que só deixava mandar mensagens curtinhas. Para caber mais emoção em pouco espaço, ele desenhou <b>176 figurinhas</b> de 12 por 12 pixels: corações, sol, chuva, carinhas. Nasceram os emojis!</p>
+      <p style="margin-top:12px" data-at="1">Mas lembra: o computador só entende números. Por isso existe o <b>Unicode</b>, uma tabela gigante que dá um número para cada letra de cada idioma do mundo. A partir de 2010 os emojis entraram nela. O 😀 é o número <b>128512</b>!</p>
+      <p class="why" data-at="2">Quando você manda um emoji, o celular envia só o número. O celular do seu amigo procura o desenho certo e mostra. Por isso o mesmo emoji fica um pouco diferente no Android e no iPhone.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 3 NÚMEROS DAS LETRAS -->
+<section class="slide alt" id="codigos">
+  <div class="kicker">Testa você: ord() mostra o número de cada letra</div>
+  <h2>Escreve qualquer coisa, até emoji</h2>
+  <input id="cd-in" value="Algo 🐧" aria-label="Texto para ver os números" spellcheck="false" style="font:600 40px Nunito;padding:14px 22px;border-radius:18px;border:4px solid #0d2a44;width:900px;max-width:100%">
+  <div id="cd-out" style="display:flex;flex-wrap:wrap;gap:12px;margin-top:26px;max-width:1420px"></div>
+  <p class="big" style="margin-top:20px;font-size:26px;max-width:1300px">Repara: "A" e "a" têm números diferentes. É por isso que "Ana" == "ana" dá False! E o espaço também é um caractere, com número e tudo.</p>
+  <div class="algo" data-pose="happy" style="position:absolute;right:40px;bottom:20px;width:110px"></div>
+</section>
+
+<!-- 4 IMUTÁVEL -->
+<section class="slide" id="imutavel">
+  <div class="kicker">Uma regra importante</div>
+  <h2>Texto não muda: o método cria um texto novo</h2>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:30px;max-width:1420px">
+    <div class="kcard"><h3>Parece que mudou...</h3><div class="code" style="padding:14px 20px;font-size:26px;line-height:38px;white-space:pre;margin-top:6px">nome = "algo"
+nome.upper()
+print(nome)</div><p data-at="1" style="margin-top:10px">Mostra <b>algo</b>, ainda minúsculo! O upper() criou "ALGO", mas ninguém guardou.</p></div>
+    <div class="kcard"><h3>Guardando o resultado</h3><div class="code" style="padding:14px 20px;font-size:26px;line-height:38px;white-space:pre;margin-top:6px">nome = "algo"
+nome = nome.upper()
+print(nome)</div><p data-at="2" style="margin-top:10px">Agora sim: <b>ALGO</b>. O texto novo foi guardado na caixinha nome.</p></div>
+  </div>
+  <p class="big" data-at="3" style="margin-top:20px;max-width:1300px">Os programadores dizem que a string é <b>imutável</b>: dá para criar textos novos a partir dela, mas nunca mudar o original. Tenta nome[0] = "A" no Colab e vê o erro!</p>
+  <div class="algo" data-pose="think" data-poses="0:think,3:happy" style="position:absolute;right:40px;bottom:20px;width:110px"></div>
+</section>
+
+<!-- 5 PLAYGROUND -->
+<section class="slide alt" id="metodos">
+  <div class="kicker">A caixa de métodos</div>
+  <h2>Escolhe um método e vê o que acontece</h2>
+  <input id="mt-in" value="  Algo ama peixe e gelo  " aria-label="Texto para testar os métodos" spellcheck="false" style="font:600 30px JetBrains Mono;padding:12px 18px;border-radius:16px;border:4px solid #0d2a44;width:900px;max-width:100%;white-space:pre">
+  <div id="mt-btns" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;max-width:1420px"></div>
+  <div class="code" id="mt-out" style="margin-top:20px;padding:18px 26px;font-size:30px;line-height:46px;max-width:1300px;white-space:pre-wrap;min-height:150px"></div>
+  <div class="algo" data-pose="happy" style="position:absolute;right:40px;bottom:20px;width:110px"></div>
+</section>
+
+<!-- 6 TRACER NOMES -->
+<section class="slide" id="tnomes">
+  <div class="kicker">No mundo real: cadastro bagunçado</div>
+  <h2>Padronizando nomes com strip e title</h2>
+  <div class="tr-body">
+    <div class="code" data-code></div>
+    <div class="side">
+      <div class="panel"><h3>Memória</h3><div class="vars" data-vars></div></div>
+      <div class="panel" style="flex:1"><h3>Tela</h3><div class="term" data-term></div></div>
+    </div>
+  </div>
+  <div class="foot"><div class="narr" data-narr></div><div class="btns">
+    <button class="btn" data-act="back" aria-label="Passo anterior">‹</button>
+    <button class="btn main" data-act="next">Próximo passo</button>
+    <button class="btn" data-act="reset" aria-label="Recomeçar">↺</button></div></div>
+</section>
+
+<!-- 7 TRACER FRASE -->
+<section class="slide alt" id="tfrase">
+  <div class="kicker">split, count, find e replace juntos</div>
+  <h2>Desmontando uma frase</h2>
+  <div class="tr-body">
+    <div class="code" data-code></div>
+    <div class="side">
+      <div class="panel"><h3>Memória</h3><div class="vars" data-vars></div></div>
+      <div class="panel" style="flex:1"><h3>Tela</h3><div class="term" data-term></div></div>
+    </div>
+  </div>
+  <div class="foot"><div class="narr" data-narr></div><div class="btns">
+    <button class="btn" data-act="back" aria-label="Passo anterior">‹</button>
+    <button class="btn main" data-act="next">Próximo passo</button>
+    <button class="btn" data-act="reset" aria-label="Recomeçar">↺</button></div></div>
+</section>
+
+<!-- 8 FIM -->
+<section class="slide cover" id="fim">
+  <div class="kicker">Pra fechar</div>
+  <h2 style="font-size:58px;max-width:1000px">Cada letra é um número, o texto nunca muda e os métodos criam textos novos.</h2>
+  <p class="big" style="margin-top:30px;max-width:900px">Na próxima aula tem quiz de "qual o resultado deste método?" e a gente vai padronizar, contar e trocar palavras.</p>
+  <div class="floe"></div>
+  <div class="algo" data-pose="wave"></div>
+</section>

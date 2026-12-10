@@ -531,6 +531,26 @@
     "Revisão e Tarefa",
     "O teste do zero e o tempo da Tarefa"
    ]
+  ],
+  "27": [
+   [
+    "s27a1",
+    "Aula 1",
+    "Textos com superpoderes",
+    "Os primeiros emojis, Unicode, strings imutáveis e a caixa de métodos"
+   ],
+   [
+    "s27a2",
+    "Aulas 2 e 3",
+    "Oficina de textos",
+    "Quiz de métodos, vogais, nomes, filtro de chat e palavras"
+   ],
+   [
+    "s27a4",
+    "Aula 4",
+    "Revisão e Tarefa",
+    "O nome de usuário e o tempo da Tarefa"
+   ]
   ]
  }
 }
