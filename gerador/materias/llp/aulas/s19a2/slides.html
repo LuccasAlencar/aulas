@@ -1,0 +1,126 @@
+<!-- 1 CAPA -->
+<section class="slide cover" id="capa">
+  <div class="berg" style="left:900px;bottom:0;width:420px;height:300px"></div>
+  <div class="berg" style="left:1250px;bottom:0;width:300px;height:420px;background:#c6e3ee"></div>
+  <div class="kicker">Semana 19 · Aulas 2 e 3</div>
+  <h1 style="max-width:1000px">Miniprojeto: Planilha de Vendas</h1>
+  <p class="big">Primeiro um quiz de matrizes: quem está em m[1][2]? Depois você monta uma planilha de vendas de verdade, com totais por vendedor, por mês e o campeão de vendas.</p>
+  <div class="floe"></div>
+  <div class="algo" data-pose="wave"></div>
+</section>
+
+<!-- 2 REGRAS -->
+<section class="slide hot" id="regras">
+  <div class="kicker">Como funciona o quiz</div>
+  <h2>Linha primeiro, coluna depois</h2>
+  <div class="steps">
+    <div class="stp" data-at="1"><div class="n">1</div><div><h3>m[linha][coluna]</h3><p>Desenha a tabela no caderno e numera linhas e colunas a partir do 0.</p></div></div>
+    <div class="stp" data-at="2"><div class="n">2</div><div><h3>m[i] é a linha inteira</h3><p>Com um índice só, você pega uma lista. Com dois, um valor.</p></div></div>
+    <div class="stp" data-at="3"><div class="n">3</div><div><h3>Resposta com os dedos, no "já!"</h3><p>30 segundos por pergunta.</p></div></div>
+  </div>
+  <div class="algo" data-pose="think" data-poses="0:think,3:happy" style="position:absolute;right:110px;bottom:70px;width:210px"></div>
+</section>
+
+<!-- 3 QUIZ -->
+<section class="slide" id="quiz19"></section>
+
+<!-- 4 PRÁTICA -->
+<section class="slide alt" id="pratica">
+  <div class="kicker">Agora é hora da prática</div>
+  <h2 style="max-width:1150px">A planilha da Sorveteria do Algo</h2>
+  <div class="duo2" style="grid-template-columns:1fr 1fr;gap:30px;max-width:1400px;align-items:start">
+    <table class="tt" style="font-size:28px;background:#fff;border-radius:18px;box-shadow:0 6px 0 rgba(13,42,68,.12)">
+      <tr><th></th><th>jan</th><th>fev</th><th>mar</th></tr>
+      <tr><th>Ana</th><td>12</td><td>15</td><td>9</td></tr>
+      <tr><th>Beto</th><td>8</td><td>20</td><td>14</td></tr>
+      <tr><th>Cris</th><td>17</td><td>11</td><td>13</td></tr>
+    </table>
+    <div class="steps">
+      <div class="stp" data-at="1"><div class="n">1</div><div><h3>Total de cada vendedor</h3><p>Soma da linha.</p></div></div>
+      <div class="stp" data-at="2"><div class="n">2</div><div><h3>Total de cada mês</h3><p>Soma da coluna.</p></div></div>
+      <div class="stp" data-at="3"><div class="n">3</div><div><h3>Quem vendeu mais?</h3><p>O maior total e o nome na mesma posição.</p></div></div>
+    </div>
+  </div>
+  <div class="algo" data-pose="think" data-poses="0:think,3:happy" style="position:absolute;right:60px;bottom:30px;width:150px"></div>
+</section>
+
+<!-- 5 TRACER CONTAGEM -->
+<section class="slide" id="vend">
+  <div class="kicker">Exemplo resolvido: parte 1</div>
+  <h2>Total por vendedor</h2>
+  <div class="tr-body">
+    <div class="code" data-code></div>
+    <div class="side">
+      <div class="panel"><h3>Memória</h3><div class="vars" data-vars></div></div>
+      <div class="panel" style="flex:1"><h3>Tela</h3><div class="term" data-term></div></div>
+    </div>
+  </div>
+  <div class="foot"><div class="narr" data-narr></div><div class="btns">
+    <button class="btn" data-act="back" aria-label="Passo anterior">‹</button>
+    <button class="btn main" data-act="next">Próximo passo</button>
+    <button class="btn" data-act="reset" aria-label="Recomeçar">↺</button></div></div>
+</section>
+
+<!-- 6 TRACER COFRINHO -->
+<section class="slide alt" id="campeao">
+  <div class="kicker">Exemplo 2: parte 3</div>
+  <h2>O campeão de vendas</h2>
+  <div class="tr-body">
+    <div class="code" data-code></div>
+    <div class="side">
+      <div class="panel"><h3>Memória</h3><div class="vars" data-vars></div></div>
+      <div class="panel" style="flex:1"><h3>Tela</h3><div class="term" data-term></div></div>
+    </div>
+  </div>
+  <div class="foot"><div class="narr" data-narr></div><div class="btns">
+    <button class="btn" data-act="back" aria-label="Passo anterior">‹</button>
+    <button class="btn main" data-act="next">Próximo passo</button>
+    <button class="btn" data-act="reset" aria-label="Recomeçar">↺</button></div></div>
+</section>
+
+<!-- 7 LAB -->
+<section class="slide" id="lab">
+  <div class="kicker">Agora no Colab de verdade</div>
+  <h2>Monta a planilha</h2>
+  <div class="lab2-grid">
+    <div class="nb" data-lab style="align-self:start;width:100%">
+      <div class="nb-tools"><span>+ Código</span><span>+ Texto</span><span style="margin-left:auto;background:none;color:var(--ink2)">Shift + Enter executa · Tab recua</span></div>
+      <div class="nb-body"><div class="cell-c"><button class="run" aria-label="Executar">▶</button>
+        <textarea class="lab-area" spellcheck="false" aria-label="Célula de código" style="min-height:330px">vendas = [[12, 15, 9], [8, 20, 14], [17, 11, 13]]
+print(vendas[1][2])
+print(vendas[0])</textarea>
+        <div class="outp"></div></div></div>
+    </div>
+    <div class="chal">
+      <p class="small">Clica para carregar cada parte:</p>
+      <div data-code="nomes = [&quot;Ana&quot;, &quot;Beto&quot;, &quot;Cris&quot;]&#10;vendas = [[12, 15, 9], [8, 20, 14], [17, 11, 13]]&#10;for i in range(3):&#10;    print(nomes[i], vendas[i])">1. Mostrar a planilha</div>
+      <div data-code="nomes = [&quot;Ana&quot;, &quot;Beto&quot;, &quot;Cris&quot;]&#10;vendas = [[12, 15, 9], [8, 20, 14], [17, 11, 13]]&#10;for i in range(3):&#10;    print(nomes[i], &quot;vendeu&quot;, sum(vendas[i]))">2. Total por vendedor</div>
+      <div data-code="nomes = [&quot;Ana&quot;, &quot;Beto&quot;, &quot;Cris&quot;]&#10;vendas = [[12, 15, 9], [8, 20, 14], [17, 11, 13]]&#10;meses = [&quot;jan&quot;, &quot;fev&quot;, &quot;mar&quot;]&#10;for j in range(3):&#10;    total = 0&#10;    for i in range(3):&#10;        total = total + vendas[i][j]&#10;    print(meses[j], total)">3. Total por mês</div>
+      <div data-code="nomes = [&quot;Ana&quot;, &quot;Beto&quot;, &quot;Cris&quot;]&#10;vendas = [[12, 15, 9], [8, 20, 14], [17, 11, 13]]&#10;totais = []&#10;for linha in vendas:&#10;    totais.append(sum(linha))&#10;i = totais.index(max(totais))&#10;print(f&quot;Campeão: {nomes[i]} com {totais[i]}&quot;)">4. O campeão</div>
+      <div data-code="nomes = [&quot;Ana&quot;, &quot;Beto&quot;, &quot;Cris&quot;]&#10;vendas = [[12, 15, 9], [8, 20, 14], [17, 11, 13]]&#10;geral = 0&#10;for linha in vendas:&#10;    for x in linha:&#10;        geral = geral + x&#10;print(&quot;Total geral:&quot;, geral)">5. Total geral</div>
+    </div>
+  </div>
+  <div class="bubble lab-bub" style="right:250px;bottom:150px;opacity:0"></div>
+  <div class="algo lab-algo" data-pose="neutral" style="position:absolute;right:70px;bottom:40px;width:150px"></div>
+</section>
+
+<!-- 8 DESAFIO -->
+<section class="slide hot" id="desafio">
+  <div class="kicker">Terminou tudo? Desafio extra</div>
+  <h2 style="max-width:1150px">Planilha turbinada</h2>
+  <div class="steps" style="max-width:1100px">
+    <div class="stp" data-at="1"><div class="n">1</div><div><h3>Tabela alinhada</h3><p>Mostra a planilha com f"{x:4}" para as colunas ficarem certinhas, com o nome do mês em cima.</p></div></div>
+    <div class="stp" data-at="2"><div class="n">2</div><div><h3>Meta batida</h3><p>A meta é 40 sorvetes no trimestre. Mostra quem bateu a meta e quem não bateu.</p></div></div>
+    <div class="stp" data-at="3"><div class="n">3</div><div><h3>Jogo da velha</h3><p>Escreve a matriz 3 x 3 na mão, com " " em cada casa, coloca X e O com tab[i][j] = "X" e mostra o tabuleiro.</p></div></div>
+  </div>
+  <div class="algo" data-pose="think" data-poses="0:think,3:happy" style="position:absolute;right:110px;bottom:70px;width:200px"></div>
+</section>
+
+<!-- 9 FIM -->
+<section class="slide cover" id="fim">
+  <div class="kicker">Pra fechar</div>
+  <h2 style="font-size:60px;max-width:980px">Hoje você programou uma planilha de verdade, com linhas, colunas e totais.</h2>
+  <p class="big" style="margin-top:30px;max-width:900px">Na próxima aula tem revisão rapidinha e depois a Tarefa da semana, lá na Sala do Futuro.</p>
+  <div class="floe"></div>
+  <div class="algo" data-pose="wave"></div>
+</section>

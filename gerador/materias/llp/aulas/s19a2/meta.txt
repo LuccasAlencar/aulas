@@ -1,0 +1,2 @@
+Semana 19, aulas 2 e 3: quiz de matrizes e Planilha de Vendas
+Quiz sobre posições, linhas, colunas e somas em matrizes, seguido do miniprojeto Planilha de Vendas guiado pelo pinguim Algo: total por vendedor, total por mês, o campeão de vendas e um laboratório de Python montado parte por parte. Navega com setas como um deck de slides.

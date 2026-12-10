@@ -303,6 +303,7 @@ b{font-weight:800}
 .sitem .ans{margin-left:auto;font:700 24px Nunito;border-radius:999px;padding:4px 18px;background:var(--ice);color:var(--ink2);transition:background .3s,color .3s}
 .sitem .ans.on{background:var(--teal);color:#fff}
 .sitem .ans.on.no{background:#e4572e;color:#fff}
+.var.xlong{max-width:100%}.var.xlong .vv{font-size:15px;line-height:40px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 </style>
 </head>
 <body>
@@ -503,7 +504,7 @@ function tracer(cfg){
     lines.forEach((l,i)=>l.classList.toggle('cur',i===t.l));
     a.style.top=(TOP+t.l*(code._lh||LH)+(code._lh||LH)/2-36)+'px';setPose(a,t.p);a.style.opacity=t.hide?0:1;
     $$('.ghost',code).forEach((g,i)=>{const gl=cfg.ghosts[i];g.style.top=(TOP+(t.split?gl:t.l)*(code._lh||LH)+(code._lh||LH)/2-36)+'px';g.style.opacity=t.split?.8:0});
-    const vb=$('[data-vars]',root);if(vb){vb.innerHTML=Object.entries(t.v).map(([k,v])=>'<div class="var'+(prevVars[k]!==v?' chg':'')+(String(v).length>9?' long':'')+'"><div class="vn">'+k+'</div><div class="vv">'+v+'</div></div>').join('');prevVars=t.v}
+    const vb=$('[data-vars]',root);if(vb){vb.innerHTML=Object.entries(t.v).map(([k,v])=>'<div class="var'+(prevVars[k]!==v?' chg':'')+(String(v).length>9?' long':'')+(String(v).length>24?' xlong':'')+'" title="'+String(v).replace(/"/g,'&quot;')+'"><div class="vn">'+k+'</div><div class="vv">'+v+'</div></div>').join('');prevVars=t.v}
     $('[data-term]',root).innerHTML=t.o.map(x=>'<div><span class="pr">&gt; </span>'+esc(x)+'</div>').join('');
     const lp=$('[data-laps]',root);if(lp)lp.innerHTML=Array.from({length:t.c},(_,i)=>'<div><div class="algo" data-pose="'+(i===t.c-1&&t.p==='happy'?'happy':'neutral')+'"></div><div class="lapno">'+(i+1)+'ª</div></div>').join(''),mount(lp);
     $('[data-narr]',root).innerHTML=t.n;

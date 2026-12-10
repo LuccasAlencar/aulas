@@ -1,0 +1,151 @@
+<!-- 1 CAPA -->
+<section class="slide cover" id="capa">
+  <div class="berg" style="left:900px;bottom:0;width:420px;height:300px"></div>
+  <div class="berg" style="left:1250px;bottom:0;width:300px;height:420px;background:#c6e3ee"></div>
+  <div class="kicker">Semana 19 · Aula 1</div>
+  <h1 style="max-width:1000px">Matrizes: listas de listas</h1>
+  <p class="big">Uma lista é uma fila. E se a gente empilhar várias filas? Vira uma <b>tabela</b>, com linhas e colunas. Planilhas, boletins, tabuleiros e até fotos funcionam assim.</p>
+  <div class="floe"></div>
+  <div class="algo" data-pose="wave"></div>
+</section>
+
+<!-- 2 GANCHO -->
+<section class="slide hot" id="gancho">
+  <div class="kicker">Tabelas por todo lado</div>
+  <h2>O que essas coisas têm em comum?</h2>
+  <div class="g4" style="max-width:1400px">
+    <div class="kcard" data-at="1"><h3>Boletim</h3><p>Uma linha por matéria, uma coluna por bimestre.</p></div>
+    <div class="kcard" data-at="2"><h3>Tabela do campeonato</h3><p>Uma linha por time: pontos, vitórias, gols.</p></div>
+    <div class="kcard" data-at="3"><h3>Jogo da velha</h3><p>3 linhas e 3 colunas de X e O.</p></div>
+    <div class="kcard" data-at="4"><h3>Uma foto</h3><p>Milhões de pixels em linhas e colunas.</p></div>
+  </div>
+  <p class="big" data-at="5" style="margin-top:26px;max-width:1250px">Tudo é uma grade: linha e coluna. Em programação, uma grade se chama <b>matriz</b>.</p>
+  <div class="algo" data-pose="think" data-poses="0:think,5:happy" style="position:absolute;right:60px;bottom:30px;width:150px"></div>
+</section>
+
+<!-- 3 HISTÓRIA -->
+<section class="slide" id="historia">
+  <div class="kicker">De onde vem: 1979</div>
+  <h2>A planilha que vendeu computadores</h2>
+  <div class="tl-card" style="height:auto;grid-template-columns:560px 1fr">
+    <div class="tl-art" style="height:500px"><svg viewBox="0 0 560 500" aria-label="Um computador pessoal antigo com tela verde mostrando uma grade de planilha com colunas A, B, C e linhas numeradas">
+      <rect width="560" height="500" fill="#e6f3f8"/>
+      <rect x="70" y="40" width="420" height="330" rx="24" fill="#d9cdb4" stroke="#8a7a5a" stroke-width="4"/>
+      <rect x="105" y="72" width="350" height="250" rx="14" fill="#0b2a1a"/>
+      <g font-family="JetBrains Mono" font-size="18" fill="#59e07a">
+        <text x="150" y="100">A</text><text x="250" y="100">B</text><text x="350" y="100">C</text>
+        <text x="115" y="135">1</text><text x="115" y="170">2</text><text x="115" y="205">3</text><text x="115" y="240">4</text>
+        <text x="145" y="135">120</text><text x="245" y="135">80</text><text x="345" y="135">200</text>
+        <text x="145" y="170">90</text><text x="245" y="170">60</text><text x="345" y="170">150</text>
+        <text x="145" y="205">40</text><text x="245" y="205">30</text><text x="345" y="205">70</text>
+        <text x="145" y="240">250</text><text x="245" y="240">170</text><text x="345" y="240" font-weight="700">420</text>
+        <text x="115" y="300" font-size="15">C4: =SOMA(C1:C3)</text></g>
+      <g stroke="#2f6b45" stroke-width="1.5"><path d="M135 108h305M135 143h305M135 178h305M135 213h305M135 248h305M135 108v150M235 108v150M335 108v150"/></g>
+      <rect x="140" y="390" width="280" height="56" rx="8" fill="#d9cdb4" stroke="#8a7a5a" stroke-width="4"/>
+      <g fill="#8a7a5a"><rect x="160" y="404" width="26" height="12" rx="2"/><rect x="194" y="404" width="26" height="12" rx="2"/><rect x="228" y="404" width="26" height="12" rx="2"/><rect x="262" y="404" width="26" height="12" rx="2"/><rect x="296" y="404" width="26" height="12" rx="2"/><rect x="330" y="404" width="26" height="12" rx="2"/><rect x="364" y="404" width="40" height="12" rx="2"/><rect x="190" y="424" width="180" height="12" rx="2"/></g>
+    </svg></div>
+    <div class="tl-txt">
+      <div class="yr">VisiCalc, 1979</div><h3>Linhas, colunas e contas que se refazem sozinhas</h3>
+      <p>Em 1979, dois jovens programadores, Dan Bricklin e Bob Frankston, criaram o <b>VisiCalc</b>, a primeira planilha eletrônica, para o computador Apple II. Era uma tabela na tela: colunas com letras, linhas com números.</p>
+      <p style="margin-top:12px" data-at="1">A mágica: você mudava um número e todos os totais se recalculavam na hora. Antes disso, contadores refaziam tudo à mão, no papel! Tem gente que comprou um computador <b>só</b> para usar o VisiCalc.</p>
+      <p class="why" data-at="2">O Excel e o Google Planilhas são netos dele. E por dentro, uma planilha é exatamente o que você vai aprender hoje: uma <b>matriz</b>, uma lista de linhas, onde cada linha é uma lista de valores.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 4 FOTO É MATRIZ -->
+<section class="slide alt" id="foto">
+  <div class="kicker">Uma foto também é uma matriz</div>
+  <h2>Clica nos pixels e vê os números</h2>
+  <div class="duo2" style="grid-template-columns:600px 1fr;gap:40px;max-width:1400px;align-items:start">
+    <div class="panel"><div id="ft-grid" style="display:grid;grid-template-columns:repeat(8,62px);gap:4px;justify-content:center"></div></div>
+    <div>
+      <div class="code" id="ft-code" style="padding:16px 24px;font-size:22px;line-height:34px;white-space:pre"></div>
+      <p class="big" style="margin-top:16px;font-size:26px">Cada número é uma cor: <b>0</b> branco, <b>1</b> azul-escuro, <b>2</b> laranja, <b>3</b> verde-água. Uma foto de celular é igual, só que com milhões de números!</p>
+    </div>
+  </div>
+  <div class="algo" data-pose="happy" style="position:absolute;right:50px;bottom:20px;width:120px"></div>
+</section>
+
+<!-- 5 ANATOMIA -->
+<section class="slide" id="anatomia">
+  <div class="kicker">Anatomia de uma matriz</div>
+  <h2>Primeiro a linha, depois a coluna</h2>
+  <div class="duo2" style="grid-template-columns:1fr 1fr;gap:40px;max-width:1400px;align-items:start">
+    <div>
+      <div class="code" style="padding:18px 28px;font-size:28px;white-space:pre">notas = [[<span class="nm">7</span>, <span class="nm">8</span>, <span class="nm">6</span>],
+         [<span class="nm">5</span>, <span class="nm">9</span>, <span class="nm">10</span>]]</div>
+      <div class="sortq" style="margin-top:20px">
+        <div class="sitem"><span style="flex:1" class="mono">notas[0][1]</span><span class="ans mono" data-q="1">8</span></div>
+        <div class="sitem"><span style="flex:1" class="mono">notas[1][2]</span><span class="ans mono" data-q="2">10</span></div>
+        <div class="sitem"><span style="flex:1" class="mono">notas[1]</span><span class="ans mono" data-q="3">[5, 9, 10]</span></div>
+        <div class="sitem"><span style="flex:1" class="mono">len(notas), len(notas[0])</span><span class="ans mono" data-q="4">2 linhas, 3 colunas</span></div>
+      </div>
+    </div>
+    <table class="tt mx" style="font-size:34px;background:#fff;border-radius:18px;box-shadow:0 6px 0 rgba(13,42,68,.12)">
+      <tr><th></th><th>col 0</th><th>col 1</th><th>col 2</th></tr>
+      <tr><th>linha 0</th><td>7</td><td data-hl="1">8</td><td>6</td></tr>
+      <tr data-row="3"><th>linha 1</th><td>5</td><td>9</td><td data-hl="2">10</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- 6 TRACER TOTAL -->
+<section class="slide alt" id="total">
+  <div class="kicker">Percorrendo a matriz inteira</div>
+  <h2>for linha in m, for x in linha</h2>
+  <div class="tr-body">
+    <div class="code" data-code></div>
+    <div class="side">
+      <div class="panel"><h3>Memória</h3><div class="vars" data-vars></div></div>
+      <div class="panel" style="flex:1"><h3>Tela</h3><div class="term" data-term></div></div>
+    </div>
+  </div>
+  <div class="foot"><div class="narr" data-narr></div><div class="btns">
+    <button class="btn" data-act="back" aria-label="Passo anterior">‹</button>
+    <button class="btn main" data-act="next">Próximo passo</button>
+    <button class="btn" data-act="reset" aria-label="Recomeçar">↺</button></div></div>
+</section>
+
+<!-- 7 TRACER LINHAS -->
+<section class="slide" id="linhas">
+  <div class="kicker">Somando por linha</div>
+  <h2>A média de cada aluno</h2>
+  <div class="tr-body">
+    <div class="code" data-code></div>
+    <div class="side">
+      <div class="panel"><h3>Memória</h3><div class="vars" data-vars></div></div>
+      <div class="panel" style="flex:1"><h3>Tela</h3><div class="term" data-term></div></div>
+    </div>
+  </div>
+  <div class="foot"><div class="narr" data-narr></div><div class="btns">
+    <button class="btn" data-act="back" aria-label="Passo anterior">‹</button>
+    <button class="btn main" data-act="next">Próximo passo</button>
+    <button class="btn" data-act="reset" aria-label="Recomeçar">↺</button></div></div>
+</section>
+
+<!-- 8 TRACER COLUNAS -->
+<section class="slide alt" id="colunas">
+  <div class="kicker">Somando por coluna</div>
+  <h2>O total de vendas de cada loja</h2>
+  <div class="tr-body">
+    <div class="code" data-code></div>
+    <div class="side">
+      <div class="panel"><h3>Memória</h3><div class="vars" data-vars></div></div>
+      <div class="panel" style="flex:1"><h3>Tela</h3><div class="term" data-term></div></div>
+    </div>
+  </div>
+  <div class="foot"><div class="narr" data-narr></div><div class="btns">
+    <button class="btn" data-act="back" aria-label="Passo anterior">‹</button>
+    <button class="btn main" data-act="next">Próximo passo</button>
+    <button class="btn" data-act="reset" aria-label="Recomeçar">↺</button></div></div>
+</section>
+
+<!-- 9 FIM -->
+<section class="slide cover" id="fim">
+  <div class="kicker">Pra fechar</div>
+  <h2 style="font-size:58px;max-width:980px">Uma matriz é uma lista de linhas. m[linha][coluna], e dois fors para visitar tudo.</h2>
+  <p class="big" style="margin-top:30px;max-width:900px">Na próxima aula tem quiz de "qual elemento está em m[1][2]?" e o miniprojeto Planilha de Vendas.</p>
+  <div class="floe"></div>
+  <div class="algo" data-pose="wave"></div>
+</section>

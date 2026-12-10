@@ -377,6 +377,26 @@
     "Revisão e Tarefa",
     "Quem precisa de atenção e o tempo da Tarefa"
    ]
+  ],
+  "19": [
+   [
+    "s19a1",
+    "Aula 1",
+    "Matrizes: listas de listas",
+    "VisiCalc, a foto feita de números e somas por linha e coluna"
+   ],
+   [
+    "s19a2",
+    "Aulas 2 e 3",
+    "Miniprojeto: Planilha de Vendas",
+    "Quiz de matrizes e a planilha da sorveteria"
+   ],
+   [
+    "s19a4",
+    "Aula 4",
+    "Revisão e Tarefa",
+    "A diagonal do jogo da velha e o tempo da Tarefa"
+   ]
   ]
  }
 }

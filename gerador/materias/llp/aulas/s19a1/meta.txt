@@ -1,0 +1,2 @@
+Semana 19, aula 1: matrizes, listas de listas
+Aula interativa sobre matrizes: tabelas no boletim, no campeonato e no jogo da velha, a história do VisiCalc, a primeira planilha, uma foto do Algo feita de números para editar, linha e coluna em m[i][j], e somas da matriz inteira, por linha e por coluna, guiada pelo pinguim Algo. Navega com setas como um deck de slides.
