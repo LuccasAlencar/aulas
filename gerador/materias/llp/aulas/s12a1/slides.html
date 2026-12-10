@@ -1,0 +1,176 @@
+<!-- 1 CAPA -->
+<section class="slide cover" id="capa">
+  <div class="berg" style="left:900px;bottom:0;width:420px;height:300px"></div>
+  <div class="berg" style="left:1250px;bottom:0;width:300px;height:420px;background:#c6e3ee"></div>
+  <div class="kicker">Semana 12 · Aula 1</div>
+  <h1 style="max-width:1000px">Repetir sem cansar: o while</h1>
+  <p class="big">Bem-vindos ao 2º bimestre! Até agora o programa andava sempre para a frente. Hoje ele aprende a <b>voltar</b> e fazer de novo, quantas vezes precisar.</p>
+  <div class="floe"></div>
+  <div class="algo" data-pose="wave"></div>
+</section>
+
+<!-- 2 GANCHO -->
+<section class="slide hot" id="gancho">
+  <div class="kicker">Castigo à moda antiga</div>
+  <h2 style="max-width:1150px;font-size:54px">"Escreve 100 vezes no quadro: não vou conversar durante a aula."</h2>
+  <div class="g2" style="max-width:1200px;margin-top:10px">
+    <div class="kcard" data-at="1"><h3>Do jeito que a gente sabe hoje</h3><div class="ex">print("Não vou conversar")
+print("Não vou conversar")
+print("Não vou conversar")
+... mais 97 linhas</div></div>
+    <div class="kcard" data-at="2"><h3>Do jeito de quem programa</h3><div class="ex">i = 1
+while i &lt;= 100:
+    print("Não vou conversar")
+    i = i + 1</div></div>
+  </div>
+  <p class="big" data-at="3" style="margin-top:22px;max-width:1200px">Quatro linhas no lugar de cem. E se o castigo virar mil vezes? Muda <b>um número</b>. Isso é um <b>laço de repetição</b>.</p>
+  <div class="algo" data-pose="think" data-poses="0:confused,2:think,3:happy" style="position:absolute;right:80px;bottom:40px;width:170px"></div>
+</section>
+
+<!-- 3 HISTÓRIA -->
+<section class="slide" id="historia">
+  <div class="kicker">De onde vem: 1843</div>
+  <h2>A Ada Lovelace já queria repetir</h2>
+  <div class="tl-card" style="height:auto;grid-template-columns:560px 1fr">
+    <div class="tl-art" style="height:520px"><svg viewBox="0 0 560 520" aria-label="Cartões perfurados presos em sequência formando um laço, com uma seta indicando que voltam ao começo">
+      <rect width="560" height="520" fill="#e6f3f8"/>
+      <g stroke="#8a6a3a" stroke-width="3" fill="#efe0bd">
+        <rect x="70" y="60" width="140" height="80" rx="6"/><rect x="220" y="60" width="140" height="80" rx="6"/><rect x="370" y="60" width="140" height="80" rx="6"/>
+        <rect x="370" y="330" width="140" height="80" rx="6"/><rect x="220" y="330" width="140" height="80" rx="6"/><rect x="70" y="330" width="140" height="80" rx="6"/></g>
+      <g fill="#3b3024">
+        <circle cx="95" cy="85" r="6"/><circle cx="125" cy="110" r="6"/><circle cx="175" cy="85" r="6"/><circle cx="150" cy="118" r="6"/>
+        <circle cx="250" cy="110" r="6"/><circle cx="290" cy="85" r="6"/><circle cx="330" cy="118" r="6"/>
+        <circle cx="395" cy="85" r="6"/><circle cx="430" cy="118" r="6"/><circle cx="480" cy="92" r="6"/>
+        <circle cx="400" cy="360" r="6"/><circle cx="455" cy="385" r="6"/><circle cx="485" cy="355" r="6"/>
+        <circle cx="250" cy="385" r="6"/><circle cx="300" cy="355" r="6"/><circle cx="335" cy="390" r="6"/>
+        <circle cx="100" cy="360" r="6"/><circle cx="140" cy="388" r="6"/><circle cx="180" cy="358" r="6"/></g>
+      <g fill="none" stroke="#ff8a2a" stroke-width="8" stroke-linecap="round">
+        <path d="M510 100 C 560 160, 560 290, 510 370"/><path d="M70 370 C 10 300, 10 170, 70 100"/></g>
+      <path d="M58 118 L70 96 L86 114" fill="none" stroke="#ff8a2a" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="280" y="240" text-anchor="middle" font-family="Fredoka" font-size="34" font-weight="600" fill="#0d2a44">volta e repete</text>
+      <text x="280" y="480" text-anchor="middle" font-family="Fredoka" font-size="18" fill="#5a6f80">cartões da Máquina Analítica, em sequência</text>
+    </svg></div>
+    <div class="tl-txt">
+      <div class="yr">Ada Lovelace, 1843</div><h3>"Faz de novo" já estava nos cartões</h3>
+      <p>Lembra da Máquina Analítica do Charles Babbage? Ela nunca chegou a ficar pronta, mas a Ada Lovelace escreveu um programa inteiro para ela, usando cartões perfurados.</p>
+      <p style="margin-top:12px" data-at="1">E a Ada percebeu uma coisa genial: em vez de perfurar os mesmos cartões várias vezes, a máquina podia <b>voltar</b> para um cartão anterior e repetir o mesmo grupo de instruções. Ela chamou isso de <b>ciclo</b>.</p>
+      <p class="why" data-at="2">Hoje a gente chama de <b>laço</b>, ou loop. Todo jogo, todo app e todo vídeo que roda no seu celular tem laços repetindo coisas milhões de vezes por segundo.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 4 FLUXO -->
+<section class="slide alt" id="fluxo">
+  <div class="kicker">No fluxograma: a seta que volta</div>
+  <h2 style="margin-bottom:12px">Contando de 1 até 3</h2>
+  <div class="fl-body">
+    <div class="flow" id="lp-flow"></div>
+    <div class="fl-side">
+      <div class="panel"><h3>Tela</h3><div class="term" id="lp-term" style="min-height:150px"></div></div>
+      <div class="narr" id="lp-narr"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 ANATOMIA -->
+<section class="slide" id="anatomia">
+  <div class="kicker">Anatomia de um while</div>
+  <h2>"Enquanto for verdade, repete"</h2>
+  <div class="code" style="padding-left:40px;margin-bottom:24px;max-width:1100px"><div class="ln"><span class="no">1</span><span>i = <span class="nm">1</span></span></div><div class="ln"><span class="no">2</span><span><span class="k">while</span> i &lt;= <span class="nm">3</span>:</span></div><div class="ln"><span class="no">3</span><span>    <span class="f">print</span>(i)</span></div><div class="ln"><span class="no">4</span><span>    i = i + <span class="nm">1</span></span></div></div>
+  <div class="g3">
+    <div class="kcard" data-at="1"><h3>Uma pergunta</h3><p>Igual ao if: uma condição que dá True ou False. Mas o while pergunta <b>de novo</b> a cada volta.</p></div>
+    <div class="kcard" data-at="2"><h3>Dois-pontos e recuo</h3><p>Tudo que está recuado embaixo é o que se repete. É o "corpo" do laço.</p></div>
+    <div class="kcard" data-at="3"><h3>Algo tem que mudar</h3><p>O i = i + 1 é o que faz a condição um dia virar False. Sem ele, o laço nunca para!</p></div>
+  </div>
+</section>
+
+<!-- 6 TRACER CONTADOR -->
+<section class="slide alt" id="conta">
+  <div class="kicker">Testa você: até quanto contar?</div>
+  <h2>O Algo dá voltas no laço</h2>
+  <div class="tr-body">
+    <div class="code" data-code></div>
+    <div class="side">
+      <div class="panel"><h3>Contar até</h3><div class="slider"><input type="range" min="1" max="5" value="3" id="lim" aria-label="Contar até"><output id="lim-o">3</output></div></div>
+      <div class="panel"><h3>Memória</h3><div class="vars" data-vars></div></div>
+      <div class="panel" style="flex:1"><h3>Tela</h3><div class="term" data-term></div></div>
+    </div>
+  </div>
+  <div class="foot"><div class="narr" data-narr></div><div class="btns">
+    <button class="btn" data-act="back" aria-label="Passo anterior">‹</button>
+    <button class="btn main" data-act="next">Próximo passo</button>
+    <button class="btn" data-act="reset" aria-label="Recomeçar">↺</button></div></div>
+</section>
+
+<!-- 7 TESTE DE MESA -->
+<section class="slide hot" id="mesa">
+  <div class="kicker">No quadro, sem computador</div>
+  <h2>O teste de mesa</h2>
+  <div class="duo2" style="grid-template-columns:480px 1fr;gap:40px;max-width:1260px">
+    <div class="code" style="padding:26px 20px 26px 34px"><div class="ln"><span class="no">1</span><span>i = <span class="nm">2</span></span></div><div class="ln"><span class="no">2</span><span><span class="k">while</span> i &lt; <span class="nm">10</span>:</span></div><div class="ln"><span class="no">3</span><span>    <span class="f">print</span>(i)</span></div><div class="ln"><span class="no">4</span><span>    i = i + <span class="nm">3</span></span></div></div>
+    <table class="tt" style="font-size:28px;background:#fff;border-radius:18px;padding:10px 18px;box-shadow:0 6px 0 rgba(13,42,68,.12)">
+      <tr><th>volta</th><th>i</th><th>i &lt; 10?</th><th>tela</th></tr>
+      <tr data-at="1"><td>1ª</td><td>2</td><td>True</td><td>2</td></tr>
+      <tr data-at="2"><td>2ª</td><td>5</td><td>True</td><td>5</td></tr>
+      <tr data-at="3"><td>3ª</td><td>8</td><td>True</td><td>8</td></tr>
+      <tr data-at="4"><td>fim</td><td>11</td><td>False</td><td>para!</td></tr>
+    </table>
+  </div>
+  <p class="big" data-at="5" style="margin-top:24px;max-width:1250px">Uma linha da tabela para cada volta. Quando a pergunta dá False, o laço acaba. Foram <b>3 voltas</b>.</p>
+  <div class="algo" data-pose="think" data-poses="0:think,5:happy" style="position:absolute;right:60px;bottom:30px;width:150px"></div>
+</section>
+
+<!-- 8 SENTINELA -->
+<section class="slide alt" id="sentinela">
+  <div class="kicker">Dois jeitos de parar um laço</div>
+  <h2>Contador ou sentinela?</h2>
+  <div class="g2" style="max-width:1350px">
+    <div class="kcard" data-at="1"><h3>Com contador</h3><p>Você <b>sabe</b> quantas vezes vai repetir. "Faz 10 abdominais." Uma variável conta as voltas e para no número certo.</p><div class="ex">while i &lt;= 10:</div></div>
+    <div class="kcard" data-at="2"><h3>Com sentinela</h3><p>Você <b>não sabe</b> quantas vezes. "Passa os produtos até acabar a esteira." Repete até aparecer um valor especial, o sentinela.</p><div class="ex">while numero != 0:</div></div>
+  </div>
+  <p class="big" data-at="3" style="margin-top:24px;max-width:1250px">Sentinela é o soldado que fica de guarda. No laço, é o valor que avisa: <b>"chega, pode parar"</b>.</p>
+  <div class="algo" data-pose="think" data-poses="0:think,3:happy" style="position:absolute;right:80px;bottom:40px;width:160px"></div>
+</section>
+
+<!-- 9 TRACER SOMA ATÉ 0 -->
+<section class="slide" id="soma">
+  <div class="kicker">Sentinela em ação</div>
+  <h2>Somar até a pessoa digitar 0</h2>
+  <div class="tr-body">
+    <div class="code" data-code></div>
+    <div class="side">
+      <div class="panel"><h3>Memória</h3><div class="vars" data-vars></div></div>
+      <div class="panel" style="flex:1"><h3>Tela</h3><div class="term" data-term></div></div>
+    </div>
+  </div>
+  <div class="foot"><div class="narr" data-narr></div><div class="btns">
+    <button class="btn" data-act="back" aria-label="Passo anterior">‹</button>
+    <button class="btn main" data-act="next">Próximo passo</button>
+    <button class="btn" data-act="reset" aria-label="Recomeçar">↺</button></div></div>
+</section>
+
+<!-- 10 TRACER SENHA -->
+<section class="slide alt" id="senha">
+  <div class="kicker">Outro sentinela: a senha certa</div>
+  <h2>Só sai do laço quem acertar</h2>
+  <div class="tr-body">
+    <div class="code" data-code></div>
+    <div class="side">
+      <div class="panel"><h3>Memória</h3><div class="vars" data-vars></div></div>
+      <div class="panel" style="flex:1"><h3>Tela</h3><div class="term" data-term></div></div>
+    </div>
+  </div>
+  <div class="foot"><div class="narr" data-narr></div><div class="btns">
+    <button class="btn" data-act="back" aria-label="Passo anterior">‹</button>
+    <button class="btn main" data-act="next">Próximo passo</button>
+    <button class="btn" data-act="reset" aria-label="Recomeçar">↺</button></div></div>
+</section>
+
+<!-- 11 FIM -->
+<section class="slide cover" id="fim">
+  <div class="kicker">Pra fechar</div>
+  <h2 style="font-size:58px;max-width:980px">O while pergunta, faz, e volta para perguntar de novo. Até a resposta virar False.</h2>
+  <p class="big" style="margin-top:30px;max-width:900px">Na próxima aula tem quiz de "quantas vezes este laço roda?" e depois a gente programa contagens, somas e senhas.</p>
+  <div class="floe"></div>
+  <div class="algo" data-pose="wave"></div>
+</section>

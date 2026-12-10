@@ -511,7 +511,7 @@ addEventListener('resize',fit);fit();
 
 /* ===== tracer: o Algo anda linha a linha ===== */
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
-const hl=src=>esc(src).replace(/(f?"[^"]*")|(#.*$)|\b(for|in|if|else|elif|while|def|return|and|or|not|True|False|None)\b|\b(print|range|input|int|float|str|bool|type|round|len|abs|max|min)\b|\b(\d+(?:\.\d+)?)\b/g,(m,s,c,k,f,n)=>s?'<span class="s">'+s+'</span>':c?'<span class="c">'+c+'</span>':k?'<span class="k">'+k+'</span>':f?'<span class="f">'+f+'</span>':'<span class="nm">'+n+'</span>');
+const hl=src=>esc(src).replace(/(f?"[^"]*")|(#.*$)|\b(for|in|if|else|elif|while|def|return|and|or|not|True|False|None|break|continue|pass)\b|\b(print|range|input|int|float|str|bool|type|round|len|abs|max|min|sum|sorted|list)\b|\b(\d+(?:\.\d+)?)\b/g,(m,s,c,k,f,n)=>s?'<span class="s">'+s+'</span>':c?'<span class="c">'+c+'</span>':k?'<span class="k">'+k+'</span>':f?'<span class="f">'+f+'</span>':'<span class="nm">'+n+'</span>');
 const LH=60,TOP=30;
 function tracer(cfg){
   const root=$('#'+cfg.id),code=$('[data-code]',root);let auto=null,prevVars={};

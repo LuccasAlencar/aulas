@@ -1,0 +1,2 @@
+Semana 12, aula 1: repetir sem cansar com while
+Aula interativa sobre laços de repetição: o castigo de escrever cem vezes, os ciclos da Ada Lovelace, o fluxograma com a seta que volta, o while com contador ajustável, o teste de mesa e laços com sentinela, como somar até digitar 0 e pedir a senha até acertar, guiada pelo pinguim Algo. Navega com setas como um deck de slides.

@@ -493,7 +493,7 @@ addEventListener('resize',fit);fit();
 
 /* ===== tracer: o Algo anda linha a linha ===== */
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
-const hl=src=>esc(src).replace(/(f?"[^"]*")|(#.*$)|\b(for|in|if|else|elif|while|def|return|and|or|not|True|False|None)\b|\b(print|range|input|int|float|str|bool|type|round|len|abs|max|min)\b|\b(\d+(?:\.\d+)?)\b/g,(m,s,c,k,f,n)=>s?'<span class="s">'+s+'</span>':c?'<span class="c">'+c+'</span>':k?'<span class="k">'+k+'</span>':f?'<span class="f">'+f+'</span>':'<span class="nm">'+n+'</span>');
+const hl=src=>esc(src).replace(/(f?"[^"]*")|(#.*$)|\b(for|in|if|else|elif|while|def|return|and|or|not|True|False|None|break|continue|pass)\b|\b(print|range|input|int|float|str|bool|type|round|len|abs|max|min|sum|sorted|list)\b|\b(\d+(?:\.\d+)?)\b/g,(m,s,c,k,f,n)=>s?'<span class="s">'+s+'</span>':c?'<span class="c">'+c+'</span>':k?'<span class="k">'+k+'</span>':f?'<span class="f">'+f+'</span>':'<span class="nm">'+n+'</span>');
 const LH=60,TOP=30;
 function tracer(cfg){
   const root=$('#'+cfg.id),code=$('[data-code]',root);let auto=null,prevVars={};
@@ -612,6 +612,7 @@ function pyRepr(x,inner){switch(x.t){
  case 'range':return 'range('+x.a+', '+x.b+(x.s!==1?', '+x.s:'')+')';
  case 'type':return "<class '"+x.v+"'>";
  case 'fn':return '<built-in function '+x.name+'>';
+ case 'ufn':return '<function '+x.name+'>';
  default:return '?'}}
 const pyStr=x=>pyRepr(x,false);
 const isNum=x=>x.t==='int'||x.t==='float'||x.t==='bool';
@@ -660,7 +661,7 @@ function parseExpr(T,ln){let p=0;
      if(pk(undefined,'name')&&T[p+1]&&T[p+1].v==='='){const n=T[p].v;p+=2;kw[n]=orE()}else args.push(orE());if(!eat(',','op'))break}
     need(')');a={k:'call',f:a,args,kw};continue}
    if(eat('.','op')){const n=eat(undefined,'name');if(!n)throw PyE('SyntaxError','invalid syntax');a={k:'attr',o:a,n:n.v};continue}
-   if(eat('[','op')){let i=null,j=null,sl=false;if(!pk(':','op'))i=orE();if(eat(':','op')){sl=true;if(!pk(']','op'))j=orE()}need(']');a={k:'idx',o:a,i,j,sl};continue}
+   if(eat('[','op')){let i=null,j=null,st=null,sl=false;if(!pk(':','op'))i=orE();if(eat(':','op')){sl=true;if(!pk(']','op')&&!pk(':','op'))j=orE();if(eat(':','op')&&!pk(']','op'))st=orE()}need(']');a={k:'idx',o:a,i,j,st,sl};continue}
    break}
   return a}
  function atom(){if(p>=T.length)throw PyE('SyntaxError','invalid syntax');const t=T[p++];
@@ -726,13 +727,16 @@ function parseProg(src){const raw=src.replace(/\r/g,'').split('\n');const L=[];
   if(/^(elif\b|else\b)/.test(s))throw PyE('SyntaxError','invalid syntax');
   if(/^while\b/.test(s))return{k:'while',ln,c:head(l,'while'),b:sub(l)};
   if(/^for\b/.test(s)){const m=/^for\s+([A-Za-z_]\w*)\s+in\s+(.+):$/.exec(s);if(!m)throw PyE('SyntaxError',s.endsWith(':')?'invalid syntax':"expected ':'");return{k:'for',ln,v:m[1],it:parseExpr(tokLine(m[2],ln),ln),b:sub(l)}}
+  if(/^def\b/.test(s)){const m=/^def\s+([A-Za-z_À-ÿ][\wÀ-ÿ]*)\s*\(([^)]*)\)\s*:$/.exec(s);if(!m)throw PyE('SyntaxError',s.endsWith(':')?'invalid syntax':"expected ':'");const ps=m[2].split(',').map(x=>x.trim()).filter(Boolean);return{k:'def',ln,n:m[1],ps,b:sub(l)}}
+  if(/^return\b/.test(s)){const r=s.slice(6).trim();return{k:'ret',ln,e:r?parseExpr(tokLine(r,ln),ln):null}}
   if(s==='pass')return{k:'pass',ln};if(s==='break')return{k:'break',ln};if(s==='continue')return{k:'continue',ln};
   const T=tokLine(s,ln);
   if(T.length>=2&&T[0].k==='name'&&T[1].k==='op'&&['=','+=','-=','*=','/=','//=','%=','**='].includes(T[1].v)){
    if(T.length===2)throw PyE('SyntaxError','invalid syntax');return{k:'set',ln,n:T[0].v,op:T[1].v,e:parseExpr(T.slice(2),ln)}}
+  {let d2=0;const ai=T.findIndex(t=>{if('([{'.includes(t.v)&&t.k==='op')d2++;if(')]}'.includes(t.v)&&t.k==='op')d2--;return d2===0&&t.k==='op'&&['=','+=','-=','*=','/=','//=','%=','**='].includes(t.v)});
+   if(ai>1&&T[ai-1].v===']'){let lx=null;try{lx=parseExpr(T.slice(0,ai),ln)}catch(e){}if(lx&&lx.k==='idx'&&!lx.sl){if(ai===T.length-1)throw PyE('SyntaxError','invalid syntax');return{k:'setidx',ln,o:lx.o,i:lx.i,op:T[ai].v,e:parseExpr(T.slice(ai+1),ln)}}}}
   let dep=0;const eq=T.findIndex(t=>{if('([{'.includes(t.v)&&t.k==='op')dep++;if(')]}'.includes(t.v)&&t.k==='op')dep--;return t.v==='='&&dep===0});
-  if(eq>0){const lhs=T.slice(0,eq);if(lhs.length===4&&lhs[0].k==='name'&&lhs[1].v==='['&&lhs[3].v===']')return{k:'setidx',ln,n:lhs[0].v,i:parseExpr([lhs[2]],ln),e:parseExpr(T.slice(eq+1),ln)};
-   if(lhs.length===1&&lhs[0].k==='kw')throw PyE('SyntaxError','cannot assign to '+lhs[0].v);
+  if(eq>0){const lhs=T.slice(0,eq);   if(lhs.length===1&&lhs[0].k==='kw')throw PyE('SyntaxError','cannot assign to '+lhs[0].v);
    if(lhs[0].k==='num'||lhs[0].k==='str')throw PyE('SyntaxError','cannot assign to literal here. Maybe you meant \'==\' instead of \'=\'?');
    throw PyE('SyntaxError','cannot assign to expression here. Maybe you meant \'==\' instead of \'=\'?')}
   if(T.length===2&&T[0].k==='name'&&T[1].k==='name')throw PyE('SyntaxError','invalid syntax');
@@ -743,9 +747,9 @@ function parseProg(src){const raw=src.replace(/\r/g,'').split('\n');const L=[];
 /* ---------- execução ---------- */
 const BRK={},CNT={};
 function pyRun(src,o={}){
- const inputs=(o.inputs||[]).slice(),vars={},outArr=[''];let steps=0,need=null,inUsed=0;
+ const inputs=(o.inputs||[]).slice(),G={},outArr=[''];let vars=G,depth=0;let steps=0,need=null,inUsed=0;
  const write=s=>{const parts=s.split('\n');outArr[outArr.length-1]+=parts[0];for(let i=1;i<parts.length;i++)outArr.push(parts[i])};
- const snap=()=>{const v={};for(const k in vars)v[k]=vars[k];return v};
+ const snap=()=>{const v={};for(const k in G)if(G[k].t!=='ufn')v[k]=G[k];if(vars!==G)for(const k in vars)v[k]=vars[k];return v};
  let curLn=0;const tick=ln=>{curLn=ln;if(++steps>20000)throw Object.assign(PyE('TimeoutError','o programa rodou demais (laço infinito?)'),{ln});o.onLine&&o.onLine(ln,snap(),outArr.slice())};
  const typeName=x=>x.t;
  function binop(op,a,b){
@@ -804,10 +808,27 @@ function pyRun(src,o={}){
  const SM={upper:s=>PV.str(s.toUpperCase()),lower:s=>PV.str(s.toLowerCase()),strip:s=>PV.str(s.trim()),title:s=>PV.str(s.toLowerCase().replace(/(^|[^\wÀ-ÿ])([\wÀ-ÿ])/g,(m,a,b)=>a+b.toUpperCase())),
   capitalize:s=>PV.str(s.charAt(0).toUpperCase()+s.slice(1).toLowerCase()),isdigit:s=>PV.bool(/^\d+$/.test(s)),isalpha:s=>PV.bool(/^[A-Za-zÀ-ÿ]+$/.test(s)),
   replace:(s,a)=>PV.str(s.split(pyStr(a[0])).join(pyStr(a[1]))),count:(s,a)=>PV.int(s.split(pyStr(a[0])).length-1),startswith:(s,a)=>PV.bool(s.startsWith(pyStr(a[0]))),endswith:(s,a)=>PV.bool(s.endsWith(pyStr(a[0]))),
+  join:(s,a)=>PV.str(iter(a[0]).map(x=>{if(x.t!=='str')throw PyE('TypeError','sequence item 0: expected str instance, '+x.t+' found');return x.v}).join(s)),
   split:(s,a)=>PV.list((a[0]?s.split(pyStr(a[0])):s.trim().split(/\s+/).filter(Boolean)).map(PV.str))};
+ const srt=(xs,rev)=>{const r=xs.slice().sort((a,b)=>cmp('<',a,b)?-1:cmp('<',b,a)?1:0);if(rev)r.reverse();return r};
+ const LM={append:(v,a)=>{v.push(a[0]);return PV.none},
+  pop:(v,a)=>{if(!v.length)throw PyE('IndexError','pop from empty list');let i=a.length?numV(a[0]):v.length-1;if(i<0)i+=v.length;if(i<0||i>=v.length)throw PyE('IndexError','pop index out of range');return v.splice(i,1)[0]},
+  insert:(v,a)=>{let i=numV(a[0]);if(i<0)i=Math.max(0,i+v.length);v.splice(Math.min(i,v.length),0,a[1]);return PV.none},
+  remove:(v,a)=>{const i=v.findIndex(x=>eq(x,a[0]));if(i<0)throw PyE('ValueError','list.remove(x): x not in list');v.splice(i,1);return PV.none},
+  index:(v,a)=>{const i=v.findIndex(x=>eq(x,a[0]));if(i<0)throw PyE('ValueError',pyRepr(a[0],true)+' is not in list');return PV.int(i)},
+  count:(v,a)=>PV.int(v.filter(x=>eq(x,a[0])).length),
+  sort:(v,a,kw)=>{const r=srt(v,kw&&kw.reverse&&truthy(kw.reverse));v.splice(0,v.length,...r);return PV.none},
+  reverse:v=>{v.reverse();return PV.none}};
+ B.sorted=(a,kw)=>PV.list(srt(iter(a[0]),kw&&kw.reverse&&truthy(kw.reverse)));
+ const RET={};
+ function callU(f,a){if(a.length!==f.ps.length)throw PyE('TypeError',f.name+'() takes '+f.ps.length+' positional argument'+(f.ps.length===1?'':'s')+' but '+a.length+(a.length===1?' was':' were')+' given');
+  if(++depth>150)throw PyE('RecursionError','maximum recursion depth exceeded');
+  const saved=vars;vars={};f.ps.forEach((n,i)=>vars[n]=a[i]);let r=PV.none;
+  try{exec(f.b)}catch(x){if(x===RET)r=RET.v;else{vars=saved;depth--;throw x}}
+  vars=saved;depth--;return r}
  function ev(e){switch(e.k){
   case 'lit':return e.v;
-  case 'name':if(e.n in vars)return vars[e.n];if(B[e.n])return{t:'fn',name:e.n};throw PyE('NameError',"name '"+e.n+"' is not defined");
+  case 'name':if(e.n in vars)return vars[e.n];if(vars!==G&&e.n in G)return G[e.n];if(B[e.n])return{t:'fn',name:e.n};throw PyE('NameError',"name '"+e.n+"' is not defined");
   case 'fstr':return PV.str(e.parts.map(p=>typeof p==='string'?p:fmtSpec(ev(p.e),p.spec)).join(''));
   case 'list':return PV.list(e.xs.map(ev));
   case 'un':{const a=ev(e.a);if(!isNum(a))throw PyE('TypeError',"bad operand type for unary "+e.op+": '"+a.t+"'");return e.op==='-'?(a.t==='float'?PV.float(-a.v):PV.int(-numV(a))):a}
@@ -817,13 +838,13 @@ function pyRun(src,o={}){
   case 'or':{const a=ev(e.a);return truthy(a)?a:ev(e.b)}
   case 'cmp':{let a=ev(e.xs[0]);for(let i=0;i<e.ops.length;i++){const b=ev(e.xs[i+1]);if(!cmp(e.ops[i],a,b))return PV.bool(false);a=b}return PV.bool(true)}
   case 'idx':{const o=ev(e.o);if(o.t!=='str'&&o.t!=='list')throw PyE('TypeError',"'"+o.t+"' object is not subscriptable");const arr=o.t==='str'?[...o.v]:o.v;
-   if(e.sl){const n=arr.length;let i=e.i?numV(ev(e.i)):0,j=e.j?numV(ev(e.j)):n;if(i<0)i+=n;if(j<0)j+=n;const r=arr.slice(Math.max(0,i),Math.max(0,j));return o.t==='str'?PV.str(r.join('')):PV.list(r)}
+   if(e.sl){const n=arr.length;const st=e.st?numV(ev(e.st)):1;if(st===0)throw PyE('ValueError','slice step cannot be zero');if(st!==1){let i=e.i?numV(ev(e.i)):(st>0?0:n-1),j=e.j?numV(ev(e.j)):(st>0?n:-n-1);if(e.i&&i<0)i+=n;if(e.j&&j<0)j+=n;const r=[];for(let k=i;st>0?k<Math.min(j,n):k>Math.max(j,-1);k+=st)if(k>=0&&k<n)r.push(arr[k]);return o.t==='str'?PV.str(r.join('')):PV.list(r)}let i=e.i?numV(ev(e.i)):0,j=e.j?numV(ev(e.j)):n;if(i<0)i+=n;if(j<0)j+=n;const r=arr.slice(Math.max(0,i),Math.max(0,j));return o.t==='str'?PV.str(r.join('')):PV.list(r)}
    const iv=ev(e.i);if(iv.t!=='int')throw PyE('TypeError',(o.t==='str'?'string':'list')+' indices must be integers, not '+iv.t);let i=iv.v;if(i<0)i+=arr.length;
    if(i<0||i>=arr.length)throw PyE('IndexError',(o.t==='str'?'string':'list')+' index out of range');return o.t==='str'?PV.str(arr[i]):arr[i]}
-  case 'attr':{const o=ev(e.o);if(o.t==='str'&&SM[e.n])return{t:'meth',f:a=>SM[e.n](o.v,a)};if(o.t==='list'&&e.n==='append')return{t:'meth',f:a=>{o.v.push(a[0]);return PV.none}};
+  case 'attr':{const o=ev(e.o);if(o.t==='str'&&SM[e.n])return{t:'meth',f:a=>SM[e.n](o.v,a)};if(o.t==='list'&&LM[e.n])return{t:'meth',f:a=>LM[e.n](o.v,a)};
    throw PyE('AttributeError',"'"+o.t+"' object has no attribute '"+e.n+"'")}
   case 'call':{const f=ev(e.f);const a=e.args.map(ev),kw={};for(const k in e.kw)kw[k]=ev(e.kw[k]);
-   if(f.t==='meth')return f.f(a);if(f.t==='fn')return B[f.name](a,kw);if(f.t==='type')return B[f.v]?B[f.v](a,kw):PV.none;
+   if(f.t==='meth')return f.f(a,kw);if(f.t==='ufn')return callU(f,a);if(f.t==='fn')return B[f.name](a,kw);if(f.t==='type')return B[f.v]?B[f.v](a,kw):PV.none;
    throw PyE('TypeError',"'"+f.t+"' object is not callable")}
  }}
  function exec(b){for(const s of b)run1(s)}
@@ -831,7 +852,9 @@ function pyRun(src,o={}){
   switch(s.k){
    case 'expr':tick(s.ln);ev(s.e);break;
    case 'set':{tick(s.ln);let v=ev(s.e);if(s.op!=='='){if(!(s.n in vars))throw PyE('NameError',"name '"+s.n+"' is not defined");v=binop(s.op.slice(0,-1),vars[s.n],v)}vars[s.n]=v;break}
-   case 'setidx':{tick(s.ln);const o=vars[s.n];if(!o)throw PyE('NameError',"name '"+s.n+"' is not defined");const i=ev(s.i),v=ev(s.e);if(o.t!=='list')throw PyE('TypeError',"'"+o.t+"' object does not support item assignment");let k=i.v;if(k<0)k+=o.v.length;if(k<0||k>=o.v.length)throw PyE('IndexError','list assignment index out of range');o.v[k]=v;break}
+   case 'setidx':{tick(s.ln);const o=ev(s.o),i=ev(s.i);let v=ev(s.e);if(o.t!=='list')throw PyE('TypeError',"'"+o.t+"' object does not support item assignment");if(i.t!=='int')throw PyE('TypeError','list indices must be integers, not '+i.t);let k=i.v;if(k<0)k+=o.v.length;if(k<0||k>=o.v.length)throw PyE('IndexError','list assignment index out of range');if(s.op!=='=')v=binop(s.op.slice(0,-1),o.v[k],v);o.v[k]=v;break}
+   case 'def':tick(s.ln);vars[s.n]={t:'ufn',name:s.n,ps:s.ps,b:s.b};break;
+   case 'ret':{tick(s.ln);if(vars===G)throw PyE('SyntaxError',"'return' outside function");RET.v=s.e?ev(s.e):PV.none;throw RET}
    case 'pass':tick(s.ln);break;
    case 'break':tick(s.ln);throw BRK;
    case 'continue':tick(s.ln);throw CNT;

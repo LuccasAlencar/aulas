@@ -1,0 +1,2 @@
+Semana 12, aulas 2 e 3: quiz e laços com while
+Quiz de quantas vezes cada laço roda, seguido de prática guiada pelo pinguim Algo: contar até N, o cofrinho com contador e sentinela e um laboratório de Python com contagem regressiva, soma até 0, senha e tabuada. Navega com setas como um deck de slides.

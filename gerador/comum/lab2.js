@@ -8,11 +8,14 @@ const HINT2={
  TypeError:'Aí você misturou tipos: texto com número não combina. Talvez falte um int(), um float() ou um str().',
  ValueError:'O Python não conseguiu transformar esse texto em número. Se tiver vírgula, troca por ponto: 1.75 em vez de 1,75.',
  ZeroDivisionError:'Dividir por zero? Nem o Python consegue essa!',
- TimeoutError:'O programa não parava mais! Será que é um laço infinito?'};
+ TimeoutError:'O programa não parava mais! É um laço infinito: confere se a variável da condição muda dentro do laço.',
+ IndexError:'Essa posição não existe na lista! Lembra: o índice começa em 0 e o último é len(lista) - 1.',
+ AttributeError:'Esse tipo não tem esse método. Confere o nome depois do ponto.',
+ RecursionError:'A função chamou ela mesma sem parar!'};
 function setupLabs(){$$('[data-lab]').forEach(nb=>{
  const sec=nb.closest('.slide'),ta=$('.lab-area',nb),out=$('.outp',nb),bub=$('.lab-bub',sec),al=$('.lab-algo',sec);let ins=[];
  const say=(t,p)=>{if(bub){bub.textContent=t;bub.style.opacity=t?1:0}if(al)setPose(al,p)};
- function show(r){out.innerHTML='';const lines=r.out.slice();if(!r.need&&lines.length>1&&lines[lines.length-1]==='')lines.pop();
+ function show(r){out.innerHTML='';const lines=r.out.slice();if(!r.need&&lines.length>1&&lines[lines.length-1]==='')lines.pop();if(lines.length>300){const n=lines.length-60;lines.splice(30,n,'... ('+n+' linhas escondidas) ...')}
   lines.forEach((x,i)=>{const d=document.createElement('div');d.textContent=x;
    if(i===lines.length-1&&r.need){const f=document.createElement('input');f.className='lab-in';f.setAttribute('aria-label','Digite a resposta e aperte Enter');f.spellcheck=false;
     f.onkeydown=e=>{e.stopPropagation();if(e.key==='Enter'){e.preventDefault();ins.push(f.value);go(false)}};d.appendChild(f);setTimeout(()=>f.focus({preventScroll:true}),30)}

@@ -237,6 +237,26 @@
     "Avaliação do 1º bimestre",
     "Combinados, dicas e cronômetro da prova"
    ]
+  ],
+  "12": [
+   [
+    "s12a1",
+    "Aula 1",
+    "Repetir sem cansar: o while",
+    "Ada Lovelace, a seta que volta, contador e sentinela"
+   ],
+   [
+    "s12a2",
+    "Aulas 2 e 3",
+    "Quantas voltas dá o laço?",
+    "Quiz de voltas, contagens, cofrinho e senha"
+   ],
+   [
+    "s12a4",
+    "Aula 4",
+    "Revisão e Tarefa",
+    "O treino de natação do Algo e o tempo da Tarefa"
+   ]
   ]
  }
 }
