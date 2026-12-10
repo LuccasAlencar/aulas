@@ -1,0 +1,2 @@
+Semana 28, aulas 2 e 3: disputa das fatias
+Disputa em times sobre fatiamento e f-strings e prática com palíndromos, datas, e-mails e logs, com passo a passo e laboratório guiados pelo pinguim Algo. Navega com setas como um deck de slides.

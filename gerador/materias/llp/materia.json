@@ -551,6 +551,26 @@
     "Revisão e Tarefa",
     "O nome de usuário e o tempo da Tarefa"
    ]
+  ],
+  "28": [
+   [
+    "s28a1",
+    "Aula 1",
+    "Fatiando textos",
+    "Arquivos de log, o fatiador interativo e f-strings alinhadas"
+   ],
+   [
+    "s28a2",
+    "Aulas 2 e 3",
+    "Disputa das fatias",
+    "Disputa em times, palíndromos, datas, e-mails e logs"
+   ],
+   [
+    "s28a4",
+    "Aula 4",
+    "Revisão e Tarefa",
+    "A compra no log e o tempo da Tarefa"
+   ]
   ]
  }
 }

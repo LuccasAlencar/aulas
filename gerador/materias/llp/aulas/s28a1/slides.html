@@ -1,0 +1,131 @@
+<!-- 1 CAPA -->
+<section class="slide cover" id="capa">
+  <div class="berg" style="left:900px;bottom:0;width:420px;height:300px"></div>
+  <div class="berg" style="left:1250px;bottom:0;width:300px;height:420px;background:#c6e3ee"></div>
+  <div class="kicker">Semana 28 · Aula 1</div>
+  <h1 style="max-width:1000px">Fatiando textos</h1>
+  <p class="big">Pegar só o dia de uma data, só o usuário de um e-mail, só a hora de um registro. Com o fatiamento você corta qualquer texto no pedacinho que quiser, e com as f-strings monta tudo de volta bem bonito.</p>
+  <div class="floe"></div>
+  <div class="algo" data-pose="wave"></div>
+</section>
+
+<!-- 2 MUNDO REAL -->
+<section class="slide" id="mundo">
+  <div class="kicker">No mundo real</div>
+  <h2>O diário secreto de todo sistema</h2>
+  <div class="tl-card" style="height:auto;grid-template-columns:560px 1fr">
+    <div class="tl-art" style="height:500px"><svg viewBox="0 0 560 500" aria-label="Uma tela escura com linhas de registro, cada uma com data, hora e um evento colorido como LOGIN, COMPRA e ERRO">
+      <rect width="560" height="500" fill="#e6f3f8"/>
+      <rect x="40" y="60" width="480" height="380" rx="20" fill="#0d2a44"/>
+      <circle cx="70" cy="88" r="8" fill="#ff5f57"/><circle cx="96" cy="88" r="8" fill="#ffc94a"/><circle cx="122" cy="88" r="8" fill="#17a398"/>
+      <g font-family="JetBrains Mono" font-size="17">
+        <text x="62" y="140" fill="#8fb3c9">2027-08-30 14:02</text><text x="250" y="140" fill="#7fe0c8">LOGIN</text><text x="330" y="140" fill="#fff">ana</text>
+        <text x="62" y="180" fill="#8fb3c9">2027-08-30 14:05</text><text x="250" y="180" fill="#ffc94a">COMPRA</text><text x="340" y="180" fill="#fff">ana 12.50</text>
+        <text x="62" y="220" fill="#8fb3c9">2027-08-30 14:07</text><text x="250" y="220" fill="#7fe0c8">LOGIN</text><text x="330" y="220" fill="#fff">beto</text>
+        <text x="62" y="260" fill="#8fb3c9">2027-08-30 14:09</text><text x="250" y="260" fill="#ff8a8a">ERRO</text><text x="315" y="260" fill="#fff">pagamento</text>
+        <text x="62" y="300" fill="#8fb3c9">2027-08-30 14:12</text><text x="250" y="300" fill="#7fe0c8">LOGOUT</text><text x="340" y="300" fill="#fff">ana</text>
+        <text x="62" y="340" fill="#8fb3c9">2027-08-30 14:15</text><text x="250" y="340" fill="#ffc94a">COMPRA</text><text x="340" y="340" fill="#fff">beto 8.00</text>
+        <text x="62" y="390" fill="#7fe0c8">_</text></g>
+    </svg></div>
+    <div class="tl-txt">
+      <div class="yr">Os arquivos de log</div><h3>Tudo fica anotado, linha por linha</h3>
+      <p>Toda vez que você entra num jogo, compra algo ou dá erro num aplicativo, o sistema escreve uma linha num arquivo chamado <b>log</b>: a data, a hora e o que aconteceu. É como um diário que o programa escreve sozinho, sem parar, o dia inteiro.</p>
+      <p style="margin-top:12px" data-at="1">Quando um aplicativo cai às 3 da manhã, os engenheiros não adivinham: eles abrem o log e procuram a linha do ERRO. Num serviço grande, são <b>bilhões de linhas por dia</b>. Ninguém lê isso no olho: são programas que cortam cada linha em pedaços e contam.</p>
+      <p class="why" data-at="2">E como cortar um texto em pedaços? Com o <b>fatiamento</b>: linha[:10] pega a data, linha[11:16] pega a hora. É o que você vai aprender hoje.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 3 FATIADOR -->
+<section class="slide alt" id="fatiador">
+  <div class="kicker">O fatiador do Algo</div>
+  <h2>Mexe nos controles e vê a fatia</h2>
+  <div id="ft-letras" style="display:flex;gap:8px;margin-top:10px"></div>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:1300px;margin-top:26px">
+    <label style="font:700 26px Nunito">início: <b id="ft-a-v"></b><input type="range" id="ft-a" min="-9" max="9" value="2" style="width:100%"></label>
+    <label style="font:700 26px Nunito">fim: <b id="ft-b-v"></b><input type="range" id="ft-b" min="-9" max="9" value="6" style="width:100%"></label>
+    <label style="font:700 26px Nunito">passo: <b id="ft-c-v"></b><input type="range" id="ft-c" min="-3" max="3" value="1" style="width:100%"></label>
+  </div>
+  <div style="display:flex;gap:12px;margin-top:18px;flex-wrap:wrap">
+    <button class="btn" data-ft="2,6,1">[2:6]</button><button class="btn" data-ft=",3,1">[:3]</button><button class="btn" data-ft="5,,1">[5:]</button><button class="btn" data-ft="-3,,1">[-3:]</button><button class="btn" data-ft=",,2">[::2]</button><button class="btn" data-ft=",,-1">[::-1]</button>
+  </div>
+  <div class="code" id="ft-code" style="margin-top:20px;padding:16px 26px;font-size:34px;max-width:1000px"></div>
+</section>
+
+<!-- 4 REGRAS -->
+<section class="slide" id="regras">
+  <div class="kicker">As regras da fatia</div>
+  <h2>texto[início:fim:passo]</h2>
+  <div class="sortq" style="max-width:1300px">
+    <div class="sitem"><span style="flex:1" class="mono">"programar"[2:6]</span><span class="ans mono" data-r="1">"ogra": o fim não entra!</span></div>
+    <div class="sitem"><span style="flex:1" class="mono">"programar"[:3]</span><span class="ans mono" data-r="2">"pro": sem início, começa do 0</span></div>
+    <div class="sitem"><span style="flex:1" class="mono">"programar"[5:]</span><span class="ans mono" data-r="3">"amar": sem fim, vai até o final</span></div>
+    <div class="sitem"><span style="flex:1" class="mono">"programar"[-3:]</span><span class="ans mono" data-r="4">"mar": negativo conta do fim</span></div>
+    <div class="sitem"><span style="flex:1" class="mono">"programar"[::-1]</span><span class="ans mono" data-r="5">"ramargorp": passo -1 inverte</span></div>
+  </div>
+  <div class="algo" data-pose="think" data-poses="0:think,5:happy" style="position:absolute;right:40px;bottom:20px;width:110px"></div>
+</section>
+
+<!-- 5 F-STRINGS -->
+<section class="slide hot" id="fstrings">
+  <div class="kicker">f-strings caprichadas</div>
+  <h2>Montando o texto de volta, bem alinhado</h2>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:30px;max-width:1420px">
+    <div class="kcard"><div class="code" style="padding:14px 20px;font-size:24px;line-height:38px;white-space:pre">for nome, nota in [["Ana", 9.5],
+                   ["Beto", 7],
+                   ["Cristina", 10]]:
+    print(f"{nome:<10}{nota:>6.1f}")</div></div>
+    <div class="kcard" data-at="1"><div class="code" style="padding:14px 20px;font-size:26px;line-height:40px;white-space:pre;background:#0d2a44;color:#fff">Ana          9.5
+Beto         7.0
+Cristina    10.0</div></div>
+  </div>
+  <div class="g4" style="max-width:1420px;margin-top:20px">
+    <div class="kcard" data-at="2"><h3>:&lt;10</h3><p>Ocupa 10 espaços, encostado à esquerda.</p></div>
+    <div class="kcard" data-at="3"><h3>:&gt;6</h3><p>Ocupa 6 espaços, encostado à direita.</p></div>
+    <div class="kcard" data-at="4"><h3>:^10</h3><p>Centralizado em 10 espaços.</p></div>
+    <div class="kcard" data-at="5"><h3>:.1f</h3><p>Número com uma casa depois do ponto.</p></div>
+  </div>
+</section>
+
+<!-- 6 TRACER LOG -->
+<section class="slide alt" id="tlog">
+  <div class="kicker">Desmontando uma linha de log</div>
+  <h2>Cada pedaço na sua caixinha</h2>
+  <div class="tr-body">
+    <div class="code" data-code></div>
+    <div class="side">
+      <div class="panel"><h3>Memória</h3><div class="vars" data-vars></div></div>
+      <div class="panel" style="flex:1"><h3>Tela</h3><div class="term" data-term></div></div>
+    </div>
+  </div>
+  <div class="foot"><div class="narr" data-narr></div><div class="btns">
+    <button class="btn" data-act="back" aria-label="Passo anterior">‹</button>
+    <button class="btn main" data-act="next">Próximo passo</button>
+    <button class="btn" data-act="reset" aria-label="Recomeçar">↺</button></div></div>
+</section>
+
+<!-- 7 TRACER EMAIL -->
+<section class="slide" id="temail">
+  <div class="kicker">find + fatia: a dupla perfeita</div>
+  <h2>Quebrando um e-mail no @</h2>
+  <div class="tr-body">
+    <div class="code" data-code></div>
+    <div class="side">
+      <div class="panel"><h3>Memória</h3><div class="vars" data-vars></div></div>
+      <div class="panel" style="flex:1"><h3>Tela</h3><div class="term" data-term></div></div>
+    </div>
+  </div>
+  <div class="foot"><div class="narr" data-narr></div><div class="btns">
+    <button class="btn" data-act="back" aria-label="Passo anterior">‹</button>
+    <button class="btn main" data-act="next">Próximo passo</button>
+    <button class="btn" data-act="reset" aria-label="Recomeçar">↺</button></div></div>
+</section>
+
+<!-- 8 FIM -->
+<section class="slide cover" id="fim">
+  <div class="kicker">Pra fechar</div>
+  <h2 style="font-size:58px;max-width:1000px">Fatia corta, f-string monta. Juntas, leem qualquer log do mundo.</h2>
+  <p class="big" style="margin-top:30px;max-width:900px">Na próxima aula tem a disputa "qual o resultado de "programar"[2:6]?" e a gente vai desmontar datas, e-mails e logs inteiros.</p>
+  <div class="floe"></div>
+  <div class="algo" data-pose="wave"></div>
+</section>

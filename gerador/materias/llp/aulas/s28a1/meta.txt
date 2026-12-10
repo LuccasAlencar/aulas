@@ -1,0 +1,2 @@
+Semana 28, aula 1: fatiamento e f-strings
+Os arquivos de log que todo sistema escreve, um fatiador interativo de textos, as regras de [início:fim:passo], f-strings alinhadas e passo a passo desmontando logs e e-mails, com o pinguim Algo. Navega com setas como um deck de slides.

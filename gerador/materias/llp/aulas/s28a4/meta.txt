@@ -1,0 +1,2 @@
+Semana 28, aula 4: revisão e Tarefa
+Revisão rápida de fatiamento e f-strings, um passo a passo lendo uma compra no log e o cronômetro para a Tarefa da semana, com o pinguim Algo. Navega com setas como um deck de slides.
