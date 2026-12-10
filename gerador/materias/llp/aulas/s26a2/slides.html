@@ -1,0 +1,120 @@
+<!-- CAPA -->
+<section class="slide cover" id="capa">
+  <div class="berg" style="left:900px;bottom:0;width:420px;height:300px"></div>
+  <div class="berg" style="left:1250px;bottom:0;width:300px;height:420px;background:#c6e3ee"></div>
+  <div class="kicker">Semana 26 · Aulas 2 e 3</div>
+  <h1 style="max-width:1000px">Caçada aos bugs plantados</h1>
+  <p class="big">Primeiro um quiz: esse teste passa ou falha? Onde está o bug? Depois o Algo escondeu bugs de propósito em vários programas, e a turma vai caçar todos. No fim, um mini-kata: uma calculadora com testes.</p>
+  <div class="floe"></div>
+  <div class="algo" data-pose="wave"></div>
+</section>
+
+<!-- REGRAS -->
+<section class="slide hot" id="regras">
+  <div class="kicker">Como funciona o quiz</div>
+  <h2>Pensa como o Python</h2>
+  <div class="steps">
+    <div class="stp" data-at="1"><div class="n">1</div><div><h3>Faz a conta de verdade</h3><p>Não confia no nome da função: calcula o que o código faz, linha por linha.</p></div></div>
+    <div class="stp" data-at="2"><div class="n">2</div><div><h3>assert só reclama quando é falso</h3><p>Se a comparação der True, nada acontece. Se der False, AssertionError.</p></div></div>
+    <div class="stp" data-at="3"><div class="n">3</div><div><h3>Resposta com os dedos, no "já!"</h3><p>30 segundos por pergunta.</p></div></div>
+  </div>
+  <div class="algo" data-pose="think" data-poses="0:think,3:happy" style="position:absolute;right:110px;bottom:70px;width:210px"></div>
+</section>
+
+<!-- QUIZ -->
+<section class="slide" id="quiz26"></section>
+
+<!-- PRÁTICA -->
+<section class="slide alt" id="pratica">
+  <div class="kicker">Agora é hora da prática</div>
+  <h2 style="max-width:1150px">Caçada aos bugs e o kata da calculadora</h2>
+  <div class="steps" style="max-width:1250px">
+    <div class="stp" data-at="1"><div class="n">1</div><div><h3>Roda e lê o erro</h3><p>Cada código da lista tem um bug escondido. Às vezes dá erro vermelho, às vezes só o resultado sai errado.</p></div></div>
+    <div class="stp" data-at="2"><div class="n">2</div><div><h3>Usa o kit</h3><p>Mensagem de erro, print de depuração, teste de mesa ou explicar para o colega. Achou? Conserta e roda de novo.</p></div></div>
+    <div class="stp" data-at="3"><div class="n">3</div><div><h3>Kata: testa antes de confiar</h3><p>Kata é um treino que se repete até ficar natural. Escreve a calculadora e os asserts. Só vale quando todos passam!</p></div></div>
+  </div>
+  <div class="algo" data-pose="think" data-poses="0:think,3:happy" style="position:absolute;right:60px;bottom:30px;width:150px"></div>
+</section>
+
+<section class="slide" id="tmaior">
+  <div class="kicker">Bug resolvido 1</div>
+  <h2>Qual o maior de [-5, -2]?</h2>
+  <div class="tr-body">
+    <div class="code" data-code></div>
+    <div class="side">
+      <div class="panel"><h3>Memória</h3><div class="vars" data-vars></div></div>
+      <div class="panel" style="flex:1"><h3>Tela</h3><div class="term" data-term></div></div>
+    </div>
+  </div>
+  <div class="foot"><div class="narr" data-narr></div><div class="btns">
+    <button class="btn" data-act="back" aria-label="Passo anterior">‹</button>
+    <button class="btn main" data-act="next">Próximo passo</button>
+    <button class="btn" data-act="reset" aria-label="Recomeçar">↺</button></div></div>
+</section>
+
+<section class="slide alt" id="tkata">
+  <div class="kicker">Exemplo do kata</div>
+  <h2>Testes que passam não fazem barulho</h2>
+  <div class="tr-body">
+    <div class="code" data-code></div>
+    <div class="side">
+      <div class="panel"><h3>Memória</h3><div class="vars" data-vars></div></div>
+      <div class="panel" style="flex:1"><h3>Tela</h3><div class="term" data-term></div></div>
+    </div>
+  </div>
+  <div class="foot"><div class="narr" data-narr></div><div class="btns">
+    <button class="btn" data-act="back" aria-label="Passo anterior">‹</button>
+    <button class="btn main" data-act="next">Próximo passo</button>
+    <button class="btn" data-act="reset" aria-label="Recomeçar">↺</button></div></div>
+</section>
+
+<!-- LAB -->
+<section class="slide" id="lab">
+  <div class="kicker">Agora no Colab de verdade</div>
+  <h2>Caça aos bugs</h2>
+  <div class="lab2-grid">
+    <div class="nb" data-lab style="align-self:start;width:100%">
+      <div class="nb-tools"><span>+ Código</span><span>+ Texto</span><span style="margin-left:auto;background:none;color:var(--ink2)">Shift + Enter executa · Tab recua</span></div>
+      <div class="nb-body"><div class="cell-c"><button class="run" aria-label="Executar">▶</button>
+        <textarea class="lab-area" spellcheck="false" aria-label="Célula de código" style="min-height:330px">def dobro(x):
+    return x * 2
+
+assert dobro(3) == 6
+assert dobro(0) == 0
+print("Passou em tudo!")</textarea>
+        <div class="outp"></div></div></div>
+    </div>
+    <div class="chal">
+      <p class="small">Os códigos com 🐛 têm um bug. Acha antes de olhar o conserto!</p>
+      <div data-code="def media(a, b):&#10;    return a + b / 2&#10;&#10;assert media(4, 6) == 5&#10;print(&quot;ok&quot;)">🐛 1. A média que não fecha</div>
+      <div data-code="def media(a, b):&#10;    return (a + b) / 2&#10;&#10;assert media(4, 6) == 5&#10;assert media(7, 8) == 7.5&#10;print(&quot;ok&quot;)">✅ 1. Conserto</div>
+      <div data-code="i = 1&#10;while i &lt;= 5:&#10;    print(i)&#10;i = i + 1">🐛 2. A contagem que não para (conserto: recua a última linha)</div>
+      <div data-code="def maior(lista):&#10;    m = 0&#10;    for x in lista:&#10;        if x &gt; m:&#10;            m = x&#10;    return m&#10;&#10;assert maior([3, 9, 4]) == 9&#10;assert maior([-5, -2]) == -2&#10;print(&quot;ok&quot;)">🐛 3. O maior que erra</div>
+      <div data-code="def maior(lista):&#10;    m = lista[0]&#10;    for x in lista:&#10;        if x &gt; m:&#10;            m = x&#10;    return m&#10;&#10;assert maior([3, 9, 4]) == 9&#10;assert maior([-5, -2]) == -2&#10;print(&quot;ok&quot;)">✅ 3. Conserto</div>
+      <div data-code="def somar(a, b):&#10;    return a + b&#10;&#10;def dividir(a, b):&#10;    &quot;&quot;&quot;Divide a por b. Se b for 0, devolve None.&quot;&quot;&quot;&#10;    if b == 0:&#10;        return None&#10;    return a / b&#10;&#10;assert somar(2, 3) == 5&#10;assert somar(-1, 1) == 0&#10;assert dividir(10, 4) == 2.5&#10;assert dividir(5, 0) == None&#10;print(&quot;Todos os testes passaram!&quot;)">🧪 Kata: calculadora testada</div>
+    </div>
+  </div>
+  <div class="bubble lab-bub" style="right:250px;bottom:150px;opacity:0"></div>
+  <div class="algo lab-algo" data-pose="neutral" style="position:absolute;right:70px;bottom:40px;width:150px"></div>
+</section>
+
+<!-- DESAFIO -->
+<section class="slide hot" id="desafio">
+  <div class="kicker">Terminou tudo? Desafio extra</div>
+  <h2 style="max-width:1150px">Kata turbinado</h2>
+  <div class="steps" style="max-width:1100px">
+    <div class="stp" data-at="1"><div class="n">1</div><div><h3>Mais operações, mais testes</h3><p>Cria multiplicar e potencia, cada uma com pelo menos três asserts, incluindo um com número negativo.</p></div></div>
+    <div class="stp" data-at="2"><div class="n">2</div><div><h3>Planta um bug para o colega</h3><p>Escreve uma função com um bug escondido e os testes que pegam ele. Troca com o colega: quem acha primeiro?</p></div></div>
+    <div class="stp" data-at="3"><div class="n">3</div><div><h3>Documenta tudo</h3><p>Coloca uma docstring em cada função, dizendo o que entra e o que sai.</p></div></div>
+  </div>
+  <div class="algo" data-pose="think" data-poses="0:think,3:happy" style="position:absolute;right:110px;bottom:70px;width:200px"></div>
+</section>
+
+<!-- FIM -->
+<section class="slide cover" id="fim">
+  <div class="kicker">Pra fechar</div>
+  <h2 style="font-size:58px;max-width:1000px">Bug achado, consertado e com teste para nunca mais voltar. Isso é trabalho de profissional!</h2>
+  <p class="big" style="margin-top:30px;max-width:900px">Na próxima aula tem revisão rapidinha e depois a Tarefa da semana, lá na Sala do Futuro.</p>
+  <div class="floe"></div>
+  <div class="algo" data-pose="wave"></div>
+</section>

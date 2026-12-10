@@ -511,6 +511,26 @@
     "Revisão e Tarefa",
     "A porcentagem de aprovados e o tempo da Tarefa"
    ]
+  ],
+  "26": [
+   [
+    "s26a1",
+    "Aula 1",
+    "Caçadores de bugs",
+    "O foguete Ariane 5, docstrings, assert e o kit de depuração"
+   ],
+   [
+    "s26a2",
+    "Aulas 2 e 3",
+    "Caçada aos bugs plantados",
+    "Quiz de testes, bugs escondidos e o kata da calculadora"
+   ],
+   [
+    "s26a4",
+    "Aula 4",
+    "Revisão e Tarefa",
+    "O teste do zero e o tempo da Tarefa"
+   ]
   ]
  }
 }

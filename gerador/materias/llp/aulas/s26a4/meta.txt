@@ -1,0 +1,2 @@
+Semana 26, aula 4: revisão e Tarefa
+Revisão rápida de docstrings, testes com assert e depuração, um teste de limite que pega um bug e o cronômetro para a Tarefa da semana, com o pinguim Algo. Navega com setas como um deck de slides.

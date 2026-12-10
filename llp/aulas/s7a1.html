@@ -904,7 +904,7 @@ function pyRun(src,o={}){
  }catch(x){
   if(x===NEED){return{out:outArr,need,vars:snap(),used:inUsed}}
   if(x===BRK||x===CNT)return{out:outArr,err:'SyntaxError: \'break\' outside loop',etype:'SyntaxError',vars:snap()};
-  if(x&&x.py)return{out:outArr,err:x.py+': '+x.message,etype:x.py,errLine:x.ln,vars:snap()};
+  if(x&&x.py)return{out:outArr,err:x.py+(x.message?': '+x.message:''),etype:x.py,errLine:x.ln,vars:snap()};
   return{out:outArr,err:'Erro: '+x.message,etype:'Error',vars:snap()}}
  if(outArr.length>1&&outArr[outArr.length-1]==='')outArr.pop();
  return{out:outArr,vars:snap(),used:inUsed}}

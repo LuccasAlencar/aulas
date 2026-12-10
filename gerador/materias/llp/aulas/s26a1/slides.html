@@ -1,0 +1,108 @@
+<!-- 1 CAPA -->
+<section class="slide cover" id="capa">
+  <div class="berg" style="left:900px;bottom:0;width:420px;height:300px"></div>
+  <div class="berg" style="left:1250px;bottom:0;width:300px;height:420px;background:#c6e3ee"></div>
+  <div class="kicker">Semana 26 · Aula 1</div>
+  <h1 style="max-width:1000px">Caçadores de bugs</h1>
+  <p class="big">Todo programador cria bugs. O que separa o iniciante do profissional é saber achar, consertar e, principalmente, testar para eles não voltarem. Hoje você ganha o kit completo.</p>
+  <div class="floe"></div>
+  <div class="algo" data-pose="wave"></div>
+</section>
+
+<!-- 2 HISTÓRIA -->
+<section class="slide" id="historia">
+  <div class="kicker">De onde vem: o bug mais caro da história</div>
+  <h2>37 segundos de voo</h2>
+  <div class="tl-card" style="height:auto;grid-template-columns:560px 1fr">
+    <div class="tl-art" style="height:500px"><svg viewBox="0 0 560 500" aria-label="Um foguete branco subindo e, ao lado, uma explosão laranja no céu, com o número 37 segundos">
+      <rect width="560" height="500" fill="#0d2a44"/>
+      <g fill="#fff" opacity=".7"><circle cx="60" cy="60" r="2"/><circle cx="500" cy="90" r="2"/><circle cx="420" cy="30" r="2"/><circle cx="120" cy="160" r="2"/><circle cx="300" cy="50" r="2"/></g>
+      <rect x="0" y="440" width="560" height="60" fill="#17a398"/>
+      <g transform="translate(150 150)"><path d="M0 0c20 30 20 80 20 160H-20C-20 80-20 30 0 0z" fill="#fff"/><rect x="-20" y="160" width="40" height="40" fill="#cfe8f1"/><path d="M-20 150l-25 50h25zM20 150l25 50H20z" fill="#ff8a2a"/><path d="M-12 200q12 60 0 90q-12-30 0-90zM12 200q12 50 0 80q-12-30 0-80z" fill="#ffc94a"/><circle cx="0" cy="70" r="10" fill="#0d2a44"/></g>
+      <g transform="translate(400 190)"><path d="M0-90l20 50 50-25-25 50 55 20-55 15 30 50-55-20-20 55-15-55-55 25 30-50-55-20 55-20-30-50 55 25z" fill="#ff8a2a"/><circle r="38" fill="#ffc94a"/><circle r="18" fill="#fff"/></g>
+      <text x="400" y="380" text-anchor="middle" font-family="Fredoka" font-size="44" font-weight="700" fill="#fff">37 s</text>
+    </svg></div>
+    <div class="tl-txt">
+      <div class="yr">Ariane 5, 4 de junho de 1996</div><h3>Um número grande demais para a caixa</h3>
+      <p>O foguete europeu <b>Ariane 5</b> decolou da Guiana Francesa, aqui do lado do Brasil, levando satélites científicos. Aos <b>37 segundos</b> de voo, saiu da rota e se autodestruiu. Prejuízo: centenas de milhões de dólares.</p>
+      <p style="margin-top:12px" data-at="1">O culpado? Um pedaço de código copiado do foguete anterior, o Ariane 4. Ele guardava a velocidade numa "caixa" pequena. O Ariane 5 era bem mais rápido, o número não coube, o programa travou e o computador de bordo ficou maluco.</p>
+      <p class="why" data-at="2">O código funcionava perfeitamente no foguete antigo. Ninguém testou com os números do foguete novo. Moral da história: <b>funcionou uma vez não quer dizer que está certo</b>. É para isso que existem os testes.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 3 DOCUMENTAÇÃO -->
+<section class="slide alt" id="docs">
+  <div class="kicker">Documentação: um bilhete para quem vem depois</div>
+  <h2>Docstring e comentário que ajudam de verdade</h2>
+  <div class="duo2" style="grid-template-columns:780px 1fr;gap:36px;max-width:1420px;align-items:start">
+    <div class="code" style="padding:20px 26px;font-size:24px;line-height:38px;white-space:pre"><span class="k">def</span> calcular_media(notas):
+<span class="s">    """Devolve a média da lista de notas.
+    Se a lista estiver vazia, devolve 0."""</span>
+    <span class="k">if</span> len(notas) == <span class="nm">0</span>:
+        <span class="k">return</span> <span class="nm">0</span>  <span class="c"># evita dividir por zero</span>
+    <span class="k">return</span> sum(notas) / len(notas)</div>
+    <div>
+      <div class="kcard" data-at="1"><h3>Docstring</h3><p>O texto com três aspas logo abaixo do def. Conta <b>o que a função faz</b>, o que entra e o que sai. No Colab, aparece quando você passa o mouse na função!</p></div>
+      <div class="kcard" data-at="2" style="margin-top:14px"><h3>Comentário com #</h3><p>Explica o <b>porquê</b>, não o óbvio. <s># soma 1 no c</s> não ajuda. <b># evita dividir por zero</b> ajuda muito.</p></div>
+    </div>
+  </div>
+  <div class="algo" data-pose="think" data-poses="0:think,2:happy" style="position:absolute;right:40px;bottom:20px;width:110px"></div>
+</section>
+
+<!-- 4 TESTES -->
+<section class="slide" id="testes">
+  <div class="kicker">assert: o Python conferindo para você</div>
+  <h2>Roda os testes e vê quem passa</h2>
+  <div class="duo2" style="grid-template-columns:700px 1fr;gap:36px;max-width:1420px;align-items:start">
+    <div>
+      <div style="display:flex;gap:10px;margin-bottom:12px"><button class="btn" id="ts-bug">Versão com bug</button><button class="btn" id="ts-ok">Versão consertada</button></div>
+      <div class="code" id="ts-code" style="padding:18px 24px;font-size:26px;line-height:40px;white-space:pre"></div>
+      <button class="btn main" id="ts-run" style="margin-top:14px">▶ Rodar os testes</button>
+    </div>
+    <div>
+      <div id="ts-list" style="display:flex;flex-direction:column;gap:10px"></div>
+      <p class="big" id="ts-txt" style="margin-top:16px;font-size:26px">assert é uma promessa: "isso TEM que ser verdade". Se for, nada acontece. Se não for, o Python grita AssertionError.</p>
+    </div>
+  </div>
+  <div class="algo" id="ts-algo" data-pose="think" style="position:absolute;right:40px;bottom:20px;width:110px"></div>
+</section>
+
+<!-- 5 TRACER DEPURAÇÃO -->
+<section class="slide alt" id="tdebug">
+  <div class="kicker">Depuração com print</div>
+  <h2>"Ana" tem 2 vogais. Por que deu 1?</h2>
+  <div class="tr-body">
+    <div class="code" data-code></div>
+    <div class="side">
+      <div class="panel"><h3>Memória</h3><div class="vars" data-vars></div></div>
+      <div class="panel" style="flex:1"><h3>Tela</h3><div class="term" data-term></div></div>
+    </div>
+  </div>
+  <div class="foot"><div class="narr" data-narr></div><div class="btns">
+    <button class="btn" data-act="back" aria-label="Passo anterior">‹</button>
+    <button class="btn main" data-act="next">Próximo passo</button>
+    <button class="btn" data-act="reset" aria-label="Recomeçar">↺</button></div></div>
+</section>
+
+<!-- 6 KIT -->
+<section class="slide hot" id="kit">
+  <div class="kicker">O kit do caçador de bugs</div>
+  <h2>Quatro ferramentas para nunca ficar travado</h2>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:1420px">
+    <div class="kcard" data-at="1"><h3>1. Lê a mensagem de erro</h3><p>Ela diz o tipo do erro e a linha. Começa pelo final da mensagem: lá está a pista principal.</p></div>
+    <div class="kcard" data-at="2"><h3>2. print de depuração</h3><p>Coloca um print no meio do código para ver os valores mudando. Achou o bug? Apaga o print.</p></div>
+    <div class="kcard" data-at="3"><h3>3. Teste de mesa</h3><p>Papel e lápis: uma coluna por variável, linha por linha, igual o tracer faz aqui nos slides.</p></div>
+    <div class="kcard" data-at="4"><h3>4. Explica para o pinguim</h3><p>Programadores explicam o código, linha por linha, para um patinho de borracha. No meio da explicação, o bug aparece! Aqui a gente usa o Algo.</p></div>
+  </div>
+  <div class="algo" data-pose="think" data-poses="0:think,4:happy" style="position:absolute;right:40px;bottom:20px;width:110px"></div>
+</section>
+
+<!-- 7 FIM -->
+<section class="slide cover" id="fim">
+  <div class="kicker">Pra fechar</div>
+  <h2 style="font-size:58px;max-width:1000px">Documenta para quem vem depois, testa antes de confiar e depura com calma.</h2>
+  <p class="big" style="margin-top:30px;max-width:900px">Na próxima aula tem quiz de "esse teste passa ou falha?" e uma caçada a bugs escondidos de propósito.</p>
+  <div class="floe"></div>
+  <div class="algo" data-pose="wave"></div>
+</section>

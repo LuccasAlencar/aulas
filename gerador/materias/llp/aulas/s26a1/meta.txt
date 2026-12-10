@@ -1,0 +1,2 @@
+Semana 26, aula 1: documentação, testes e depuração
+O bug do foguete Ariane 5, docstrings e comentários úteis, um executor de testes com assert, depuração com print e o kit do caçador de bugs, com o pinguim Algo. Navega com setas como um deck de slides.

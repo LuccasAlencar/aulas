@@ -1,0 +1,2 @@
+Semana 26, aulas 2 e 3: caçada aos bugs plantados
+Quiz de testes e bugs, uma caçada a bugs escondidos de propósito em programas e o kata da calculadora com assert, com passo a passo e laboratório guiados pelo pinguim Algo. Navega com setas como um deck de slides.
