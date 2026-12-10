@@ -1,0 +1,125 @@
+<!-- 1 CAPA -->
+<section class="slide cover" id="capa">
+  <div class="berg" style="left:900px;bottom:0;width:420px;height:300px"></div>
+  <div class="berg" style="left:1250px;bottom:0;width:300px;height:420px;background:#c6e3ee"></div>
+  <div class="kicker">Semana 16 · Aulas 2 e 3</div>
+  <h1 style="max-width:1000px">O laboratório de padrões</h1>
+  <p class="big">Primeiro um quiz de "que desenho sai?". Depois você desenha quadrados, triângulos e pirâmides de estrelas, e monta a tabuada completa.</p>
+  <div class="floe"></div>
+  <div class="algo" data-pose="wave"></div>
+</section>
+
+<!-- 2 REGRAS -->
+<section class="slide hot" id="regras">
+  <div class="kicker">Como funciona o quiz</div>
+  <h2>Fora conta linhas, dentro conta colunas</h2>
+  <div class="steps">
+    <div class="stp" data-at="1"><div class="n">1</div><div><h3>Quantas vezes? Multiplica</h3><p>Voltas do laço de fora vezes voltas do de dentro.</p></div></div>
+    <div class="stp" data-at="2"><div class="n">2</div><div><h3>Que desenho? Uma linha por volta de fora</h3><p>E em cada linha, uma estrela por volta de dentro.</p></div></div>
+    <div class="stp" data-at="3"><div class="n">3</div><div><h3>Resposta com os dedos, no "já!"</h3><p>30 segundos por pergunta.</p></div></div>
+  </div>
+  <div class="algo" data-pose="think" data-poses="0:think,3:happy" style="position:absolute;right:110px;bottom:70px;width:210px"></div>
+</section>
+
+<!-- 3 QUIZ -->
+<section class="slide" id="quiz16"></section>
+
+<!-- 4 PRÁTICA -->
+<section class="slide alt" id="pratica">
+  <div class="kicker">Agora é hora da prática</div>
+  <h2 style="max-width:1150px">Desenha no caderno antes de programar</h2>
+  <div class="g3" style="max-width:1350px">
+    <div class="kcard" data-at="1"><h3>Quadrado</h3><div class="ex">****
+****
+****</div><p style="margin-top:10px">Toda linha do mesmo tamanho: range fixo dentro.</p></div>
+    <div class="kcard" data-at="2"><h3>Triângulo</h3><div class="ex">*
+**
+***</div><p style="margin-top:10px">A linha i tem i estrelas: range(i) dentro.</p></div>
+    <div class="kcard" data-at="3"><h3>Pirâmide</h3><div class="ex">  *
+ ***
+*****</div><p style="margin-top:10px">Primeiro os espaços, depois as estrelas: dois laços dentro!</p></div>
+  </div>
+  <div class="algo" data-pose="think" data-poses="0:think,3:happy" style="position:absolute;right:60px;bottom:30px;width:150px"></div>
+</section>
+
+<!-- 5 TRACER CONTAGEM -->
+<section class="slide" id="tabs">
+  <div class="kicker">Exemplo resolvido: a tabuada completa</div>
+  <h2>Várias tabuadas de uma vez</h2>
+  <div class="tr-body">
+    <div class="code" data-code></div>
+    <div class="side">
+      <div class="panel"><h3>Memória</h3><div class="vars" data-vars></div></div>
+      <div class="panel" style="flex:1"><h3>Tela</h3><div class="term" data-term></div></div>
+    </div>
+  </div>
+  <div class="foot"><div class="narr" data-narr></div><div class="btns">
+    <button class="btn" data-act="back" aria-label="Passo anterior">‹</button>
+    <button class="btn main" data-act="next">Próximo passo</button>
+    <button class="btn" data-act="reset" aria-label="Recomeçar">↺</button></div></div>
+</section>
+
+<!-- 6 TRACER COFRINHO -->
+<section class="slide alt" id="ret">
+  <div class="kicker">Exemplo 2: a pessoa escolhe o tamanho</div>
+  <h2>Um retângulo sob medida</h2>
+  <div class="tr-body">
+    <div class="code" data-code></div>
+    <div class="side">
+      <div class="panel"><h3>Memória</h3><div class="vars" data-vars></div></div>
+      <div class="panel" style="flex:1"><h3>Tela</h3><div class="term" data-term></div></div>
+    </div>
+  </div>
+  <div class="foot"><div class="narr" data-narr></div><div class="btns">
+    <button class="btn" data-act="back" aria-label="Passo anterior">‹</button>
+    <button class="btn main" data-act="next">Próximo passo</button>
+    <button class="btn" data-act="reset" aria-label="Recomeçar">↺</button></div></div>
+</section>
+
+<!-- 7 LAB -->
+<section class="slide" id="lab">
+  <div class="kicker">Agora no Colab de verdade</div>
+  <h2>Desenha com estrelas</h2>
+  <div class="lab2-grid">
+    <div class="nb" data-lab style="align-self:start;width:100%">
+      <div class="nb-tools"><span>+ Código</span><span>+ Texto</span><span style="margin-left:auto;background:none;color:var(--ink2)">Shift + Enter executa · Tab recua</span></div>
+      <div class="nb-body"><div class="cell-c"><button class="run" aria-label="Executar">▶</button>
+        <textarea class="lab-area" spellcheck="false" aria-label="Célula de código" style="min-height:330px">for i in range(4):
+    for j in range(4):
+        print("*", end="")
+    print()</textarea>
+        <div class="outp"></div></div></div>
+    </div>
+    <div class="chal">
+      <p class="small">Clica para testar aqui, depois faz no seu Colab:</p>
+      <div data-code='lado = int(input("Lado: "))&#10;for i in range(lado):&#10;    for j in range(lado):&#10;        print("*", end=" ")&#10;    print()'>1. Quadrado</div>
+      <div data-code='n = int(input("Altura: "))&#10;for i in range(1, n + 1):&#10;    for j in range(i):&#10;        print("*", end="")&#10;    print()'>2. Triângulo</div>
+      <div data-code='n = int(input("Altura: "))&#10;for i in range(1, n + 1):&#10;    for j in range(n - i):&#10;        print(" ", end="")&#10;    for j in range(2 * i - 1):&#10;        print("*", end="")&#10;    print()'>3. Pirâmide</div>
+      <div data-code='for n in range(1, 11):&#10;    print(f"--- Tabuada do {n} ---")&#10;    for i in range(1, 11):&#10;        print(f"{n} x {i} = {n * i}")'>4. Tabuada completa</div>
+      <div data-code='n = int(input("Tamanho: "))&#10;for i in range(n):&#10;    for j in range(n):&#10;        if (i + j) % 2 == 0:&#10;            print("#", end="")&#10;        else:&#10;            print(".", end="")&#10;    print()'>5. Tabuleiro de xadrez</div>
+    </div>
+  </div>
+  <div class="bubble lab-bub" style="right:250px;bottom:150px;opacity:0"></div>
+  <div class="algo lab-algo" data-pose="neutral" style="position:absolute;right:70px;bottom:40px;width:150px"></div>
+</section>
+
+<!-- 8 DESAFIO -->
+<section class="slide hot" id="desafio">
+  <div class="kicker">Terminou tudo? Desafio extra</div>
+  <h2 style="max-width:1150px">Artista de estrelas</h2>
+  <div class="steps" style="max-width:1100px">
+    <div class="stp" data-at="1"><div class="n">1</div><div><h3>Triângulo de cabeça para baixo</h3><p>Começa com n estrelas e vai diminuindo até 1. Dica: range com passo -1.</p></div></div>
+    <div class="stp" data-at="2"><div class="n">2</div><div><h3>Quadrado oco</h3><p>Só a borda tem estrela, o meio fica vazio. Um if decide: é a primeira ou última linha ou coluna?</p></div></div>
+    <div class="stp" data-at="3"><div class="n">3</div><div><h3>Seu próprio desenho</h3><p>Uma árvore de Natal, uma letra, um coração... inventa e mostra para a turma!</p></div></div>
+  </div>
+  <div class="algo" data-pose="think" data-poses="0:think,3:happy" style="position:absolute;right:110px;bottom:70px;width:200px"></div>
+</section>
+
+<!-- 9 FIM -->
+<section class="slide cover" id="fim">
+  <div class="kicker">Pra fechar</div>
+  <h2 style="font-size:60px;max-width:980px">Hoje os seus laços aninhados viraram arte. E viraram tabuada também!</h2>
+  <p class="big" style="margin-top:30px;max-width:900px">Na próxima aula tem revisão rapidinha e depois a Tarefa da semana, lá na Sala do Futuro.</p>
+  <div class="floe"></div>
+  <div class="algo" data-pose="wave"></div>
+</section>

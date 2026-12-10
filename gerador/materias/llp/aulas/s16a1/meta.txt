@@ -1,0 +1,2 @@
+Semana 16, aula 1: laços aninhados
+Aula interativa sobre um laço dentro do outro: o relógio de horas e minutos, como a tela é desenhada pixel por pixel, um pintor animado que mostra i e j preenchendo quadrado, triângulo e xadrez, todas as combinações de i e j, a conta de quantas vezes o laço de dentro roda e a escadinha de estrelas, guiada pelo pinguim Algo. Navega com setas como um deck de slides.

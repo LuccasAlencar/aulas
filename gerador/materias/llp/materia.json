@@ -317,6 +317,26 @@
     "Revisão e Tarefa",
     "A senha com números e o tempo da Tarefa"
    ]
+  ],
+  "16": [
+   [
+    "s16a1",
+    "Aula 1",
+    "Um laço dentro do outro",
+    "Pixels, o pintor de i e j e a escadinha de estrelas"
+   ],
+   [
+    "s16a2",
+    "Aulas 2 e 3",
+    "O laboratório de padrões",
+    "Quiz de desenhos, tabuadas e figuras de estrelas"
+   ],
+   [
+    "s16a4",
+    "Aula 4",
+    "Revisão e Tarefa",
+    "Os jogos do campeonato e o tempo da Tarefa"
+   ]
   ]
  }
 }

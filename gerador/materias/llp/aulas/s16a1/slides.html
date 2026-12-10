@@ -1,0 +1,128 @@
+<!-- 1 CAPA -->
+<section class="slide cover" id="capa">
+  <div class="berg" style="left:900px;bottom:0;width:420px;height:300px"></div>
+  <div class="berg" style="left:1250px;bottom:0;width:300px;height:420px;background:#c6e3ee"></div>
+  <div class="kicker">Semana 16 · Aula 1</div>
+  <h1 style="max-width:1000px">Um laço dentro do outro</h1>
+  <p class="big">Hoje o for ganha um irmão mais novo morando dentro dele. Com dois laços juntos dá para desenhar figuras, montar tabelas e entender como a tela do celular funciona.</p>
+  <div class="floe"></div>
+  <div class="algo" data-pose="wave"></div>
+</section>
+
+<!-- 2 GANCHO -->
+<section class="slide hot" id="gancho">
+  <div class="kicker">Olha para o relógio</div>
+  <h2 style="max-width:1150px;font-size:56px">Para o ponteiro das horas andar <b>uma</b> vez, o dos minutos dá <b>60</b> passos.</h2>
+  <div class="g2" style="max-width:1200px;margin-top:10px">
+    <div class="kcard" data-at="1"><h3>Laço de fora: as horas</h3><p>Anda devagar. 0, 1, 2, 3... até 23.</p></div>
+    <div class="kcard" data-at="2"><h3>Laço de dentro: os minutos</h3><p>Dá a volta inteira, de 0 a 59, para <b>cada</b> hora. E depois recomeça do zero.</p></div>
+  </div>
+  <p class="big" data-at="3" style="margin-top:22px;max-width:1200px">Um dia inteiro tem 24 × 60 = <b>1440 minutos</b>. Isso é um laço aninhado: um laço dentro do outro.</p>
+  <div class="algo" data-pose="think" data-poses="0:think,3:happy" style="position:absolute;right:80px;bottom:40px;width:170px"></div>
+</section>
+
+<!-- 3 POR DENTRO -->
+<section class="slide" id="pixels">
+  <div class="kicker">Por dentro: como a tela é desenhada</div>
+  <h2>Linha por linha, coluna por coluna</h2>
+  <div class="tl-card" style="height:auto;grid-template-columns:560px 1fr">
+    <div class="tl-art" style="height:500px"><svg viewBox="0 0 560 500" aria-label="Uma tela ampliada mostrando os pixels em grade e uma seta que percorre cada linha da esquerda para a direita">
+      <rect width="560" height="500" fill="#e6f3f8"/>
+      <rect x="60" y="50" width="440" height="330" rx="18" fill="#0d2a44"/>
+      <g id="px-grid"></g>
+      <g fill="none" stroke="#ff8a2a" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 10"><path d="M90 92 L470 92"/><path d="M470 92 L90 132"/><path d="M90 132 L470 132"/><path d="M470 132 L90 172"/></g>
+      <rect x="250" y="380" width="60" height="40" fill="#0d2a44"/><rect x="190" y="418" width="180" height="16" rx="8" fill="#0d2a44"/>
+      <text x="280" y="470" text-anchor="middle" font-family="Fredoka" font-size="18" fill="#5a6f80">cada quadradinho é um pixel</text>
+    </svg></div>
+    <div class="tl-txt">
+      <div class="yr">A tela é uma grade</div><h3>Milhões de quadradinhos</h3>
+      <p>Chega bem perto da tela (ou usa uma lupa): ela é feita de quadradinhos coloridos, os <b>pixels</b>. Uma tela Full HD tem 1920 colunas e 1080 linhas, mais de <b>2 milhões</b> de pixels.</p>
+      <p style="margin-top:12px" data-at="1">Para montar cada imagem, o computador passa por eles em ordem: começa na linha de cima, pinta da esquerda para a direita, desce uma linha, pinta de novo... As TVs antigas faziam isso com um feixe de luz, e você até via as listras!</p>
+      <p class="why" data-at="2">Isso é um laço de linhas com um laço de colunas dentro, repetido umas 60 vezes por segundo. Todo vídeo, jogo e foto que você vê passa por um laço aninhado.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 4 PINTOR -->
+<section class="slide alt" id="pintor">
+  <div class="kicker">O Algo pinta pixel por pixel</div>
+  <h2>for i (linha) e for j (coluna)</h2>
+  <div class="duo2" style="grid-template-columns:620px 1fr;gap:40px;max-width:1400px;align-items:start">
+    <div class="panel"><div id="pt-grid" style="display:grid;grid-template-columns:repeat(8,64px);gap:6px;justify-content:center"></div></div>
+    <div>
+      <div class="panel"><h3>Desenho</h3><div class="toggle" id="pt-tg"><button class="btn sel" data-v="q">Quadrado</button><button class="btn" data-v="t">Triângulo</button><button class="btn" data-v="x">Xadrez</button></div></div>
+      <div class="code" id="pt-code" style="white-space:pre;margin-top:16px;padding:16px 24px;font-size:25px;line-height:40px"></div>
+      <div class="btns" style="margin-top:16px"><button class="btn main" id="pt-go">Pintar</button><span class="mono" id="pt-ij" style="font-size:28px;margin-left:16px"></span></div>
+    </div>
+  </div>
+  <div class="algo" id="pt-algo" data-pose="neutral" style="position:absolute;right:60px;bottom:30px;width:140px"></div>
+</section>
+
+<!-- 5 ANATOMIA -->
+<section class="slide" id="anatomia">
+  <div class="kicker">Anatomia de um laço aninhado</div>
+  <h2>O de dentro roda inteiro a cada volta do de fora</h2>
+  <div class="code" style="padding-left:40px;margin-bottom:24px;max-width:1100px"><div class="ln"><span class="no">1</span><span><span class="k">for</span> i <span class="k">in</span> <span class="f">range</span>(<span class="nm">3</span>):</span></div><div class="ln"><span class="no">2</span><span>    <span class="k">for</span> j <span class="k">in</span> <span class="f">range</span>(<span class="nm">4</span>):</span></div><div class="ln"><span class="no">3</span><span>        <span class="f">print</span>(<span class="s">"*"</span>, end=<span class="s">""</span>)</span></div><div class="ln"><span class="no">4</span><span>    <span class="f">print</span>()</span></div></div>
+  <div class="g3">
+    <div class="kcard" data-at="1"><h3>Laço de fora: i</h3><p>Conta as <b>linhas</b>. Aqui, 3 linhas.</p></div>
+    <div class="kcard" data-at="2"><h3>Laço de dentro: j</h3><p>Conta as <b>colunas</b>. 4 estrelas lado a lado, graças ao end="".</p></div>
+    <div class="kcard" data-at="3"><h3>O print() sozinho</h3><p>Está no recuo do laço de fora: roda <b>depois</b> de cada linha e pula para a próxima.</p></div>
+  </div>
+</section>
+
+<!-- 6 TRACER PARES -->
+<section class="slide alt" id="pares">
+  <div class="kicker">Olha o j recomeçando</div>
+  <h2>Todas as combinações de i e j</h2>
+  <div class="tr-body">
+    <div class="code" data-code></div>
+    <div class="side">
+      <div class="panel"><h3>Memória</h3><div class="vars" data-vars></div></div>
+      <div class="panel" style="flex:1"><h3>Tela</h3><div class="term" data-term></div></div>
+    </div>
+  </div>
+  <div class="foot"><div class="narr" data-narr></div><div class="btns">
+    <button class="btn" data-act="back" aria-label="Passo anterior">‹</button>
+    <button class="btn main" data-act="next">Próximo passo</button>
+    <button class="btn" data-act="reset" aria-label="Recomeçar">↺</button></div></div>
+</section>
+
+<!-- 7 QUANTAS VEZES -->
+<section class="slide hot" id="quantas">
+  <div class="kicker">A conta mágica</div>
+  <h2>Quantas vezes roda o print de dentro?</h2>
+  <div class="sortq" style="max-width:1400px">
+    <div class="sitem"><span style="flex:1" class="mono">for i in range(3):  for j in range(4):</span><span class="ans" data-r="1">3 × 4 = 12</span></div>
+    <div class="sitem"><span style="flex:1" class="mono">for i in range(5):  for j in range(5):</span><span class="ans" data-r="2">5 × 5 = 25</span></div>
+    <div class="sitem"><span style="flex:1" class="mono">for i in range(1, 11):  for j in range(1, 11):</span><span class="ans" data-r="3">10 × 10 = 100</span></div>
+    <div class="sitem"><span style="flex:1" class="mono">for linha in range(1080):  for coluna in range(1920):</span><span class="ans" data-r="4">2.073.600 pixels!</span></div>
+  </div>
+  <p class="big" data-at="5" style="margin-top:20px;max-width:1300px">Voltas de fora <b>vezes</b> voltas de dentro. Simples assim.</p>
+  <div class="algo" data-pose="think" data-poses="0:think,5:happy" style="position:absolute;right:60px;bottom:30px;width:140px"></div>
+</section>
+
+<!-- 8 TRACER TRIÂNGULO -->
+<section class="slide" id="triangulo">
+  <div class="kicker">Quando o de dentro depende do de fora</div>
+  <h2>Uma escadinha de estrelas</h2>
+  <div class="tr-body">
+    <div class="code" data-code></div>
+    <div class="side">
+      <div class="panel"><h3>Memória</h3><div class="vars" data-vars></div></div>
+      <div class="panel" style="flex:1"><h3>Tela</h3><div class="term" data-term></div></div>
+    </div>
+  </div>
+  <div class="foot"><div class="narr" data-narr></div><div class="btns">
+    <button class="btn" data-act="back" aria-label="Passo anterior">‹</button>
+    <button class="btn main" data-act="next">Próximo passo</button>
+    <button class="btn" data-act="reset" aria-label="Recomeçar">↺</button></div></div>
+</section>
+
+<!-- 9 FIM -->
+<section class="slide cover" id="fim">
+  <div class="kicker">Pra fechar</div>
+  <h2 style="font-size:58px;max-width:980px">Laço de fora conta as linhas, laço de dentro conta as colunas. E juntos desenham qualquer coisa.</h2>
+  <p class="big" style="margin-top:30px;max-width:900px">Na próxima aula tem quiz de "que desenho sai?" e depois o laboratório de padrões: quadrado, triângulo, pirâmide e a tabuada completa.</p>
+  <div class="floe"></div>
+  <div class="algo" data-pose="wave"></div>
+</section>

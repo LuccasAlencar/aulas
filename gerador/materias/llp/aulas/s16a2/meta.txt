@@ -1,0 +1,2 @@
+Semana 16, aulas 2 e 3: quiz e laboratório de padrões
+Quiz de quantas vezes o laço de dentro roda e que desenho sai, seguido de prática guiada pelo pinguim Algo: planejar quadrado, triângulo e pirâmide, várias tabuadas de uma vez, um retângulo sob medida e um laboratório de Python com padrões de estrelas, tabuada completa e tabuleiro de xadrez. Navega com setas como um deck de slides.
