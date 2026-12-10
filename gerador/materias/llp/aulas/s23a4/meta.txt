@@ -1,0 +1,2 @@
+Semana 23, aula 4: revisão e Tarefa
+Revisão rápida de programas organizados em funções, um passo a passo do conversor de temperatura e o cronômetro para a Tarefa da semana, com o pinguim Algo. Navega com setas como um deck de slides.

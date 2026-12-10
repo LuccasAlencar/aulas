@@ -451,6 +451,26 @@
     "Disputa final e fechamento",
     "Disputa do semestre, exercícios-chave e as últimas entregas da Tarefa"
    ]
+  ],
+  "23": [
+   [
+    "s23a1",
+    "Aula 1",
+    "De volta! Funções por dentro",
+    "A história do Python, um len feito à mão e a pilha de chamadas"
+   ],
+   [
+    "s23a2",
+    "Aulas 2 e 3",
+    "Programas feitos de funções",
+    "Quiz pós-férias, calculadora, conversor e validador de senha"
+   ],
+   [
+    "s23a4",
+    "Aula 4",
+    "Revisão e Tarefa",
+    "O conversor de temperatura e o tempo da Tarefa"
+   ]
   ]
  }
 }

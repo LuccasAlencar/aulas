@@ -1,0 +1,118 @@
+<!-- CAPA -->
+<section class="slide cover" id="capa">
+  <div class="berg" style="left:900px;bottom:0;width:420px;height:300px"></div>
+  <div class="berg" style="left:1250px;bottom:0;width:300px;height:420px;background:#c6e3ee"></div>
+  <div class="kicker">Semana 23 · Aulas 2 e 3</div>
+  <h1 style="max-width:1000px">Programas feitos de funções</h1>
+  <p class="big">Primeiro um quiz para ver o que sobreviveu às férias: decisões, laços, listas e funções. Depois a gente monta programas inteiros, como uma calculadora e um validador de senha, só com funções.</p>
+  <div class="floe"></div>
+  <div class="algo" data-pose="wave"></div>
+</section>
+
+<!-- REGRAS -->
+<section class="slide hot" id="regras">
+  <div class="kicker">Quiz de volta às aulas</div>
+  <h2>Sem nota, só para aquecer</h2>
+  <div class="steps">
+    <div class="stp" data-at="1"><div class="n">1</div><div><h3>Responde sozinho primeiro</h3><p>Pensa 30 segundos antes de olhar para o lado. É um diagnóstico: serve para saber o que precisa de revisão.</p></div></div>
+    <div class="stp" data-at="2"><div class="n">2</div><div><h3>Vale chutar</h3><p>Errar aqui não custa nada. Esquecer depois das férias é normal, o cérebro só precisa de um empurrãozinho.</p></div></div>
+    <div class="stp" data-at="3"><div class="n">3</div><div><h3>Explica o porquê</h3><p>Depois de cada resposta, alguém conta o raciocínio para a turma.</p></div></div>
+  </div>
+  <div class="algo" data-pose="think" data-poses="0:think,3:happy" style="position:absolute;right:110px;bottom:70px;width:210px"></div>
+</section>
+
+<!-- QUIZ -->
+<section class="slide" id="quiz23"></section>
+
+<!-- PRÁTICA -->
+<section class="slide alt" id="pratica">
+  <div class="kicker">Agora é hora da prática</div>
+  <h2 style="max-width:1150px">Montando programas só com funções</h2>
+  <p class="big" style="max-width:1300px">Um programa organizado é como uma cozinha: cada função é um cozinheiro com uma tarefa. No final, uma parte principal chama todo mundo na ordem certa.</p>
+  <div class="g3" style="max-width:1300px;margin-top:20px">
+    <div class="kcard" data-at="1"><h3>Calculadora</h3><p>Uma função para cada conta e outra que escolhe qual chamar.</p></div>
+    <div class="kcard" data-at="2"><h3>Conversor</h3><p>Celsius para Fahrenheit, reais para dólar: entra um valor, sai outro.</p></div>
+    <div class="kcard" data-at="3"><h3>Validador de senha</h3><p>Funções pequenas que checam uma regra cada e uma que junta tudo.</p></div>
+  </div>
+  <div class="algo" data-pose="think" data-poses="0:think,3:happy" style="position:absolute;right:60px;bottom:30px;width:150px"></div>
+</section>
+
+<section class="slide" id="tsenha">
+  <div class="kicker">Exemplo resolvido 1</div>
+  <h2>Validador de senha em pedaços</h2>
+  <div class="tr-body">
+    <div class="code" data-code></div>
+    <div class="side">
+      <div class="panel"><h3>Memória</h3><div class="vars" data-vars></div></div>
+      <div class="panel" style="flex:1"><h3>Tela</h3><div class="term" data-term></div></div>
+    </div>
+  </div>
+  <div class="foot"><div class="narr" data-narr></div><div class="btns">
+    <button class="btn" data-act="back" aria-label="Passo anterior">‹</button>
+    <button class="btn main" data-act="next">Próximo passo</button>
+    <button class="btn" data-act="reset" aria-label="Recomeçar">↺</button></div></div>
+</section>
+
+<section class="slide alt" id="tcalc">
+  <div class="kicker">Exemplo resolvido 2</div>
+  <h2>A calculadora que escolhe a conta</h2>
+  <div class="tr-body">
+    <div class="code" data-code></div>
+    <div class="side">
+      <div class="panel"><h3>Memória</h3><div class="vars" data-vars></div></div>
+      <div class="panel" style="flex:1"><h3>Tela</h3><div class="term" data-term></div></div>
+    </div>
+  </div>
+  <div class="foot"><div class="narr" data-narr></div><div class="btns">
+    <button class="btn" data-act="back" aria-label="Passo anterior">‹</button>
+    <button class="btn main" data-act="next">Próximo passo</button>
+    <button class="btn" data-act="reset" aria-label="Recomeçar">↺</button></div></div>
+</section>
+
+<!-- LAB -->
+<section class="slide" id="lab">
+  <div class="kicker">Agora no Colab de verdade</div>
+  <h2>Seu programa organizado</h2>
+  <div class="lab2-grid">
+    <div class="nb" data-lab style="align-self:start;width:100%">
+      <div class="nb-tools"><span>+ Código</span><span>+ Texto</span><span style="margin-left:auto;background:none;color:var(--ink2)">Shift + Enter executa · Tab recua</span></div>
+      <div class="nb-body"><div class="cell-c"><button class="run" aria-label="Executar">▶</button>
+        <textarea class="lab-area" spellcheck="false" aria-label="Célula de código" style="min-height:330px">def celsius_para_f(c):
+    return c * 9 / 5 + 32
+
+print(celsius_para_f(30))</textarea>
+        <div class="outp"></div></div></div>
+    </div>
+    <div class="chal">
+      <p class="small">Clica para ver uma resposta possível:</p>
+      <div data-code="def somar(a, b):&#10;    return a + b&#10;&#10;def subtrair(a, b):&#10;    return a - b&#10;&#10;def calcular(a, op, b):&#10;    if op == &quot;+&quot;:&#10;        return somar(a, b)&#10;    elif op == &quot;-&quot;:&#10;        return subtrair(a, b)&#10;    else:&#10;        return &quot;operação inválida&quot;&#10;&#10;x = float(input(&quot;Primeiro número: &quot;))&#10;op = input(&quot;Operação (+ ou -): &quot;)&#10;y = float(input(&quot;Segundo número: &quot;))&#10;print(&quot;Resultado:&quot;, calcular(x, op, y))">1. Calculadora</div>
+      <div data-code="def reais_para_dolar(valor, cotacao):&#10;    return valor / cotacao&#10;&#10;reais = float(input(&quot;Quantos reais? &quot;))&#10;print(f&quot;Dá US$ {reais_para_dolar(reais, 5.5):.2f}&quot;)">2. Conversor de moedas</div>
+      <div data-code="def tem_tamanho(senha):&#10;    return len(senha) &gt;= 8&#10;&#10;def tem_numero(senha):&#10;    for c in senha:&#10;        if c.isdigit():&#10;            return True&#10;    return False&#10;&#10;def senha_forte(senha):&#10;    return tem_tamanho(senha) and tem_numero(senha)&#10;&#10;s = input(&quot;Senha: &quot;)&#10;if senha_forte(s):&#10;    print(&quot;Senha forte!&quot;)&#10;else:&#10;    print(&quot;Senha fraca: use 8 letras ou mais e um número.&quot;)">3. Validador de senha</div>
+      <div data-code="def tabuada(n):&#10;    for i in range(1, 11):&#10;        print(f&quot;{n} x {i} = {n * i}&quot;)&#10;&#10;tabuada(int(input(&quot;Tabuada do: &quot;)))">4. Tabuada em função</div>
+      <div data-code="def media(lista):&#10;    return sum(lista) / len(lista)&#10;&#10;def situacao(m):&#10;    if m &gt;= 6:&#10;        return &quot;Aprovado&quot;&#10;    return &quot;Recuperação&quot;&#10;&#10;notas = [7, 5.5, 8, 6]&#10;m = media(notas)&#10;print(f&quot;Média {m:.1f}: {situacao(m)}&quot;)">5. Média com lista</div>
+    </div>
+  </div>
+  <div class="bubble lab-bub" style="right:250px;bottom:150px;opacity:0"></div>
+  <div class="algo lab-algo" data-pose="neutral" style="position:absolute;right:70px;bottom:40px;width:150px"></div>
+</section>
+
+<!-- DESAFIO -->
+<section class="slide hot" id="desafio">
+  <div class="kicker">Terminou tudo? Desafio extra</div>
+  <h2 style="max-width:1150px">Programas maiores</h2>
+  <div class="steps" style="max-width:1100px">
+    <div class="stp" data-at="1"><div class="n">1</div><div><h3>Calculadora completa</h3><p>Adiciona multiplicar e dividir. Se alguém tentar dividir por zero, a função devolve uma mensagem em vez de quebrar.</p></div></div>
+    <div class="stp" data-at="2"><div class="n">2</div><div><h3>Senha ainda mais forte</h3><p>Cria tem_maiuscula(senha) com isupper() e coloca na regra da senha_forte.</p></div></div>
+    <div class="stp" data-at="3"><div class="n">3</div><div><h3>Menu com while</h3><p>Faz um menu que repete: 1 para calculadora, 2 para conversor, 0 para sair. Cada opção chama uma função.</p></div></div>
+  </div>
+  <div class="algo" data-pose="think" data-poses="0:think,3:happy" style="position:absolute;right:110px;bottom:70px;width:200px"></div>
+</section>
+
+<!-- FIM -->
+<section class="slide cover" id="fim">
+  <div class="kicker">Pra fechar</div>
+  <h2 style="font-size:58px;max-width:1000px">Programa grande é só um monte de funções pequenas trabalhando juntas.</h2>
+  <p class="big" style="margin-top:30px;max-width:900px">Na próxima aula tem revisão rapidinha e depois a Tarefa da semana, lá na Sala do Futuro.</p>
+  <div class="floe"></div>
+  <div class="algo" data-pose="wave"></div>
+</section>

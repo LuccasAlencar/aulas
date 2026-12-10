@@ -303,7 +303,8 @@ b{font-weight:800}
 .sitem .ans{margin-left:auto;font:700 24px Nunito;border-radius:999px;padding:4px 18px;background:var(--ice);color:var(--ink2);transition:background .3s,color .3s}
 .sitem .ans.on{background:var(--teal);color:#fff}
 .sitem .ans.on.no{background:#e4572e;color:#fff}
-.var.xlong{max-width:100%}.var.xlong .vv{font-size:15px;line-height:40px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.var.xlong{max-width:100%}
+.lab-files{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}.lab-files .lf{background:#fffaf0;border:2px dashed #ff8a2a;border-radius:12px;padding:6px 12px;color:#0d2a44;font-size:17px}.lab-files pre{margin:4px 0 0;font:500 16px 'JetBrains Mono',monospace;white-space:pre-wrap;max-height:150px;overflow:auto}.var.xlong .vv{font-size:15px;line-height:40px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 </style>
 </head>
 <body>
@@ -476,7 +477,7 @@ addEventListener('resize',fit);fit();
 
 /* ===== tracer: o Algo anda linha a linha ===== */
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
-const hl=src=>esc(src).replace(/(f?"[^"]*")|(#.*$)|\b(for|in|if|else|elif|while|def|return|and|or|not|True|False|None|break|continue|pass)\b|\b(print|range|input|int|float|str|bool|type|round|len|abs|max|min|sum|sorted|list)\b|\b(\d+(?:\.\d+)?)\b/g,(m,s,c,k,f,n)=>s?'<span class="s">'+s+'</span>':c?'<span class="c">'+c+'</span>':k?'<span class="k">'+k+'</span>':f?'<span class="f">'+f+'</span>':'<span class="nm">'+n+'</span>');
+const hl=src=>esc(src).replace(/(f?"[^"]*")|(#.*$)|\b(for|in|if|else|elif|while|def|return|and|or|not|True|False|None|break|continue|pass|assert|with|as)\b|\b(print|range|input|int|float|str|bool|type|round|len|abs|max|min|sum|sorted|list|open)\b|\b(\d+(?:\.\d+)?)\b/g,(m,s,c,k,f,n)=>s?'<span class="s">'+s+'</span>':c?'<span class="c">'+c+'</span>':k?'<span class="k">'+k+'</span>':f?'<span class="f">'+f+'</span>':'<span class="nm">'+n+'</span>');
 const LH=60,TOP=30;
 function tracer(cfg){
   const root=$('#'+cfg.id),code=$('[data-code]',root);let auto=null,prevVars={};
@@ -596,6 +597,7 @@ function pyRepr(x,inner){switch(x.t){
  case 'type':return "<class '"+x.v+"'>";
  case 'fn':return '<built-in function '+x.name+'>';
  case 'ufn':return '<function '+x.name+'>';
+ case 'file':return "<arquivo '"+x.name+"' modo '"+x.mode+"'>";
  default:return '?'}}
 const pyStr=x=>pyRepr(x,false);
 const isNum=x=>x.t==='int'||x.t==='float'||x.t==='bool';
@@ -605,7 +607,7 @@ const rangeLen=r=>Math.max(0,Math.ceil((r.b-r.a)/r.s));
 const tn=x=>x.t;
 
 /* ---------- tokens ---------- */
-const KW=new Set(['if','elif','else','while','for','in','and','or','not','True','False','None','pass','break','continue','is','def','return']);
+const KW=new Set(['if','elif','else','while','for','in','and','or','not','True','False','None','pass','break','continue','is','def','return','assert','with','as']);
 function tokLine(s,ln){const T=[];let i=0;
  while(i<s.length){const c=s[i];
   if(c===' '||c==='\t'){i++;continue}
@@ -691,7 +693,7 @@ function fmtSpec(x,spec){if(!spec)return pyStr(x);
  return s}
 
 /* ---------- blocos (indentação) ---------- */
-function parseProg(src){const raw=src.replace(/\r/g,'').split('\n');const L=[];
+function parseProg(src){src=src.replace(/\r/g,'').replace(/("""|''')([\s\S]*?)\1/g,(m,q,body)=>'"'+body.replace(/\\/g,'\\\\').replace(/"/g,'\\"').replace(/\n/g,'\\n')+'"'+'\n'.repeat((body.match(/\n/g)||[]).length));const raw=src.split('\n');const L=[];
  raw.forEach((s,i)=>{const t=s.replace(/\t/g,'    ');if(!t.trim()||t.trim().startsWith('#'))return;L.push({ind:t.length-t.trimStart().length,s:t.trim(),ln:i+1})});
  let p=0;
  function block(ind){const out=[];
@@ -712,10 +714,17 @@ function parseProg(src){const raw=src.replace(/\r/g,'').split('\n');const L=[];
   if(/^for\b/.test(s)){const m=/^for\s+([A-Za-z_]\w*)\s+in\s+(.+):$/.exec(s);if(!m)throw PyE('SyntaxError',s.endsWith(':')?'invalid syntax':"expected ':'");return{k:'for',ln,v:m[1],it:parseExpr(tokLine(m[2],ln),ln),b:sub(l)}}
   if(/^def\b/.test(s)){const m=/^def\s+([A-Za-z_À-ÿ][\wÀ-ÿ]*)\s*\(([^)]*)\)\s*:$/.exec(s);if(!m)throw PyE('SyntaxError',s.endsWith(':')?'invalid syntax':"expected ':'");const ps=m[2].split(',').map(x=>x.trim()).filter(Boolean);return{k:'def',ln,n:m[1],ps,b:sub(l)}}
   if(/^return\b/.test(s)){const r=s.slice(6).trim();return{k:'ret',ln,e:r?parseExpr(tokLine(r,ln),ln):null}}
+  if(/^assert\b/.test(s)){const T=tokLine(s.slice(6),ln);let d=0,ci=-1;T.forEach((t,i)=>{if('([{'.includes(t.v)&&t.k==='op')d++;if(')]}'.includes(t.v)&&t.k==='op')d--;if(t.v===','&&t.k==='op'&&d===0&&ci<0)ci=i});
+   if(!T.length)throw PyE('SyntaxError','invalid syntax');return{k:'assert',ln,c:parseExpr(ci<0?T:T.slice(0,ci),ln),m:ci<0?null:parseExpr(T.slice(ci+1),ln)}}
+  if(/^with\b/.test(s)){const m=/^with\s+(.+)\s+as\s+([A-Za-z_]\w*)\s*:$/.exec(s);if(!m)throw PyE('SyntaxError',s.endsWith(':')?'invalid syntax':"expected ':'");return{k:'with',ln,e:parseExpr(tokLine(m[1],ln),ln),v:m[2],b:sub(l)}}
   if(s==='pass')return{k:'pass',ln};if(s==='break')return{k:'break',ln};if(s==='continue')return{k:'continue',ln};
   const T=tokLine(s,ln);
   if(T.length>=2&&T[0].k==='name'&&T[1].k==='op'&&['=','+=','-=','*=','/=','//=','%=','**='].includes(T[1].v)){
    if(T.length===2)throw PyE('SyntaxError','invalid syntax');return{k:'set',ln,n:T[0].v,op:T[1].v,e:parseExpr(T.slice(2),ln)}}
+  {let d=0,eqi=-1,comma=false;T.forEach((t,i)=>{if('([{'.includes(t.v)&&t.k==='op')d++;if(')]}'.includes(t.v)&&t.k==='op')d--;if(d===0&&t.k==='op'&&t.v===','&&eqi<0)comma=true;if(d===0&&t.v==='='&&t.k==='op'&&eqi<0)eqi=i});
+   if(comma&&eqi>0){const ns=[];for(let i=0;i<eqi;i+=2){if(T[i].k!=='name'||(i+1<eqi&&T[i+1].v!==','))throw PyE('SyntaxError','invalid syntax');ns.push(T[i].v)}if(eqi===T.length-1)throw PyE('SyntaxError','invalid syntax');
+    let rhs=T.slice(eqi+1),dd=0,rc=false;rhs.forEach(t=>{if('([{'.includes(t.v)&&t.k==='op')dd++;if(')]}'.includes(t.v)&&t.k==='op')dd--;if(dd===0&&t.v===','&&t.k==='op')rc=true});
+    if(rc)rhs=[{k:'op',v:'['}].concat(rhs,[{k:'op',v:']'}]);return{k:'mset',ln,ns,e:parseExpr(rhs,ln)}}}
   {let d2=0;const ai=T.findIndex(t=>{if('([{'.includes(t.v)&&t.k==='op')d2++;if(')]}'.includes(t.v)&&t.k==='op')d2--;return d2===0&&t.k==='op'&&['=','+=','-=','*=','/=','//=','%=','**='].includes(t.v)});
    if(ai>1&&T[ai-1].v===']'){let lx=null;try{lx=parseExpr(T.slice(0,ai),ln)}catch(e){}if(lx&&lx.k==='idx'&&!lx.sl){if(ai===T.length-1)throw PyE('SyntaxError','invalid syntax');return{k:'setidx',ln,o:lx.o,i:lx.i,op:T[ai].v,e:parseExpr(T.slice(ai+1),ln)}}}}
   let dep=0;const eq=T.findIndex(t=>{if('([{'.includes(t.v)&&t.k==='op')dep++;if(')]}'.includes(t.v)&&t.k==='op')dep--;return t.v==='='&&dep===0});
@@ -730,7 +739,7 @@ function parseProg(src){const raw=src.replace(/\r/g,'').split('\n');const L=[];
 /* ---------- execução ---------- */
 const BRK={},CNT={};
 function pyRun(src,o={}){
- const inputs=(o.inputs||[]).slice(),G={},outArr=[''];let vars=G,depth=0;let steps=0,need=null,inUsed=0;
+ const FS=o.fs||PYFS;const inputs=(o.inputs||[]).slice(),G={},outArr=[''];let vars=G,depth=0;let steps=0,need=null,inUsed=0;
  const write=s=>{const parts=s.split('\n');outArr[outArr.length-1]+=parts[0];for(let i=1;i<parts.length;i++)outArr.push(parts[i])};
  const snap=()=>{const v={};for(const k in G)if(G[k].t!=='ufn')v[k]=G[k];if(vars!==G)for(const k in vars)v[k]=vars[k];return v};
  let curLn=0;const tick=ln=>{curLn=ln;if(++steps>20000)throw Object.assign(PyE('TimeoutError','o programa rodou demais (laço infinito?)'),{ln});o.onLine&&o.onLine(ln,snap(),outArr.slice())};
@@ -759,7 +768,7 @@ function pyRun(src,o={}){
    else if(b.t==='list')r=b.v.some(x=>eq(x,a));else if(b.t==='range')r=a.t==='int'&&iter(b).some(x=>x.v===a.v);else throw PyE('TypeError',"argument of type '"+b.t+"' is not iterable");return op==='in'?r:!r}
   let x,y;if(isNum(a)&&isNum(b)){x=numV(a);y=numV(b)}else if(a.t==='str'&&b.t==='str'){x=a.v;y=b.v}else throw PyE('TypeError',"'"+op+"' not supported between instances of '"+a.t+"' and '"+b.t+"'");
   return op==='<'?x<y:op==='>'?x>y:op==='<='?x<=y:x>=y}
- function iter(x){if(x.t==='list')return x.v.slice();if(x.t==='str')return [...x.v].map(PV.str);if(x.t==='range'){const r=[];for(let i=x.a;x.s>0?i<x.b:i>x.b;i+=x.s)r.push(PV.int(i));return r}throw PyE('TypeError',"'"+x.t+"' object is not iterable")}
+ function iter(x){if(x.t==='file'){fchk(x,'r');return flines(x).map(PV.str)}if(x.t==='list')return x.v.slice();if(x.t==='str')return [...x.v].map(PV.str);if(x.t==='range'){const r=[];for(let i=x.a;x.s>0?i<x.b:i>x.b;i+=x.s)r.push(PV.int(i));return r}throw PyE('TypeError',"'"+x.t+"' object is not iterable")}
  const toInt=(x,base)=>{if(x.t==='int')return x;if(x.t==='bool')return PV.int(x.v?1:0);if(x.t==='float'){if(!isFinite(x.v))throw PyE('OverflowError','cannot convert float infinity to integer');return PV.int(Math.trunc(x.v))}
   if(x.t==='str'){const s=x.v.trim().replace(/_/g,'');if(/^[+-]?\d+$/.test(s))return PV.int(parseInt(s,10));throw PyE('ValueError',"invalid literal for int() with base 10: "+pyRepr(x,true))}
   throw PyE('TypeError',"int() argument must be a string, a bytes-like object or a real number, not '"+x.t+"'")};
@@ -786,13 +795,33 @@ function pyRun(src,o={}){
   range:a=>{const n=a.map(x=>{if(x.t!=='int'&&x.t!=='bool')throw PyE('TypeError',"'"+x.t+"' object cannot be interpreted as an integer");return numV(x)});
    if(n.length===1)return{t:'range',a:0,b:n[0],s:1};if(n[2]===0)throw PyE('ValueError','range() arg 3 must not be zero');return{t:'range',a:n[0],b:n[1],s:n[2]||1}},
   list:a=>PV.list(a.length?iter(a[0]):[]),
+  open:(a,kw)=>{if(!a.length)throw PyE('TypeError',"open() missing required argument 'file'");const n=pyStr(a[0]),md=a[1]?pyStr(a[1]):kw.mode?pyStr(kw.mode):'r';
+   if(!['r','w','a'].includes(md))throw PyE('ValueError',"invalid mode: '"+md+"'");
+   if(md==='r'&&!(n in FS))throw PyE('FileNotFoundError',"[Errno 2] No such file or directory: '"+n+"'");
+   if(md==='w')FS[n]='';if(md==='a'&&!(n in FS))FS[n]='';return{t:'file',name:n,mode:md,pos:0,closed:false}},
  };
  const NEED={};
  const SM={upper:s=>PV.str(s.toUpperCase()),lower:s=>PV.str(s.toLowerCase()),strip:s=>PV.str(s.trim()),title:s=>PV.str(s.toLowerCase().replace(/(^|[^\wÀ-ÿ])([\wÀ-ÿ])/g,(m,a,b)=>a+b.toUpperCase())),
   capitalize:s=>PV.str(s.charAt(0).toUpperCase()+s.slice(1).toLowerCase()),isdigit:s=>PV.bool(/^\d+$/.test(s)),isalpha:s=>PV.bool(/^[A-Za-zÀ-ÿ]+$/.test(s)),
   replace:(s,a)=>PV.str(s.split(pyStr(a[0])).join(pyStr(a[1]))),count:(s,a)=>PV.int(s.split(pyStr(a[0])).length-1),startswith:(s,a)=>PV.bool(s.startsWith(pyStr(a[0]))),endswith:(s,a)=>PV.bool(s.endsWith(pyStr(a[0]))),
   join:(s,a)=>PV.str(iter(a[0]).map(x=>{if(x.t!=='str')throw PyE('TypeError','sequence item 0: expected str instance, '+x.t+' found');return x.v}).join(s)),
-  split:(s,a)=>PV.list((a[0]?s.split(pyStr(a[0])):s.trim().split(/\s+/).filter(Boolean)).map(PV.str))};
+  split:(s,a)=>PV.list((a[0]&&a[0].t!=='NoneType'?s.split(pyStr(a[0])):s.trim().split(/\s+/).filter(Boolean)).map(PV.str)),
+  find:(s,a)=>PV.int(s.indexOf(pyStr(a[0]),a[1]?numV(a[1]):0)),
+  index:(s,a)=>{const i=s.indexOf(pyStr(a[0]));if(i<0)throw PyE('ValueError','substring not found');return PV.int(i)},
+  lstrip:(s,a)=>PV.str(a[0]?s.replace(new RegExp('^['+pyStr(a[0]).replace(/[\]\\^-]/g,'\\$&')+']+'),''):s.replace(/^\s+/,'')),
+  rstrip:(s,a)=>PV.str(a[0]?s.replace(new RegExp('['+pyStr(a[0]).replace(/[\]\\^-]/g,'\\$&')+']+$'),''):s.replace(/\s+$/,'')),
+  isupper:s=>PV.bool(/[A-ZÀ-Þ]/.test(s)&&s===s.toUpperCase()),islower:s=>PV.bool(/[a-zß-ÿ]/.test(s)&&s===s.toLowerCase()),
+  isnumeric:s=>PV.bool(/^\d+$/.test(s)),isalnum:s=>PV.bool(/^[A-Za-zÀ-ÿ0-9]+$/.test(s)),swapcase:s=>PV.str([...s].map(c=>c===c.toUpperCase()?c.toLowerCase():c.toUpperCase()).join('')),
+  zfill:(s,a)=>PV.str(s.padStart(numV(a[0]),'0')),center:(s,a)=>{const w=numV(a[0]),f=a[1]?pyStr(a[1]):' ',n=Math.max(0,w-s.length);return PV.str(f.repeat(n>>1)+s+f.repeat(n-(n>>1)))},
+  ljust:(s,a)=>PV.str(s.padEnd(numV(a[0]),a[1]?pyStr(a[1]):' ')),rjust:(s,a)=>PV.str(s.padStart(numV(a[0]),a[1]?pyStr(a[1]):' '))};
+ SM.strip=(s,a)=>PV.str(a&&a[0]?SM.rstrip(SM.lstrip(s,a).v,a).v:s.trim());
+ const fchk=(f,m)=>{if(f.closed)throw PyE('ValueError','I/O operation on closed file.');if(m==='r'&&f.mode!=='r')throw PyE('UnsupportedOperation','not readable');if(m==='w'&&f.mode==='r')throw PyE('UnsupportedOperation','not writable')};
+ const flines=f=>{const t=FS[f.name].slice(f.pos);f.pos=FS[f.name].length;return t.match(/[^\n]*\n|[^\n]+$/g)||[]};
+ const FM={read:f=>{fchk(f,'r');const t=FS[f.name].slice(f.pos);f.pos=FS[f.name].length;return PV.str(t)},
+  readline:f=>{fchk(f,'r');const t=FS[f.name],i=t.indexOf('\n',f.pos),e=i<0?t.length:i+1;const r=t.slice(f.pos,e);f.pos=e;return PV.str(r)},
+  readlines:f=>{fchk(f,'r');return PV.list(flines(f).map(PV.str))},
+  write:(f,a)=>{fchk(f,'w');if(!a[0]||a[0].t!=='str')throw PyE('TypeError','write() argument must be str, not '+(a[0]?a[0].t:'nothing'));FS[f.name]+=a[0].v;return PV.int(a[0].v.length)},
+  close:f=>{f.closed=true;return PV.none}};
  const srt=(xs,rev)=>{const r=xs.slice().sort((a,b)=>cmp('<',a,b)?-1:cmp('<',b,a)?1:0);if(rev)r.reverse();return r};
  const LM={append:(v,a)=>{v.push(a[0]);return PV.none},
   pop:(v,a)=>{if(!v.length)throw PyE('IndexError','pop from empty list');let i=a.length?numV(a[0]):v.length-1;if(i<0)i+=v.length;if(i<0||i>=v.length)throw PyE('IndexError','pop index out of range');return v.splice(i,1)[0]},
@@ -806,9 +835,9 @@ function pyRun(src,o={}){
  const RET={};
  function callU(f,a){if(a.length!==f.ps.length)throw PyE('TypeError',f.name+'() takes '+f.ps.length+' positional argument'+(f.ps.length===1?'':'s')+' but '+a.length+(a.length===1?' was':' were')+' given');
   if(++depth>150)throw PyE('RecursionError','maximum recursion depth exceeded');
-  const saved=vars;vars={};f.ps.forEach((n,i)=>vars[n]=a[i]);let r=PV.none;
+  const saved=vars,sLn=curLn;vars={};f.ps.forEach((n,i)=>vars[n]=a[i]);let r=PV.none;
   try{exec(f.b)}catch(x){if(x===RET)r=RET.v;else{vars=saved;depth--;throw x}}
-  vars=saved;depth--;return r}
+  vars=saved;depth--;curLn=sLn;return r}
  function ev(e){switch(e.k){
   case 'lit':return e.v;
   case 'name':if(e.n in vars)return vars[e.n];if(vars!==G&&e.n in G)return G[e.n];if(B[e.n])return{t:'fn',name:e.n};throw PyE('NameError',"name '"+e.n+"' is not defined");
@@ -824,7 +853,7 @@ function pyRun(src,o={}){
    if(e.sl){const n=arr.length;const st=e.st?numV(ev(e.st)):1;if(st===0)throw PyE('ValueError','slice step cannot be zero');if(st!==1){let i=e.i?numV(ev(e.i)):(st>0?0:n-1),j=e.j?numV(ev(e.j)):(st>0?n:-n-1);if(e.i&&i<0)i+=n;if(e.j&&j<0)j+=n;const r=[];for(let k=i;st>0?k<Math.min(j,n):k>Math.max(j,-1);k+=st)if(k>=0&&k<n)r.push(arr[k]);return o.t==='str'?PV.str(r.join('')):PV.list(r)}let i=e.i?numV(ev(e.i)):0,j=e.j?numV(ev(e.j)):n;if(i<0)i+=n;if(j<0)j+=n;const r=arr.slice(Math.max(0,i),Math.max(0,j));return o.t==='str'?PV.str(r.join('')):PV.list(r)}
    const iv=ev(e.i);if(iv.t!=='int')throw PyE('TypeError',(o.t==='str'?'string':'list')+' indices must be integers, not '+iv.t);let i=iv.v;if(i<0)i+=arr.length;
    if(i<0||i>=arr.length)throw PyE('IndexError',(o.t==='str'?'string':'list')+' index out of range');return o.t==='str'?PV.str(arr[i]):arr[i]}
-  case 'attr':{const o=ev(e.o);if(o.t==='str'&&SM[e.n])return{t:'meth',f:a=>SM[e.n](o.v,a)};if(o.t==='list'&&LM[e.n])return{t:'meth',f:a=>LM[e.n](o.v,a)};
+  case 'attr':{const o=ev(e.o);if(o.t==='str'&&SM[e.n])return{t:'meth',f:a=>SM[e.n](o.v,a)};if(o.t==='list'&&LM[e.n])return{t:'meth',f:a=>LM[e.n](o.v,a)};if(o.t==='file'&&FM[e.n])return{t:'meth',f:a=>FM[e.n](o,a)};
    throw PyE('AttributeError',"'"+o.t+"' object has no attribute '"+e.n+"'")}
   case 'call':{const f=ev(e.f);const a=e.args.map(ev),kw={};for(const k in e.kw)kw[k]=ev(e.kw[k]);
    if(f.t==='meth')return f.f(a,kw);if(f.t==='ufn')return callU(f,a);if(f.t==='fn')return B[f.name](a,kw);if(f.t==='type')return B[f.v]?B[f.v](a,kw):PV.none;
@@ -839,6 +868,9 @@ function pyRun(src,o={}){
    case 'def':tick(s.ln);vars[s.n]={t:'ufn',name:s.n,ps:s.ps,b:s.b};break;
    case 'ret':{tick(s.ln);if(vars===G)throw PyE('SyntaxError',"'return' outside function");RET.v=s.e?ev(s.e):PV.none;throw RET}
    case 'pass':tick(s.ln);break;
+   case 'assert':{tick(s.ln);if(!truthy(ev(s.c)))throw PyE('AssertionError',s.m?pyStr(ev(s.m)):'');break}
+   case 'mset':{tick(s.ln);const v=ev(s.e);const xs=iter(v);if(xs.length!==s.ns.length)throw PyE('ValueError',xs.length>s.ns.length?'too many values to unpack (expected '+s.ns.length+')':'not enough values to unpack (expected '+s.ns.length+', got '+xs.length+')');s.ns.forEach((n,i)=>vars[n]=xs[i]);break}
+   case 'with':{tick(s.ln);const f=ev(s.e);vars[s.v]=f;try{exec(s.b)}finally{if(f.t==='file')f.closed=true}break}
    case 'break':tick(s.ln);throw BRK;
    case 'continue':tick(s.ln);throw CNT;
    case 'if':{for(const arm of s.arms){tick(arm.ln);let c;try{c=ev(arm.c)}catch(x){x.ln=arm.ln;throw x}if(truthy(c)){exec(arm.b);return}}if(s.els){tick(s.els.ln);exec(s.els.b)}break}
@@ -857,14 +889,16 @@ function pyRun(src,o={}){
  return{out:outArr,vars:snap(),used:inUsed}}
 
 /* mostra variáveis do jeito do tracer: textos com aspas */
-const pyShowVars=v=>{const r={};for(const k in v)r[k]=v[k].t==='str'?'"'+v[k].v+'"':pyRepr(v[k],true);return r};
+const pyShowVars=v=>{const r={};for(const k in v)r[k]=v[k].t==='str'?'"'+v[k].v.replace(/\n/g,'\\n')+'"':v[k].t==='file'?'arquivo '+v[k].name:pyRepr(v[k],true);return r};
+/* arquivos de mentirinha, guardados na memória da página (como o disco do Colab) */
+const PYFS={};
 
 /* gera os passos do tracer rodando o código de verdade.
    notes: lista de narrações (texto ou [texto,pose]) na ordem dos passos; o que faltar fica vazio. */
-function autoTrace(code,inputs,notes){const T=[];let prevOut=[];
- const r=pyRun(code.join('\n'),{inputs,onLine(l,v){T.push({l:l-1,v:pyShowVars(v),o:null})}});
+function autoTrace(code,inputs,notes,files){const T=[];let prevOut=[];const fs0=files||{};
+ const r=pyRun(code.join('\n'),{inputs,fs:Object.assign({},fs0),onLine(l,v){T.push({l:l-1,v:pyShowVars(v),o:null})}});
  /* a saída de cada passo é a saída antes do próximo passo */
- const outs=[];pyRun(code.join('\n'),{inputs,onLine(l,v,out){outs.push(out.slice())}});
+ const outs=[];pyRun(code.join('\n'),{inputs,fs:Object.assign({},fs0),onLine(l,v,out){outs.push(out.slice())}});
  T.forEach((t,i)=>{const o=i+1<outs.length?outs[i+1]:r.out;t.o=o.filter((x,j)=>x!==''||j<o.length-1);
    const vNext=i+1<T.length?T[i+1].v:pyShowVars(r.vars);t.v=vNext;
    const n=notes&&notes[i];t.n=Array.isArray(n)?n[0]:(n||'');t.p=Array.isArray(n)?n[1]:(i===T.length-1?'happy':'neutral')});

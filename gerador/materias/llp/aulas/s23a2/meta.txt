@@ -1,0 +1,2 @@
+Semana 23, aulas 2 e 3: programas feitos de funções
+Quiz diagnóstico de volta das férias e prática montando calculadora, conversor e validador de senha só com funções, com passo a passo e laboratório de Python guiados pelo pinguim Algo. Navega com setas como um deck de slides.

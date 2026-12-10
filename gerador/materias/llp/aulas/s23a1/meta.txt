@@ -1,0 +1,2 @@
+Semana 23, aula 1: funções por dentro
+Retomada depois das férias: a história do Python, um len feito à mão, a pilha de chamadas de funções que chamam funções e a turma explicando exemplos, com o pinguim Algo. Navega com setas como um deck de slides.

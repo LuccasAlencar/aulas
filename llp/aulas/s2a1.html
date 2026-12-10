@@ -303,7 +303,8 @@ b{font-weight:800}
 .sitem .ans{margin-left:auto;font:700 24px Nunito;border-radius:999px;padding:4px 18px;background:var(--ice);color:var(--ink2);transition:background .3s,color .3s}
 .sitem .ans.on{background:var(--teal);color:#fff}
 .sitem .ans.on.no{background:#e4572e;color:#fff}
-.var.xlong{max-width:100%}.var.xlong .vv{font-size:15px;line-height:40px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.var.xlong{max-width:100%}
+.lab-files{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}.lab-files .lf{background:#fffaf0;border:2px dashed #ff8a2a;border-radius:12px;padding:6px 12px;color:#0d2a44;font-size:17px}.lab-files pre{margin:4px 0 0;font:500 16px 'JetBrains Mono',monospace;white-space:pre-wrap;max-height:150px;overflow:auto}.var.xlong .vv{font-size:15px;line-height:40px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 </style>
 </head>
 <body>
@@ -494,7 +495,7 @@ addEventListener('resize',fit);fit();
 
 /* ===== tracer: o Algo anda linha a linha ===== */
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
-const hl=src=>esc(src).replace(/(f?"[^"]*")|(#.*$)|\b(for|in|if|else|elif|while|def|return|and|or|not|True|False|None|break|continue|pass)\b|\b(print|range|input|int|float|str|bool|type|round|len|abs|max|min|sum|sorted|list)\b|\b(\d+(?:\.\d+)?)\b/g,(m,s,c,k,f,n)=>s?'<span class="s">'+s+'</span>':c?'<span class="c">'+c+'</span>':k?'<span class="k">'+k+'</span>':f?'<span class="f">'+f+'</span>':'<span class="nm">'+n+'</span>');
+const hl=src=>esc(src).replace(/(f?"[^"]*")|(#.*$)|\b(for|in|if|else|elif|while|def|return|and|or|not|True|False|None|break|continue|pass|assert|with|as)\b|\b(print|range|input|int|float|str|bool|type|round|len|abs|max|min|sum|sorted|list|open)\b|\b(\d+(?:\.\d+)?)\b/g,(m,s,c,k,f,n)=>s?'<span class="s">'+s+'</span>':c?'<span class="c">'+c+'</span>':k?'<span class="k">'+k+'</span>':f?'<span class="f">'+f+'</span>':'<span class="nm">'+n+'</span>');
 const LH=60,TOP=30;
 function tracer(cfg){
   const root=$('#'+cfg.id),code=$('[data-code]',root);let auto=null,prevVars={};

@@ -1,0 +1,126 @@
+<!-- 1 CAPA -->
+<section class="slide cover" id="capa">
+  <div class="berg" style="left:900px;bottom:0;width:420px;height:300px"></div>
+  <div class="berg" style="left:1250px;bottom:0;width:300px;height:420px;background:#c6e3ee"></div>
+  <div class="kicker">Semana 23 · Aula 1</div>
+  <h1 style="max-width:1000px">De volta! Funções por dentro</h1>
+  <p class="big">Férias acabaram, o Algo voltou bronzeado (de pinguim, claro). Bora relembrar as funções e descobrir um segredo: o print, o len e o input também são funções que alguém escreveu.</p>
+  <div class="floe"></div>
+  <div class="algo" data-pose="wave"></div>
+</section>
+
+<!-- 2 GANCHO -->
+<section class="slide hot" id="gancho">
+  <div class="kicker">Uma pergunta que ninguém faz</div>
+  <h2>Quem escreveu o print?</h2>
+  <div class="g3" style="max-width:1400px">
+    <div class="kcard" data-at="1"><h3>print("Oi")</h3><p>Você chama, ele aparece na tela. Mas onde está o código que faz isso?</p></div>
+    <div class="kcard" data-at="2"><h3>len("Algo")</h3><p>Devolve 4. Alguém escreveu um laço lá dentro que conta letra por letra.</p></div>
+    <div class="kcard" data-at="3"><h3>input("Nome: ")</h3><p>Espera você digitar e devolve um texto. Também é uma função!</p></div>
+  </div>
+  <p class="big" data-at="4" style="margin-top:26px;max-width:1300px">Você usa tudo isso sem saber como funciona por dentro. E tudo bem: é exatamente para isso que as funções existem. Quem usa só precisa saber <b>o que entra e o que sai</b>.</p>
+  <div class="algo" data-pose="think" data-poses="0:think,4:happy" style="position:absolute;right:50px;bottom:24px;width:130px"></div>
+</section>
+
+<!-- 3 HISTÓRIA -->
+<section class="slide" id="historia">
+  <div class="kicker">De onde vem: o Python</div>
+  <h2>Um projeto de férias que mudou o mundo</h2>
+  <div class="tl-card" style="height:auto;grid-template-columns:560px 1fr">
+    <div class="tl-art" style="height:500px"><svg viewBox="0 0 560 500" aria-label="Um monitor antigo em uma mesa com uma árvore de Natal ao lado; na tela, o prompt do Python com print Olá">
+      <rect width="560" height="500" fill="#e6f3f8"/>
+      <rect x="0" y="400" width="560" height="100" fill="#cfe8f1"/>
+      <path d="M455 170l-55 110h110z" fill="#17a398"/><path d="M455 220l-65 120h130z" fill="#139080"/><rect x="445" y="340" width="20" height="40" fill="#8a6a40"/>
+      <circle cx="430" cy="250" r="7" fill="#ff8a2a"/><circle cx="480" cy="300" r="7" fill="#ff8a2a"/><circle cx="450" cy="320" r="7" fill="#fff"/><path d="M455 150l7 14 15 2-11 10 3 15-14-7-14 7 3-15-11-10 15-2z" fill="#ffc94a"/>
+      <rect x="50" y="120" width="330" height="240" rx="20" fill="#d9cdb4" stroke="#8a7a5a" stroke-width="4"/>
+      <rect x="75" y="145" width="280" height="180" rx="10" fill="#0d2a44"/>
+      <g font-family="JetBrains Mono" font-size="18" fill="#7fe0c8"><text x="92" y="185">&gt;&gt;&gt; print("Olá")</text><text x="92" y="215" fill="#fff">Olá</text><text x="92" y="245">&gt;&gt;&gt; len("Algo")</text><text x="92" y="275" fill="#fff">4</text><text x="92" y="305">&gt;&gt;&gt; _</text></g>
+      <rect x="180" y="360" width="70" height="40" fill="#b8ab90"/><rect x="130" y="395" width="170" height="16" rx="6" fill="#8a7a5a"/>
+    </svg></div>
+    <div class="tl-txt">
+      <div class="yr">Holanda, Natal de 1989</div><h3>Guido e o Circo Voador</h3>
+      <p>Em dezembro de 1989, o programador holandês <b>Guido van Rossum</b> estava de folga no Natal e, para passar o tempo, começou a criar uma linguagem nova. Queria algo fácil de ler, quase como inglês. Em 1991 ela foi lançada.</p>
+      <p style="margin-top:12px" data-at="1">O nome não tem nada a ver com cobra: Guido era fã de um grupo de comédia britânico, o <b>Monty Python's Flying Circus</b>. Hoje o Python roda no Instagram, no YouTube, em pesquisas da NASA e na inteligência artificial.</p>
+      <p class="why" data-at="2">E o print? Ele foi escrito pela equipe do Python, em outra linguagem chamada C, com centenas de linhas. Você chama em uma linha só. Isso é o poder de uma função: alguém resolve o problema uma vez, e o mundo inteiro reaproveita.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 4 TRACER MEU LEN -->
+<section class="slide alt" id="tlen">
+  <div class="kicker">Por dentro: criando o nosso próprio len</div>
+  <h2>Se o len não existisse, a gente escrevia</h2>
+  <div class="tr-body">
+    <div class="code" data-code></div>
+    <div class="side">
+      <div class="panel"><h3>Memória</h3><div class="vars" data-vars></div></div>
+      <div class="panel" style="flex:1"><h3>Tela</h3><div class="term" data-term></div></div>
+    </div>
+  </div>
+  <div class="foot"><div class="narr" data-narr></div><div class="btns">
+    <button class="btn" data-act="back" aria-label="Passo anterior">‹</button>
+    <button class="btn main" data-act="next">Próximo passo</button>
+    <button class="btn" data-act="reset" aria-label="Recomeçar">↺</button></div></div>
+</section>
+
+<!-- 5 PILHA -->
+<section class="slide" id="pilha">
+  <div class="kicker">Função que chama função</div>
+  <h2>A pilha de pratos do Python</h2>
+  <div class="duo2" style="grid-template-columns:640px 1fr;gap:40px;max-width:1420px;align-items:start">
+    <div class="code" id="pl-code" style="padding:18px 26px;font-size:24px;line-height:36px;white-space:pre"></div>
+    <div>
+      <div id="pl-stack" style="height:330px;display:flex;flex-direction:column-reverse;align-items:center;gap:8px;border-bottom:8px solid #0d2a44;padding-bottom:8px"></div>
+      <p class="big" id="pl-txt" style="margin-top:20px;font-size:28px;min-height:120px"></p>
+    </div>
+  </div>
+</section>
+
+<!-- 6 TRACER BOLETIM -->
+<section class="slide alt" id="tbol">
+  <div class="kicker">Agora no passo a passo</div>
+  <h2>Cada chamada ganha seu quarto</h2>
+  <div class="tr-body">
+    <div class="code" data-code></div>
+    <div class="side">
+      <div class="panel"><h3>Memória</h3><div class="vars" data-vars></div></div>
+      <div class="panel" style="flex:1"><h3>Tela</h3><div class="term" data-term></div></div>
+    </div>
+  </div>
+  <div class="foot"><div class="narr" data-narr></div><div class="btns">
+    <button class="btn" data-act="back" aria-label="Passo anterior">‹</button>
+    <button class="btn main" data-act="next">Próximo passo</button>
+    <button class="btn" data-act="reset" aria-label="Recomeçar">↺</button></div></div>
+</section>
+
+<!-- 7 TURMA EXPLICA -->
+<section class="slide hot" id="explica">
+  <div class="kicker">Agora quem explica é você</div>
+  <h2>O que cada chamada devolve?</h2>
+  <div class="g3" style="max-width:1420px">
+    <div class="kcard"><div class="code" style="padding:12px 18px;font-size:22px;line-height:32px;white-space:pre">def dobro(x):
+    return x * 2
+
+print(dobro(dobro(2)))</div><div class="ex"><span class="ans" data-r="1">8: dobro(2) é 4, dobro(4) é 8</span></div></div>
+    <div class="kcard"><div class="code" style="padding:12px 18px;font-size:22px;line-height:32px;white-space:pre">def par(n):
+    return n % 2 == 0
+
+print(par(7))</div><div class="ex"><span class="ans" data-r="2">False: 7 % 2 é 1</span></div></div>
+    <div class="kcard"><div class="code" style="padding:12px 18px;font-size:22px;line-height:32px;white-space:pre">def oi(nome):
+    print("Oi,", nome)
+
+r = oi("Bia")
+print(r)</div><div class="ex"><span class="ans" data-r="3">Oi, Bia e depois None</span></div></div>
+  </div>
+  <p class="big" data-at="4" style="margin-top:22px;max-width:1300px">Antes de clicar, alguém da turma explica em voz alta. Errou? Ótimo, é aí que todo mundo aprende.</p>
+  <div class="algo" data-pose="think" data-poses="0:think,4:happy" style="position:absolute;right:40px;bottom:20px;width:120px"></div>
+</section>
+
+<!-- 8 FIM -->
+<section class="slide cover" id="fim">
+  <div class="kicker">Pra fechar</div>
+  <h2 style="font-size:58px;max-width:1000px">Toda função que você usa foi escrita por alguém. Agora você também escreve as suas.</h2>
+  <p class="big" style="margin-top:30px;max-width:900px">Na próxima aula tem um quiz para ver o que ficou das férias e a gente monta programas inteiros só com funções.</p>
+  <div class="floe"></div>
+  <div class="algo" data-pose="wave"></div>
+</section>
