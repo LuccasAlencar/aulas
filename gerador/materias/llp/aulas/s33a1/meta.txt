@@ -1,0 +1,2 @@
+Semana 33, aula 1: devolutiva da avaliação
+Os erros mais comuns da avaliação do 3º bimestre explicados com o pinguim Algo: print no lugar de return, texto que não muda, fatia curta, modo w que apaga, comparar números como texto e write sem quebra de linha. Navega com setas como um deck de slides.

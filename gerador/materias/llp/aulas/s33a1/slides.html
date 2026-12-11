@@ -1,0 +1,102 @@
+<!-- 1 CAPA -->
+<section class="slide cover" id="capa">
+  <div class="berg" style="left:900px;bottom:0;width:420px;height:300px"></div>
+  <div class="berg" style="left:1250px;bottom:0;width:300px;height:420px;background:#c6e3ee"></div>
+  <div class="kicker">Semana 33 · Aula 1</div>
+  <h1 style="max-width:1000px">Devolutiva: aprendendo com os erros</h1>
+  <p class="big">A prova voltou! Hoje a gente não procura culpado: a gente caça os erros que mais apareceram, entende por que eles acontecem e conserta todo mundo junto.</p>
+  <div class="floe"></div>
+  <div class="algo" data-pose="wave"></div>
+</section>
+
+<!-- 2 COMBINADO -->
+<section class="slide hot" id="combinado">
+  <div class="kicker">Antes de olhar a nota</div>
+  <h2>Erro é pista, não é castigo</h2>
+  <div class="steps">
+    <div class="stp" data-at="1"><div class="n">1</div><div><h3>Programador profissional erra o dia inteiro</h3><p>A diferença é que ele sabe ler o erro, achar a linha e consertar. É isso que a gente vai treinar hoje.</p></div></div>
+    <div class="stp" data-at="2"><div class="n">2</div><div><h3>Olha a questão, não só o número</h3><p>Pega a sua prova e marca as questões que você errou. Elas vão aparecer aqui na tela.</p></div></div>
+    <div class="stp" data-at="3"><div class="n">3</div><div><h3>Corrige com outra cor</h3><p>Escreve a correção do lado, com caneta de outra cor. Assim você lembra do caminho certo.</p></div></div>
+  </div>
+  <div class="algo" data-pose="think" data-poses="0:think,3:happy" style="position:absolute;right:110px;bottom:70px;width:210px"></div>
+</section>
+
+<!-- 3 ERROS 1 E 2 -->
+<section class="slide" id="erros1">
+  <div class="kicker">Os campeões de erro, parte 1</div>
+  <h2>A função que só mostra e o texto que não muda</h2>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:30px;max-width:1420px">
+    <div class="kcard"><h3>Erro 1: print no lugar de return</h3>
+      <div class="code" style="padding:14px 20px;font-size:28px;line-height:40px;white-space:pre;margin-top:10px">def dobro(x):
+    print(x * 2)
+r = dobro(5) + 1</div>
+      <p style="margin-top:14px;font-size:24px;line-height:1.4" data-at="1">A função mostra 10, mas não <b>devolve</b> nada: r recebe None e o + 1 dá <b>TypeError</b>. Troca o print por <span class="mono">return x * 2</span>.</p></div>
+    <div class="kcard"><h3>Erro 2: o upper perdido</h3>
+      <div class="code" style="padding:14px 20px;font-size:28px;line-height:40px;white-space:pre;margin-top:10px">nome = "ana"
+nome.upper()
+print(nome)</div>
+      <p style="margin-top:14px;font-size:24px;line-height:1.4" data-at="2">Mostra "ana" ainda! Texto não muda sozinho: o upper cria um texto novo. Guarda ele: <span class="mono">nome = nome.upper()</span>.</p></div>
+  </div>
+  <div class="algo" data-pose="oops" data-poses="0:oops,2:happy" style="position:absolute;right:40px;bottom:20px;width:120px"></div>
+</section>
+
+<!-- 4 ERROS 3 E 4 -->
+<section class="slide alt" id="erros2">
+  <div class="kicker">Os campeões de erro, parte 2</div>
+  <h2>A fatia curta e o arquivo que sumiu</h2>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:30px;max-width:1420px">
+    <div class="kcard"><h3>Erro 3: queria "ping"</h3>
+      <div class="code" style="padding:14px 20px;font-size:28px;line-height:40px;white-space:pre;margin-top:10px">p = "pinguim"
+print(p[0:3])</div>
+      <p style="margin-top:14px;font-size:24px;line-height:1.4" data-at="1">Mostra só "pin". Na fatia, o fim <b>não entra</b>: para pegar as posições 0 a 3, escreve <span class="mono">p[0:4]</span> ou <span class="mono">p[:4]</span>.</p></div>
+    <div class="kcard"><h3>Erro 4: cadastrar um aluno novo</h3>
+      <div class="code" style="padding:14px 20px;font-size:28px;line-height:40px;white-space:pre;margin-top:10px">with open("turma.csv", "w") as arq:
+    arq.write("Zé,9\n")</div>
+      <p style="margin-top:14px;font-size:24px;line-height:1.4" data-at="2">O "w" <b>apagou a turma inteira</b> e deixou só o Zé! Para acrescentar no fim, o modo certo é <span class="mono">"a"</span>.</p></div>
+  </div>
+  <div class="algo" data-pose="oops" data-poses="0:oops,2:happy" style="position:absolute;right:40px;bottom:20px;width:120px"></div>
+</section>
+
+<!-- 5 TRACER ACUMULADOR -->
+<section class="slide" id="tbug">
+  <div class="kicker">Erro 5: comparando texto com texto</div>
+  <h2>Por que o maior deu 9 e não 10?</h2>
+  <div class="tr-body">
+    <div class="code" data-code></div>
+    <div class="side">
+      <div class="panel"><h3>Memória</h3><div class="vars" data-vars></div></div>
+      <div class="panel" style="flex:1"><h3>Tela</h3><div class="term" data-term></div></div>
+    </div>
+  </div>
+  <div class="foot"><div class="narr" data-narr></div><div class="btns">
+    <button class="btn" data-act="back" aria-label="Passo anterior">‹</button>
+    <button class="btn main" data-act="next">Próximo passo</button>
+    <button class="btn" data-act="reset" aria-label="Recomeçar">↺</button></div></div>
+</section>
+
+<!-- 6 ERRO 6 -->
+<section class="slide hot" id="erros3">
+  <div class="kicker">Erro 6: o write não pula linha</div>
+  <h2>Por que o relatório saiu numa linha só?</h2>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:30px;max-width:1420px">
+    <div class="kcard"><h3>Como estava</h3>
+      <div class="code" style="padding:14px 20px;font-size:28px;line-height:40px;white-space:pre;margin-top:10px">for nome in ["Ana", "Beto"]:
+    arq.write(nome)</div>
+      <p style="margin-top:14px;font-size:24px;line-height:1.4" data-at="1">O arquivo fica <b>"AnaBeto"</b>, tudo grudado. Diferente do print, o write escreve só o que você mandar.</p></div>
+    <div class="kcard"><h3>Consertado</h3>
+      <div class="code" style="padding:14px 20px;font-size:28px;line-height:40px;white-space:pre;margin-top:10px">for nome in ["Ana", "Beto"]:
+    arq.write(nome + "\n")</div>
+      <p style="margin-top:14px;font-size:24px;line-height:1.4" data-at="2">Com o <b>\n</b> no final, cada nome ganha a sua linha.</p></div>
+  </div>
+  <p class="big" data-at="3" style="margin-top:22px;max-width:1300px">Agora é com vocês: cada um refaz as questões que errou, e quem acertou tudo ajuda um colega.</p>
+  <div class="algo" data-pose="think" data-poses="0:think,2:happy" style="position:absolute;right:40px;bottom:20px;width:120px"></div>
+</section>
+
+<!-- 7 FIM -->
+<section class="slide cover" id="fim">
+  <div class="kicker">Pra fechar</div>
+  <h2 style="font-size:58px;max-width:1000px">Cada erro que você entendeu hoje é um erro que você não vai repetir.</h2>
+  <p class="big" style="margin-top:30px;max-width:900px">Na próxima aula tem uma <b>disputa rápida</b>, os exercícios-chave refeitos e o último tempo para as pendências da Tarefa do bimestre.</p>
+  <div class="floe"></div>
+  <div class="algo" data-pose="wave"></div>
+</section>
