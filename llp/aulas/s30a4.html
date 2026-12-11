@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Semana 30, aula 4: revisão e Tarefa</title>
+<meta name="claude:search" content="Revisão rápida de escrever arquivos e ler CSV, um passo a passo montando uma planilha do zero e o cronômetro para a Tarefa da semana, com o pinguim Algo. Navega com setas como um deck de slides.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: um professor animado de ensino médio; leve, claro, sem infantilizar.
+IDEA: um diário de expedição polar: o pinguim Algo atravessa a história e o código passo a passo.
+PICTURE: o próprio Algo (SVG com poses) andando sobre linhas do tempo, diagramas e linhas de código.
+COLOUR and TYPE: gelo #e6f3f8, tinta #0d2a44, laranja do bico #ff8a2a, verde-água do cachecol #17a398; Fredoka + Nunito + JetBrains Mono.
+LAYOUT: palco fixo 16:9 (1600x900) escalado para a tela; cada slide uma ideia; código claro com o Algo na margem.
+
+SISTEMA PARA REUSAR:
+- Um slide = <section class="slide" id="...">. Elementos com data-at="n" aparecem no clique n.
+- Mascote: <div class="algo" data-pose="neutral|think|confused|happy|wave|walk"></div>. Troque com setPose(el,'happy').
+- Slide de código: tracer({id, code:[linhas], trace:[{l,v,o,p,n}]}) faz o Algo andar linha a linha.
+*/
+:root{--ice:#e6f3f8;--ice2:#cfe8f1;--ink:#0d2a44;--ink2:#3c5a74;--orange:#ff8a2a;--orange2:#ffb26b;--teal:#17a398;--paper:#fbfdfe;--pink:#ff9fb3;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#0a1f33;overflow:hidden}
+body{font:500 28px/1.4 Nunito,system-ui,sans-serif;color:var(--ink)}
+#viewport{position:fixed;inset:0;overflow:hidden;transition:background .45s}
+#stage{width:1600px;height:900px;position:absolute;left:50%;top:50%;transform-origin:center;overflow:hidden}
+.slide{position:absolute;inset:0;padding:64px 88px;background:var(--ice);opacity:0;visibility:hidden;transition:opacity .45s,visibility 0s .45s;display:flex;flex-direction:column}
+.slide.on{opacity:1;visibility:visible;transition:opacity .45s}
+.slide.alt{background:var(--ice2)}.slide.hot{background:var(--orange)}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;font-weight:600;margin:0;line-height:1.05;text-wrap:balance}
+h1{font-size:96px}h2{font-size:60px;margin-bottom:28px}h3{font-size:36px}
+p{margin:0}.big{font-size:40px;line-height:1.3}.small{font-size:22px;color:var(--ink2)}
+.kicker{font-family:Fredoka;font-weight:500;font-size:26px;color:var(--teal);margin-bottom:10px}
+.hot .kicker{color:var(--ink)}
+b{font-weight:800}
+[data-at]{opacity:0;transform:translateY(18px);transition:opacity .45s,transform .45s}
+[data-at].shown{opacity:1;transform:none}
+
+/* ---------- Algo ---------- */
+.algo{width:160px;aspect-ratio:200/250;position:relative}
+.algo svg{width:100%;height:100%;overflow:visible;display:block}
+.a-coat,.a-fl path{fill:var(--ink)}.a-belly,.a-face{fill:#fff}.a-feet ellipse,.a-beak{fill:var(--orange)}
+.a-scarf{fill:var(--teal)}.a-cheek{fill:var(--pink);opacity:.8}.a-shadow{fill:rgba(13,42,68,.16)}
+.a-eye{fill:var(--ink)}.a-glint{fill:#fff}.a-line{fill:none;stroke:var(--ink);stroke-width:5;stroke-linecap:round}
+.a-q{font:700 64px Fredoka;fill:var(--orange);opacity:0}
+.a-body,.a-fl,.a-q{transform-box:view-box}
+.a-body{transform-origin:100px 236px}
+.a-fl-l{transform-origin:46px 124px;transition:transform .35s}.a-fl-r{transform-origin:154px 124px;transition:transform .35s}
+.eyes{display:none}
+.algo[data-pose=neutral] .e-open,.algo[data-pose=walk] .e-open,.algo[data-pose=wave] .e-open,.algo:not([data-pose]) .e-open{display:inline}
+.algo[data-pose=think] .e-look,.algo[data-pose=happy] .e-happy,.algo[data-pose=confused] .e-conf{display:inline}
+.algo[data-pose=happy] .a-fl-l{transform:rotate(70deg)}.algo[data-pose=happy] .a-fl-r{transform:rotate(-70deg)}
+.algo[data-pose=happy] .a-body{animation:hop .45s ease-in-out 3 alternate}
+.algo[data-pose=confused] .a-body{transform:rotate(-8deg);transition:transform .3s}
+.algo[data-pose=confused] .a-q{opacity:1;animation:wig .5s ease-in-out 3 alternate;transform-origin:170px 40px}
+.algo[data-pose=confused] .a-fl-r{transform:rotate(-35deg)}
+.algo[data-pose=think] .a-fl-r{transform:rotate(-120deg) translate(-6px,8px)}
+.algo[data-pose=walk] .a-body{animation:waddle .28s ease-in-out infinite alternate}
+.algo[data-pose=wave] .a-fl-r{animation:wave .5s ease-in-out infinite alternate}
+@keyframes hop{to{transform:translateY(-26px)}}
+@keyframes waddle{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+@keyframes wave{from{transform:rotate(-80deg)}to{transform:rotate(-140deg)}}
+@keyframes wig{from{transform:rotate(-12deg)}to{transform:rotate(12deg)}}
+@keyframes pop{from{transform:scale(0) translateY(30px);opacity:0}70%{transform:scale(1.15)}to{transform:none;opacity:1}}
+.bubble{position:absolute;background:#fff;border-radius:22px;padding:16px 22px;font:600 26px/1.25 Fredoka;box-shadow:0 6px 0 rgba(13,42,68,.12);width:max-content;max-width:340px}
+.bubble::after{content:"";position:absolute;bottom:-14px;left:40px;border:14px solid transparent;border-top-color:#fff;border-bottom:0}
+
+/* ---------- capa ---------- */
+.cover{justify-content:center}
+.cover h1{max-width:900px}.cover .big{max-width:820px;margin-top:28px;color:var(--ink2)}
+.floe{position:absolute;right:70px;bottom:70px;width:560px;height:120px;background:#fff;border-radius:50%;box-shadow:0 26px 0 #a9d3e3}
+.cover .algo{position:absolute;right:230px;bottom:120px;width:260px}
+.berg{position:absolute;background:#d4ebf3;clip-path:polygon(0 100%,30% 20%,45% 45%,62% 0,100% 100%)}
+
+/* ---------- cartões do mascote ---------- */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;flex:1}
+.card{background:#fff;border-radius:28px;padding:20px 24px;display:flex;align-items:center;gap:20px;cursor:pointer;border:3px solid transparent;transition:border-color .2s}
+.card:hover{border-color:var(--orange2)}
+.card .algo{width:120px;flex:none}.card h3{font-size:32px}.card p{font-size:22px;color:var(--ink2);margin-top:6px}
+.trio{display:flex;flex:none;width:210px;justify-content:center}.trio .algo{width:76px;margin:0 -4px}
+.trio .algo.pop{animation:pop .5s both}
+.duo{display:flex;flex:none;width:210px;justify-content:center;gap:4px;position:relative}.duo .algo{width:90px;transition:transform .6s,opacity .6s}
+.duo .algo:nth-child(2){opacity:.45}
+.duo.split .algo:first-child{transform:translateX(-12px) rotate(-6deg)}.duo.split .algo:nth-child(2){transform:translateX(12px) rotate(6deg)}
+.duo .algo:not(.on2){transform:translateX(50%)}.duo .algo:nth-child(2):not(.on2){transform:translateX(-50%)}
+
+/* ---------- linha do tempo ---------- */
+.tl-card{background:#fff;border-radius:32px;padding:28px;display:grid;grid-template-columns:440px 1fr;gap:40px;height:440px;box-shadow:0 10px 0 rgba(13,42,68,.08)}.tl-art{background:var(--ice);border-radius:22px;display:grid;place-items:center;overflow:hidden}.tl-art svg{width:100%;height:100%}.tl-txt{padding:8px 16px 0 0}.tl-card .why{margin-top:14px;font-size:24px;color:var(--ink2);border-left:6px solid var(--teal);padding-left:16px}
+.tl-card .yr{font:700 64px/1 Fredoka;color:var(--orange)}.tl-card h3{font-size:42px;margin:6px 0 12px}.tl-card p{font-size:23px;line-height:1.38}
+.tl-card.flip{animation:cardin .5s both}
+@keyframes cardin{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:none}}
+.track{position:absolute;left:120px;right:120px;bottom:96px;height:8px;background:var(--ink);border-radius:8px}
+.stop{position:absolute;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:var(--ice);border:6px solid var(--ink);transition:background .3s,transform .3s}
+.stop.done{background:var(--orange)}.stop.cur{transform:scale(1.5);background:var(--orange)}
+.stop span{position:absolute;top:30px;left:50%;transform:translateX(-50%);font:600 20px Fredoka;white-space:nowrap;color:var(--ink2)}
+.stop.cur span{color:var(--ink);font-size:16px}
+#tl .algo.walker{position:absolute;bottom:106px;width:96px;left:0;transition:transform .9s cubic-bezier(.45,0,.3,1)}
+.tl-side{position:absolute;right:88px;top:200px;width:360px;font-size:22px;color:var(--ink2)}
+
+/* ---------- comparação ---------- */
+.vs{display:grid;grid-template-columns:240px 1fr 1fr;gap:0;font-size:30px}
+.vs>div{padding:26px 24px;border-bottom:3px solid var(--ice2)}
+.vs .h{font:600 40px Fredoka;border-bottom:4px solid var(--ink)}
+.vs .lab{color:var(--ink2);font-size:24px;display:flex;align-items:center}
+.vs .num{font:700 44px/1.1 Fredoka;color:var(--orange)}.vs .num small{display:block;font:500 22px Nunito;color:var(--ink2)}
+.vs .row{display:contents}.vs .row>div{opacity:0;transform:translateY(14px);transition:opacity .45s,transform .45s}.vs .row.shown>div{opacity:1;transform:none}
+
+/* ---------- hardware ---------- */
+.hw{position:relative;flex:1}
+.box{position:absolute;top:30px;width:400px;height:330px;background:#fff;border-radius:30px;padding:28px 30px;border:4px solid transparent;transition:border-color .3s,background .3s}
+.box h3{font-size:38px}.box .an{font:600 26px Fredoka;color:var(--teal);margin:4px 0 10px}.box p{font-size:22px;line-height:1.35;color:var(--ink2)}
+.box.lit{border-color:var(--orange)}
+#b-sto{left:0}#b-ram{left:552px}#b-cpu{left:1024px}
+.wire{position:absolute;top:185px;height:8px;background:var(--ink2);border-radius:8px;opacity:.35}
+.chip{position:absolute;top:276px;padding:8px 18px;border-radius:14px;background:var(--ink);color:#fff;font:700 24px JetBrains Mono;transition:left .9s cubic-bezier(.45,0,.3,1),opacity .5s;white-space:nowrap}
+.gear{position:absolute;left:1300px;top:44px;width:90px;height:90px}
+.gear svg{width:100%;height:100%}.hw[data-s="2"] .gear svg{animation:spin 1.6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.packet{position:absolute;top:175px;left:960px;width:26px;height:26px;border-radius:7px;background:var(--orange);opacity:0}
+.hw[data-s="2"] .packet{animation:flow 1.2s linear infinite}.hw[data-s="2"] .packet.p2{animation-delay:.4s}.hw[data-s="2"] .packet.p3{animation-delay:.8s}
+@keyframes flow{0%{transform:translateX(0);opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:translateX(70px);opacity:0}}
+.off{z-index:1;position:absolute;inset:-320px -88px -64px;background:rgba(10,31,51,.0);pointer-events:none;transition:background .5s}
+.hw[data-s="3"] .off{background:rgba(10,31,51,.55)}
+.hw[data-s="3"] #b-sto,.hw[data-s="3"] #chip-a{z-index:2}
+.tags{position:absolute;top:400px;display:flex;gap:10px;flex-wrap:wrap;width:400px}
+.tag{font:600 22px Fredoka;background:var(--ink);color:#fff;border-radius:999px;padding:6px 16px}
+.tag.o{background:var(--orange);color:var(--ink)}
+.hw .algo{position:absolute;top:396px;width:100px;transition:left .9s cubic-bezier(.45,0,.3,1);z-index:3}
+.narr{font-size:30px;line-height:1.35;background:#fff;border-radius:22px;padding:20px 28px;min-height:94px}
+.narr.flip{animation:cardin .4s both}
+
+/* ---------- quiz ---------- */
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:20px;width:1100px}
+.opt{font:600 34px Fredoka;color:var(--ink);background:#fff;border:4px solid var(--ink);border-radius:24px;padding:28px 20px;cursor:pointer;box-shadow:0 8px 0 var(--ink);transition:transform .1s,box-shadow .1s,background .2s}
+.opt:active{transform:translateY(6px);box-shadow:0 2px 0 var(--ink)}
+.opt.right{background:#bdf0e0}.opt.wrong{background:#ffd0c4}
+#quiz .algo{position:absolute;right:140px;bottom:90px;width:230px}
+#quiz .bubble{right:330px;bottom:380px}
+
+/* ---------- tracer ---------- */
+.tr-body{display:grid;grid-template-columns:880px 1fr;gap:32px;flex:1;min-height:0}
+.code{position:relative;background:var(--paper);border-radius:28px;padding:30px 24px 30px 120px;font:500 31px/60px "JetBrains Mono",monospace;box-shadow:0 10px 0 rgba(13,42,68,.08)}
+.code,.ln,.term{font-variant-ligatures:none;font-feature-settings:"calt" 0,"liga" 0}.ln{position:relative;white-space:pre;border-radius:12px;padding-left:58px;transition:background .3s}
+.ln .no{position:absolute;left:8px;color:#9bb3c4;font-size:22px}
+.ln.cur{background:#ffe8d3}.ln.cur .no{color:var(--orange)}
+.k{color:#c94e12;font-weight:700}.s{color:#0f7a69}.nm{color:#8a5a00}.f{color:#2459a8}.c{color:#8aa0b2}
+.code .algo{position:absolute;left:30px;width:58px;transition:top .55s cubic-bezier(.45,0,.3,1),opacity .5s,left .55s}
+.code .algo.ghost{opacity:0}
+.side{display:flex;flex-direction:column;gap:20px}
+.panel{background:#fff;border-radius:24px;padding:14px 22px}.leftcol{display:flex;flex-direction:column;gap:20px}.leftcol .code{flex:1}#laco h2,#se h2{margin-bottom:18px}
+.panel h3{font-size:22px;color:var(--ink2);font-family:Nunito;font-weight:800;margin-bottom:6px}
+.vars{display:flex;gap:14px;flex-wrap:wrap}
+.var{border:3px solid var(--ink);border-radius:16px;overflow:hidden;text-align:center;min-width:120px}
+.var .vn{background:var(--ink);color:#fff;font:700 20px JetBrains Mono;padding:2px 10px}
+.var .vv{font:700 40px/1.4 JetBrains Mono}.var.chg .vv{animation:chg .5s}
+@keyframes chg{from{background:var(--orange2)}}
+.term{background:#0d2a44;color:#d9f3ea;font:500 24px/1.45 "JetBrains Mono",monospace;border-radius:18px;padding:12px 20px;min-height:100px}
+.term div{animation:cardin .35s both}.term .pr{color:#7fa3bd}
+.laps{display:flex;gap:10px;min-height:110px;align-items:flex-end}.laps .algo{width:72px;animation:pop .5s both}
+.laps .lapno{font:700 20px Fredoka;text-align:center;color:var(--ink2)}
+.foot{display:flex;gap:20px;align-items:stretch;margin-top:22px}
+.foot .narr{flex:1}
+.btns{display:flex;gap:12px;align-items:center}
+.btn{font:700 24px Nunito;border:3px solid var(--ink);background:#fff;color:var(--ink);border-radius:18px;padding:0 22px;cursor:pointer;height:64px}
+.btn.main{background:var(--orange)}.btn:focus-visible,.opt:focus-visible,.card:focus-visible{outline:4px solid var(--teal);outline-offset:3px}
+.tag-prev{position:absolute;top:58px;right:88px;font:600 22px Fredoka;background:var(--ink);color:#fff;border-radius:999px;padding:8px 18px}
+.slider{display:flex;align-items:center;gap:16px;font-size:26px}
+.slider input{flex:1;accent-color:var(--orange);height:30px}
+.slider output{font:700 44px JetBrains Mono;color:var(--orange);width:70px;text-align:center}
+.pred{display:flex;gap:10px;flex-wrap:wrap}.pred .btn{font-size:21px;padding:0 16px}.pred .btn.sel{background:var(--ink);color:#fff}
+
+/* ---------- barra ---------- */
+#bar{position:fixed;right:16px;bottom:14px;display:flex;gap:6px;align-items:center;background:rgba(13,42,68,.85);color:#fff;border-radius:999px;padding:4px 6px;font:700 15px Nunito;z-index:9;opacity:.35;transition:opacity .2s}
+#bar:hover,#bar:focus-within{opacity:1}
+#bar button{background:none;border:0;color:#fff;font:700 18px Nunito;min-width:40px;min-height:40px;border-radius:999px;cursor:pointer}
+#bar button:hover,#bar a:hover{background:rgba(255,255,255,.15)}#bar a{color:#fff;text-decoration:none;font:700 15px Nunito;padding:0 12px;min-height:40px;display:flex;align-items:center;border-radius:999px}
+#prog{position:absolute;left:0;bottom:0;height:6px;background:var(--orange);transition:width .4s;z-index:5}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+/* ---------- aula 3: notebook ---------- */
+.nb{background:#fff;border-radius:22px;box-shadow:0 10px 0 rgba(13,42,68,.08);overflow:hidden;position:relative}
+.nb-top{display:flex;align-items:center;gap:18px;padding:14px 22px;border-bottom:2px solid #e3edf2}
+.nb-logo{width:44px;height:28px;border-radius:999px;background:linear-gradient(90deg,var(--orange) 50%,var(--ink) 50%)}
+.nb-name{font:700 26px Nunito}.nb-menu{font-size:19px;color:var(--ink2);display:flex;gap:16px}
+.nb-tools{display:flex;gap:10px;padding:10px 22px;border-bottom:2px solid #e3edf2}
+.nb-tools span{font:700 20px Nunito;border-radius:10px;padding:4px 12px;background:var(--ice)}
+.nb-body{padding:18px 22px;display:flex;flex-direction:column;gap:14px}
+.cell-t{padding:6px 16px}.cell-t h3{font-size:34px}.cell-t p{font-size:22px;color:var(--ink2)}
+.cell-c{display:grid;grid-template-columns:52px 1fr;gap:12px;align-items:start}
+.run{width:46px;height:46px;border-radius:50%;background:var(--ink);color:#fff;border:0;display:grid;place-items:center;font-size:20px;cursor:pointer;margin-top:6px}
+.run:hover{background:var(--orange);color:var(--ink)}
+.cc{background:#f3f7f9;border-radius:12px;padding:10px 16px;font:500 26px/1.5 "JetBrains Mono",monospace;white-space:pre;font-variant-ligatures:none}
+.outp{grid-column:2;font:500 24px/1.45 "JetBrains Mono",monospace;padding:4px 16px;white-space:pre-wrap;min-height:10px}
+.outp .err{color:#c0392b}
+.badge{position:absolute;width:44px;height:44px;border-radius:50%;background:var(--orange);color:var(--ink);font:700 24px/44px Fredoka;text-align:center;box-shadow:0 4px 0 var(--ink)}
+.legend{display:flex;flex-direction:column;gap:14px;font-size:25px}
+.legend div{display:flex;gap:14px;align-items:baseline}.legend b.n{flex:none;width:40px;height:40px;border-radius:50%;background:var(--orange);font:700 22px/40px Fredoka;text-align:center}
+.steps{display:flex;flex-direction:column;gap:22px;max-width:1080px}
+.stp{display:flex;gap:26px;align-items:center;background:#fff;border-radius:24px;padding:22px 28px}
+.stp .n{flex:none;width:64px;height:64px;border-radius:50%;background:var(--ink);color:#fff;font:700 32px/64px Fredoka;text-align:center}
+.stp h3{font-size:34px}.stp p{font-size:24px;color:var(--ink2)}
+.stp code,.mono{font-family:"JetBrains Mono",monospace;font-size:.9em;background:var(--ice);border-radius:8px;padding:0 8px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:32px;flex:1}
+.lab-area{width:100%;min-height:200px;border:0;resize:none;outline:none;background:#f3f7f9;border-radius:12px;padding:12px 16px;font:500 28px/1.5 "JetBrains Mono",monospace;color:var(--ink);font-variant-ligatures:none}
+.lab-area:focus{box-shadow:0 0 0 4px var(--teal)}
+.chal{display:flex;flex-direction:column;gap:12px;font-size:24px}
+.chal div{background:#fff;border-radius:18px;padding:14px 20px;cursor:pointer;border:3px solid transparent}
+.chal div:hover{border-color:var(--orange2)}.chal div.ok{border-color:var(--teal)}
+.bugs{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.bug{background:#fff;border-radius:24px;padding:22px 24px;cursor:pointer;border:4px solid transparent;display:flex;flex-direction:column;gap:12px}
+.bug .cc{font-size:26px}.bug .msg{font:500 20px/1.4 "JetBrains Mono",monospace;color:#c0392b;min-height:56px}
+.bug .fix{font-size:22px;color:var(--ink2);opacity:0;transition:opacity .4s}.bug.fixed .fix{opacity:1}.bug.fixed{border-color:var(--teal)}
+.bug .fixc{display:none}.bug.fixed .fixc{display:block}.bug.fixed .bugc{display:none}
+.roles{display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
+.role{background:#fff;border-radius:24px;padding:20px 22px;border:4px solid transparent;transition:border-color .3s,transform .3s}
+.role .rk{font:600 20px Fredoka;color:var(--teal)}.role h3{font-size:28px;margin:2px 0 8px}.role p{font-size:21px;color:var(--ink2);line-height:1.35}
+.role.lit{border-color:var(--orange);transform:translateY(-8px)}.role.dim{opacity:.35}
+/* ---------- quiz engine ---------- */
+.qz-top{display:flex;align-items:center;gap:18px;margin-bottom:14px}
+.qz-n{font:600 26px Fredoka;color:var(--teal)}
+.qz-timer{margin-left:auto;font:700 34px JetBrains Mono;background:#fff;border-radius:999px;padding:4px 22px;min-width:120px;text-align:center}
+.qz-timer.low{background:var(--orange)}
+.qz-q{font:600 56px/1.15 Fredoka;max-width:1150px;text-wrap:balance}
+.qz-code{font:500 30px/1.5 "JetBrains Mono",monospace;background:#fff;border-radius:18px;padding:12px 22px;margin-top:16px;white-space:pre;width:max-content;font-variant-ligatures:none}
+.qz-opts{display:grid;grid-template-columns:repeat(2,minmax(0,560px));gap:18px;margin-top:26px}
+.qz-opt{display:flex;align-items:center;gap:18px;text-align:left;font:600 36px Fredoka;min-height:96px;color:var(--ink);background:#fff;border:4px solid var(--ink);border-radius:22px;padding:16px 20px;cursor:pointer;box-shadow:0 7px 0 var(--ink)}
+.qz-opt .l{flex:none;width:48px;height:48px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:26px}
+.qz-opt.ok{background:#bdf0e0}.qz-opt.no{background:#ffd0c4}.qz-opt.fade{opacity:.4}
+.qz-why{margin-top:22px;font-size:28px;max-width:1150px;background:#fff;border-left:8px solid var(--teal);border-radius:14px;padding:14px 22px;opacity:0;transition:opacity .4s}
+.qz-why.on{opacity:1}
+.qz .algo{position:absolute;right:90px;bottom:60px;width:170px}
+.score{position:absolute;left:88px;bottom:56px;display:flex;gap:14px}
+.team{background:#fff;border-radius:20px;padding:8px 14px;display:flex;align-items:center;gap:10px;font:600 24px Fredoka}
+.team b{font:700 36px Fredoka;min-width:40px;text-align:center}.team:first-child b{color:var(--orange)}.team:last-child b{color:var(--teal)}
+.team button{width:40px;height:40px;border-radius:50%;border:3px solid var(--ink);background:#fff;font:700 22px Nunito;cursor:pointer;color:var(--ink)}
+.hands{display:flex;flex-direction:column;gap:18px;margin-top:10px;max-width:1080px}.hands .big{font:600 48px/1.2 Fredoka}
+.robo{display:grid;grid-template-columns:600px 520px;gap:44px}
+.order{font:600 50px/1.2 Fredoka;background:#fff;border-radius:28px;padding:34px 38px;box-shadow:0 8px 0 rgba(13,42,68,.08)}
+.steplist{margin:0;padding:0;list-style:none;counter-reset:s;display:flex;flex-direction:column;gap:12px}
+.steplist li{counter-increment:s;background:#fff;border-radius:18px;padding:14px 20px 14px 72px;position:relative;font-size:26px}
+.steplist li::before{content:counter(s);position:absolute;left:18px;top:50%;margin-top:-20px;width:40px;height:40px;border-radius:50%;background:var(--teal);color:#fff;font:700 22px/40px Fredoka;text-align:center}
+.map{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:120px}
+.stage-c{background:#fff;border-radius:26px;padding:24px 24px 22px;opacity:.45;transition:opacity .4s,border-color .4s,transform .4s;border:4px solid transparent}
+.stage-c.on2{opacity:1}.stage-c.cur{border-color:var(--orange);transform:translateY(-8px)}
+.stage-c .bm{font:600 20px Fredoka;color:var(--teal)}.stage-c h3{font-size:32px;margin:6px 0 10px}.stage-c p{font-size:22px;color:var(--ink2);line-height:1.38}
+.stage-c .goal{margin-top:12px;color:var(--ink);font-weight:800}
+.week{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;max-width:1260px}
+.wk{background:#fff;border-radius:26px;padding:24px;border-top:10px solid var(--teal)}.wk:nth-child(2){border-top-color:var(--orange)}.wk:nth-child(3){border-top-color:var(--ink)}.wk:nth-child(4){border-top-color:var(--orange2)}
+.wk .wn{font:600 22px Fredoka;color:var(--ink2)}.wk h3{font-size:32px;margin:6px 0 10px}.wk p{font-size:22px;color:var(--ink2);line-height:1.38}
+.deals{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.deal{background:#fff;border-radius:24px;padding:20px 24px;animation:pop .45s both}.deal h3{font-size:30px;margin-bottom:6px}.deal p{font-size:22px;color:var(--ink2)}
+.deal.mine{border:4px dashed var(--orange)}
+.add{display:flex;gap:14px;margin-top:22px;max-width:1000px}
+.add input{flex:1;font:600 26px Nunito;border:3px solid var(--ink);border-radius:18px;padding:0 20px;height:64px;color:var(--ink);background:#fff}
+.add input:focus{outline:4px solid var(--teal)}
+/* ---------- fluxograma ---------- */
+.flow{position:relative}.flow svg{display:block;overflow:visible}
+.flow .walker{position:absolute;left:0;top:0;width:80px;transition:transform .65s cubic-bezier(.45,0,.3,1)}
+.fnode{transition:filter .3s}.fnode.cur{filter:drop-shadow(0 0 0 #ff8a2a) drop-shadow(0 0 10px rgba(255,138,42,.9))}
+.fl-body{display:grid;grid-template-columns:1000px 1fr;gap:28px;flex:1;min-height:0}
+.fl-side{display:flex;flex-direction:column;gap:18px}
+.fl-side .narr{flex:1;font-size:27px}
+.toggle{display:flex;gap:10px;flex-wrap:wrap}.toggle .btn.sel{background:var(--ink);color:#fff}
+.shapes{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.shape{background:#fff;border-radius:24px;padding:20px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px}
+.shape svg{width:200px;height:110px}.shape h3{font-size:30px}.shape p{font-size:21px;color:var(--ink2)}
+.order-g{display:grid;grid-template-columns:1fr 1fr;gap:36px;max-width:1220px}
+.pool,.mine{display:flex;flex-direction:column;gap:10px;min-height:420px;background:rgba(255,255,255,.5);border-radius:22px;padding:16px}
+.pool h3,.mine h3{font-size:24px;color:var(--ink2);font-family:Nunito;font-weight:800}
+.chipbtn{font:600 25px Nunito;text-align:left;background:#fff;border:3px solid var(--ink);border-radius:16px;padding:10px 16px;cursor:pointer;color:var(--ink)}
+.chipbtn.used{opacity:.3;pointer-events:none}.mine .chipbtn{border-color:var(--teal)}
+.mine .chipbtn.bad{border-color:#c0392b;background:#ffd0c4}.mine .chipbtn.good{background:#bdf0e0}
+.timer-big{font:700 220px/1 JetBrains Mono;letter-spacing:-4px;margin-top:20px}
+.timer-big.low{color:var(--orange)}
+.checklist{display:flex;flex-direction:column;gap:14px;max-width:1080px}
+.checklist label{display:flex;gap:18px;align-items:center;background:#fff;border-radius:18px;padding:14px 22px;font-size:27px;cursor:pointer}
+.checklist input{width:32px;height:32px;accent-color:var(--teal)}
+/* ---------- semana 3 em diante ---------- */
+.var.long .vv{font-size:19px;line-height:58px;padding:0 6px}
+.tr-body .side{min-height:0;overflow:hidden}.tr-body .side .panel{min-height:0}.tr-body .term{overflow:hidden}
+.lab-in{font:inherit;color:var(--ink);background:#fff6ec;border:0;border-bottom:3px solid var(--orange);outline:none;width:260px;padding:0 6px;margin-left:4px}
+.lab-in:focus{background:#ffe9d2}
+.outp .err{background:#fdecea;border-radius:10px;padding:4px 12px;margin-top:6px}
+.lab2-grid{display:grid;grid-template-columns:900px 1fr;gap:36px;flex:1;min-height:0}
+.lab2-grid .lab-area{min-height:250px}
+.duo2{display:grid;grid-template-columns:1fr 1fr;gap:32px;flex:1;min-height:0}
+.art{background:#fff;border-radius:28px;display:grid;place-items:center;overflow:hidden;box-shadow:0 10px 0 rgba(13,42,68,.08)}
+.art svg{width:100%;height:100%}
+.txt p{font-size:28px;line-height:1.45;margin:0 0 18px}.txt p b{color:var(--orange)}
+.fact{background:#fff;border-left:10px solid var(--teal);border-radius:18px;padding:16px 24px;font-size:25px;line-height:1.4}
+.fact b{color:var(--teal)}
+.pills{display:flex;gap:16px;flex-wrap:wrap}
+.pill{background:#fff;border-radius:999px;padding:10px 26px;font:600 30px Fredoka;border:3px solid var(--ink)}
+.mono{font-family:"JetBrains Mono",monospace;font-variant-ligatures:none}
+.kcard{background:#fff;border-radius:26px;padding:22px 26px;display:flex;flex-direction:column;gap:10px;box-shadow:0 8px 0 rgba(13,42,68,.07)}
+.kcard h3{font-size:34px}.kcard p{margin:0;font-size:24px;line-height:1.4;color:var(--ink2)}
+.kcard .ex{white-space:pre-wrap;font:600 28px "JetBrains Mono",monospace;background:var(--ice);border-radius:14px;padding:8px 14px;color:var(--ink);font-variant-ligatures:none}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.g2{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.sortq{display:flex;flex-direction:column;gap:16px}
+.sitem{display:flex;align-items:center;gap:18px;background:#fff;border-radius:20px;padding:14px 22px;font:600 30px Fredoka}
+.sitem .val{font:600 32px "JetBrains Mono",monospace;min-width:300px;font-variant-ligatures:none}
+.sitem .ans{margin-left:auto;font:700 24px Nunito;border-radius:999px;padding:4px 18px;background:var(--ice);color:var(--ink2);transition:background .3s,color .3s}
+.sitem .ans.on{background:var(--teal);color:#fff}
+.sitem .ans.on.no{background:#e4572e;color:#fff}
+.var.xlong{max-width:100%}
+.lab-files{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}.lab-files .lf{background:#fffaf0;border:2px dashed #ff8a2a;border-radius:12px;padding:6px 12px;color:#0d2a44;font-size:17px}.lab-files pre{margin:4px 0 0;font:500 16px 'JetBrains Mono',monospace;white-space:pre-wrap;max-height:150px;overflow:auto}.var.xlong .vv{font-size:15px;line-height:40px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.side.compact{gap:12px}
+.side.compact .panel{padding:10px 18px}
+.side.compact .panel h3{font-size:19px;margin-bottom:4px}
+.side.compact .vars{gap:10px}
+.side.compact .var .vn{font-size:16px;padding:1px 8px}
+.side.compact .var .vv{font-size:30px;line-height:1.3}
+.side.compact .var.long .vv{font-size:16px;line-height:40px}
+.side.compact .var.xlong .vv{font-size:14px;line-height:34px}
+.side.compact .term{font-size:21px;min-height:60px;padding:8px 16px}
+.fpan pre{margin:0;font:500 16px/22px "JetBrains Mono",monospace;display:flex;gap:30px;flex-wrap:wrap}
+.side.compact .var{min-width:90px}
+.side.compact .var .vv{font-size:26px}
+</style>
+</head>
+<body>
+<div id="viewport"><div id="stage">
+<!-- 1 CAPA -->
+<section class="slide cover" id="capa">
+  <div class="berg" style="left:900px;bottom:0;width:420px;height:300px"></div>
+  <div class="berg" style="left:1250px;bottom:0;width:300px;height:420px;background:#c6e3ee"></div>
+  <div class="kicker">Semana 30 · Aula 4</div>
+  <h1 style="max-width:980px">Revisão e Tarefa</h1>
+  <p class="big">Antes de abrir a Tarefa na Sala do Futuro, bora relembrar como escrever arquivos e mexer com planilhas CSV.</p>
+  <div class="floe"></div>
+  <div class="algo" data-pose="wave"></div>
+</section>
+
+<!-- 2 REVISÃO -->
+<section class="slide hot" id="revisao">
+  <div class="kicker">A semana em três ideias</div>
+  <h2>O que não pode faltar na sua cabeça hoje</h2>
+  <div class="steps" style="max-width:1100px">
+    <div class="stp"><div class="n">1</div><div><h3>"w" ou "a"?</h3><p>"w" apaga e escreve do zero. "a" acrescenta no final. Na dúvida, pensa: eu quero perder o que já tinha?</p></div></div>
+    <div class="stp" data-at="1"><div class="n">2</div><div><h3>write é diferente do print</h3><p>Só aceita texto e não pula linha sozinho. Usa f-string e termina com \n.</p></div></div>
+    <div class="stp" data-at="2"><div class="n">3</div><div><h3>Lendo CSV</h3><p>Pula o cabeçalho com readline, depois strip, split(",") e nome, nota = ... em cada linha.</p></div></div>
+  </div>
+  <div class="algo" data-pose="think" data-poses="0:think,2:happy" style="position:absolute;right:110px;bottom:70px;width:200px"></div>
+</section>
+
+<!-- 3 DESAFIO (tracer) -->
+<section class="slide" id="desafio">
+  <div class="kicker">Um último desafio antes da Tarefa</div>
+  <h2>Montando uma planilha do zero</h2>
+  <div class="tr-body">
+    <div class="code" data-code></div>
+    <div class="side compact">
+      <div class="panel fpan" style="flex:none"><pre data-fs></pre></div>
+      <div class="panel"><h3>Memória</h3><div class="vars" data-vars></div></div>
+      <div class="panel" style="flex:1"><h3>Tela</h3><div class="term" data-term></div></div>
+    </div>
+  </div>
+  <div class="foot"><div class="narr" data-narr></div><div class="btns">
+    <button class="btn" data-act="back" aria-label="Passo anterior">‹</button>
+    <button class="btn main" data-act="next">Próximo passo</button>
+    <button class="btn" data-act="reset" aria-label="Recomeçar">↺</button></div></div>
+</section>
+
+<!-- 4 CRONÔMETRO -->
+<section class="slide" id="tempo">
+  <div class="kicker">Mão na massa</div>
+  <h2>Agora é com você: abre a Tarefa na Sala do Futuro</h2>
+  <div class="timer-big" id="tb" data-min="40">40:00</div>
+  <div class="btns" style="margin-top:28px"><button class="btn main" id="tb-go">Começar</button><button class="btn" id="tb-m">− 5 min</button><button class="btn" id="tb-p">+ 5 min</button><button class="btn" id="tb-r">Zerar</button></div>
+  <p class="big" style="margin-top:34px;max-width:1000px">Uma linha de CSV é só um texto com vírgulas. f"{nome},{nota}\n" já resolve!</p>
+  <div class="algo" id="tb-algo" data-pose="neutral" style="position:absolute;right:110px;bottom:70px;width:200px"></div>
+</section>
+
+<!-- 5 FIM -->
+<section class="slide cover" id="fim">
+  <div class="kicker">Pra fechar a semana</div>
+  <h2 style="font-size:60px;max-width:960px">Ler, escrever e montar planilhas: está na hora de juntar tudo num projeto!</h2>
+  <p class="big" style="margin-top:30px;max-width:900px">Semana que vem: <b>miniprojeto Diário de Classe do Algo</b>, juntando funções, textos e arquivos num sistema de verdade.</p>
+  <div class="floe"></div>
+  <div class="algo" data-pose="happy"></div>
+</section>
+
+<div id="prog"></div>
+</div></div>
+<nav id="bar" aria-label="Navegação">
+  <a id="b-home" href="../index.html" aria-label="Todas as aulas">☰ Aulas</a>
+  <button id="b-prev" aria-label="Anterior">‹</button><span id="count"></span><button id="b-next" aria-label="Próximo">›</button><button id="b-full" aria-label="Tela cheia">⛶</button>
+</nav>
+
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+
+/* ===== Algo: SVG com todas as poses ===== */
+const ALGO=`<svg viewBox="0 0 200 250" aria-hidden="true">
+<ellipse class="a-shadow" cx="100" cy="238" rx="58" ry="8"/>
+<g class="a-body">
+ <g class="a-feet"><ellipse cx="76" cy="230" rx="21" ry="9"/><ellipse cx="124" cy="230" rx="21" ry="9"/></g>
+ <g class="a-fl a-fl-l"><path d="M46 118 Q12 160 24 198 Q42 182 56 150Z"/></g>
+ <g class="a-fl a-fl-r"><path d="M154 118 Q188 160 176 198 Q158 182 144 150Z"/></g>
+ <path class="a-coat" d="M100 20 C152 20 172 72 172 140 C172 200 140 232 100 232 C60 232 28 200 28 140 C28 72 48 20 100 20Z"/>
+ <path class="a-belly" d="M100 120 C134 120 150 146 150 172 C150 206 128 224 100 224 C72 224 50 206 50 172 C50 146 66 120 100 120Z"/>
+ <path class="a-face" d="M100 64 C90 44 56 46 56 80 C56 108 78 122 100 122 C122 122 144 108 144 80 C144 46 110 44 100 64Z"/>
+ <path class="a-scarf" d="M27 118 Q100 146 173 118 Q177 130 174 142 Q100 170 26 142 Q23 130 27 118Z"/><path class="a-scarf" d="M116 150 L134 196 L114 196 L104 154Z"/><path d="M118 168 L130 167 M121 180 L132 179" stroke="#0f7f76" stroke-width="3" stroke-linecap="round"/>
+ <g class="eyes e-open"><circle class="a-eye" cx="82" cy="86" r="9"/><circle class="a-eye" cx="118" cy="86" r="9"/><circle class="a-glint" cx="85" cy="83" r="3"/><circle class="a-glint" cx="121" cy="83" r="3"/></g>
+ <g class="eyes e-look"><circle class="a-eye" cx="86" cy="80" r="9"/><circle class="a-eye" cx="122" cy="80" r="9"/><circle class="a-glint" cx="89" cy="77" r="3"/><circle class="a-glint" cx="125" cy="77" r="3"/></g>
+ <g class="eyes e-happy"><path class="a-line" d="M73 90 Q82 78 91 90"/><path class="a-line" d="M109 90 Q118 78 127 90"/></g>
+ <g class="eyes e-conf"><circle class="a-eye" cx="82" cy="88" r="10"/><circle class="a-glint" cx="85" cy="85" r="3"/><path class="a-line" d="M110 88 L127 88"/><path class="a-line" d="M71 70 L92 76"/><path class="a-line" d="M108 76 L129 70"/></g>
+ <ellipse class="a-cheek" cx="68" cy="104" rx="7" ry="4"/><ellipse class="a-cheek" cx="132" cy="104" rx="7" ry="4"/>
+ <path class="a-beak" d="M89 99 Q100 93 111 99 Q105 113 100 114 Q95 113 89 99Z"/>
+</g>
+<text class="a-q" x="150" y="44">?</text>
+</svg>`;
+const mount=r=>$$('.algo',r).forEach(a=>{if(!a.firstChild)a.innerHTML=ALGO});
+const setPose=(el,p)=>{if(!el)return;if(el.dataset.pose===p){el.removeAttribute('data-pose');void el.offsetWidth}el.dataset.pose=p};
+mount(document);
+
+/* ===== motor do deck ===== */
+const slides=$$('.slide'),H={};let cur=0,step=0;
+const maxStep=i=>{const h=H[slides[i].id];return h&&h.steps?h.steps():Math.max(0,...$$('[data-at]',slides[i]).map(e=>+e.dataset.at))};
+function render(){
+  slides.forEach((s,i)=>s.classList.toggle('on',i===cur));
+  const s=slides[cur];$$('[data-at]',s).forEach(e=>e.classList.toggle('shown',step>=+e.dataset.at));
+  H[s.id]?.render?.(step);
+  $('#viewport').style.background=getComputedStyle(s).backgroundColor;
+  $('#count').textContent=(cur+1)+' / '+slides.length;
+  $('#prog').style.width=(cur/(slides.length-1)*100)+'%';
+  try{history.replaceState(null,'','#slide-'+(cur+1))}catch(e){}
+}
+function go(i,st=0){i=Math.max(0,Math.min(slides.length-1,i));const changed=i!==cur;if(changed)H[slides[cur].id]?.leave?.();cur=i;step=st;if(changed)H[slides[cur].id]?.enter?.();render()}
+const next=()=>{if(step<maxStep(cur)){step++;render()}else go(cur+1,0)};
+const prev=()=>{if(step>0){step--;render()}else if(cur>0)go(cur-1,maxStep(cur-1))};
+const setStep=n=>{step=Math.max(0,Math.min(maxStep(cur),n));render()};
+document.addEventListener('keydown',e=>{if(['INPUT','TEXTAREA'].includes(e.target.tagName))return;
+  if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();next()}
+  else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();prev()}
+  else if(e.key==='Home')go(0);else if(e.key==='End')go(slides.length-1)});
+$('#b-next').onclick=next;$('#b-prev').onclick=prev;
+$('#b-full').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}};
+$('#stage').addEventListener('click',e=>{if(e.target.closest('button,input,textarea,label,.card,.bug,.chal,a'))return;const r=$('#stage').getBoundingClientRect();(e.clientX-r.left)>r.width*.25?next():prev()});
+function fit(){const k=Math.min(innerWidth/1600,innerHeight/900);$('#stage').style.transform='translate(-50%,-50%) scale('+k+')'}
+addEventListener('resize',fit);fit();
+
+/* ===== tracer: o Algo anda linha a linha ===== */
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const hl=src=>esc(src).replace(/(f?"[^"]*")|(#.*$)|\b(for|in|if|else|elif|while|def|return|and|or|not|True|False|None|break|continue|pass|assert|with|as)\b|\b(print|range|input|int|float|str|bool|type|round|len|abs|max|min|sum|sorted|list|open|ord|chr)\b|\b(\d+(?:\.\d+)?)\b/g,(m,s,c,k,f,n)=>s?'<span class="s">'+s+'</span>':c?'<span class="c">'+c+'</span>':k?'<span class="k">'+k+'</span>':f?'<span class="f">'+f+'</span>':'<span class="nm">'+n+'</span>');
+const LH=60,TOP=30;
+function tracer(cfg){
+  const root=$('#'+cfg.id),code=$('[data-code]',root);let auto=null,prevVars={};
+  const draw=()=>{code.innerHTML=cfg.code().map((l,i)=>'<div class="ln"><span class="no">'+(i+1)+'</span>'+hl(l)+'</div>').join('')+'<div class="algo walker" data-pose="neutral"></div>'+(cfg.ghosts||[]).map(()=>'<div class="algo ghost" data-pose="think"></div>').join('');mount(code)};
+  draw();
+  const stopAuto=()=>{clearInterval(auto);auto=null;const b=$('[data-act=auto]',root);if(b)b.textContent='Auto'};
+  const show=n=>{
+    const T=cfg.trace(),t=T[n],lines=$$('.ln',code),a=$('.walker',code);
+    lines.forEach((l,i)=>l.classList.toggle('cur',i===t.l));
+    a.style.top=(TOP+t.l*(code._lh||LH)+(code._lh||LH)/2-36)+'px';setPose(a,t.p);a.style.opacity=t.hide?0:1;
+    $$('.ghost',code).forEach((g,i)=>{const gl=cfg.ghosts[i];g.style.top=(TOP+(t.split?gl:t.l)*(code._lh||LH)+(code._lh||LH)/2-36)+'px';g.style.opacity=t.split?.8:0});
+    const vb=$('[data-vars]',root);if(vb){vb.innerHTML=Object.entries(t.v).map(([k,v])=>'<div class="var'+(prevVars[k]!==v?' chg':'')+(String(v).length>9?' long':'')+(String(v).length>24?' xlong':'')+'" title="'+String(v).replace(/"/g,'&quot;')+'"><div class="vn">'+k+'</div><div class="vv">'+v+'</div></div>').join('');prevVars=t.v}
+    $('[data-term]',root).innerHTML=t.o.map(x=>'<div><span class="pr">&gt; </span>'+esc(x)+'</div>').join('');
+    const lp=$('[data-laps]',root);if(lp)lp.innerHTML=Array.from({length:t.c},(_,i)=>'<div><div class="algo" data-pose="'+(i===t.c-1&&t.p==='happy'?'happy':'neutral')+'"></div><div class="lapno">'+(i+1)+'ª</div></div>').join(''),mount(lp);
+    const fb=$('[data-fs]',root);if(fb&&t.f)fb.innerHTML=Object.entries(t.f).map(([k,v])=>'<div><b style="font-family:Nunito">📄 '+esc(k)+'</b>\n'+(v===''?'<span style="color:#9ab">(vazio)</span>':esc(v.replace(/\n$/,'')))+'</div>').join('')||'<span style="color:#9ab">(nenhum arquivo ainda)</span>';
+    $('[data-narr]',root).innerHTML=t.n;
+    $('[data-act=next]',root).textContent=n>=T.length-1?'Fim! ↺':'Próximo passo';
+  };
+  root.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const T=cfg.trace(),act=b.dataset.act;
+    if(act==='next'){stopAuto();step>=T.length-1?setStep(0):setStep(step+1)}
+    else if(act==='back'){stopAuto();setStep(step-1)}
+    else if(act==='reset'){stopAuto();prevVars={};setStep(0)}
+    else if(act==='auto'){if(auto)return stopAuto();if(step>=T.length-1)setStep(0);b.textContent='Pausar';auto=setInterval(()=>{if(step>=cfg.trace().length-1)return stopAuto();setStep(step+1)},1500)}});
+  H[cfg.id]={steps:()=>cfg.trace().length-1,render:show,leave:stopAuto,enter(){prevVars={}}};
+  return{redraw(){draw();prevVars={}}};
+}
+
+/* mini-Python do laboratório: print, contas e variáveis simples */
+const PyErr=(t,m)=>({err:t+': '+m,t});
+function splitArgs(s){const out=[];let d=0,q=null,cur='';for(const ch of s){if(q){cur+=ch;if(ch===q)q=null;continue}if(ch==='"'||ch==="'"){q=ch;cur+=ch;continue}if(ch==='(')d++;if(ch===')')d--;if(ch===','&&d===0){out.push(cur);cur='';continue}cur+=ch}if(q)throw PyErr('SyntaxError','unterminated string literal');out.push(cur);return out.map(x=>x.trim()).filter(x=>x!=='')}
+function evalExpr(e,vars){
+  e=e.trim();const m=e.match(/^(["'])(.*)\1$/);if(m&&!m[2].includes(m[1]))return{s:m[2]};
+  if(/^["']/.test(e))throw PyErr('SyntaxError','unterminated string literal');
+  if(/^[A-Za-z_]\w*$/.test(e)){if(e in vars)return vars[e];throw PyErr('NameError',"name '"+e+"' is not defined")}
+  const sub=e.replace(/[A-Za-z_]\w*/g,id=>{if(!(id in vars))throw PyErr('NameError',"name '"+id+"' is not defined");const v=vars[id];if(v.s!==undefined)throw PyErr('TypeError','não dá para fazer conta com texto');return '('+v.n+')'});
+  if(!/^[\d\s+\-*/().]+$/.test(sub))throw PyErr('SyntaxError','invalid syntax');
+  let n;try{n=Function('"use strict";return ('+sub+')')()}catch(x){throw PyErr('SyntaxError','invalid syntax')}
+  if(!isFinite(n))throw PyErr('ZeroDivisionError','division by zero');
+  return{n,f:sub.includes('/')||/\d\.\d/.test(sub)}}
+const showV=v=>v.s!==undefined?v.s:(v.f?(Number.isInteger(v.n)?v.n.toFixed(1):String(+v.n.toFixed(10))):String(v.n));
+function runPy(src){const vars={},out=[];const lines=src.split('\n');
+  for(let i=0;i<lines.length;i++){const L=lines[i].trim();if(!L||L.startsWith('#'))continue;
+    try{let m;
+      if((m=L.match(/^([A-Za-z_]\w*)\s*=(?!=)\s*(.+)$/))){vars[m[1]]=evalExpr(m[2],vars);continue}
+      if((m=L.match(/^([A-Za-z_]\w*)\s*\(/))&&m[1]!=='print')throw PyErr('NameError',"name '"+m[1]+"' is not defined");
+      if(!/^print\s*\(/.test(L))throw PyErr('SyntaxError','invalid syntax');
+      const open=(L.match(/\(/g)||[]).length,close=(L.match(/\)/g)||[]).length;
+      const inner=L.replace(/^print\s*\(/,'').replace(/\)\s*$/,'');
+      if((inner.match(/"/g)||[]).length%2||(inner.match(/'/g)||[]).length%2)throw PyErr('SyntaxError','unterminated string literal');
+      if(open>close)throw PyErr('SyntaxError',"'(' was never closed");
+      out.push({t:splitArgs(inner).map(a=>showV(evalExpr(a,vars))).join(' ')});
+    }catch(x){if(!x.err)x=PyErr('SyntaxError','invalid syntax');out.push({e:'Linha '+(i+1)+': '+x.err});return{out,error:x.t}}}
+  return{out}}
+
+/* ===== quiz: cada pergunta tem 2 passos (pergunta, resposta) ===== */
+function quiz(id,Q,o={}){
+  const root=$('#'+id);const time=o.time||45;let tmr=null,last=-1,pick=null;
+  root.classList.add('qz');
+  root.insertAdjacentHTML('beforeend','<div class="qz-top"><span class="qz-n"></span><span class="qz-timer" aria-live="off"></span></div><div class="qz-q"></div><div class="qz-code" hidden></div><div class="qz-opts"></div><div class="qz-why"></div><div class="algo" data-pose="think"></div>'+(o.teams?'<div class="score">'+o.teams.map((t,i)=>'<div class="team"><span></span><button data-t="'+i+'" data-d="-1" aria-label="Tirar ponto">−</button><b>0</b><button data-t="'+i+'" data-d="1" aria-label="Dar ponto">+</button></div>').join('')+'</div>':''));
+  mount(root);
+  if(o.teams){const pts=o.teams.map(()=>0);$$('.team',root).forEach((t,i)=>t.firstChild.textContent=o.teams[i]);
+    root.addEventListener('click',e=>{const b=e.target.closest('.team button');if(!b)return;const i=+b.dataset.t;pts[i]=Math.max(0,pts[i]+ +b.dataset.d);$$('.team b',root)[i].textContent=pts[i]})}
+  const T=$('.qz-timer',root),stop=()=>{clearInterval(tmr);tmr=null};
+  const start=()=>{stop();let s=time;const f=()=>{T.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');T.classList.toggle('low',s<=10);if(s--<=0){stop();setPose($('.algo',root),'confused')}};f();tmr=setInterval(f,1000)};
+  const draw=qi=>{const q=Q[qi];$('.qz-n',root).textContent='Pergunta '+(qi+1)+' de '+Q.length;$('.qz-q',root).textContent=q.q;
+    const c=$('.qz-code',root);c.hidden=!(q.code||q.svg);if(q.svg)c.innerHTML=q.svg;else c.textContent=q.code||'';
+    $('.qz-opts',root).innerHTML='';q.opts.forEach((t,i)=>{const b=document.createElement('button');b.className='qz-opt';b.innerHTML='<span class="l">'+'ABCD'[i]+'</span><span></span>';b.lastChild.textContent=t;
+      b.onclick=()=>{pick=i;const n=qi*2+1;setStep(n)};$('.qz-opts',root).appendChild(b)});
+    $('.qz-why',root).textContent=q.why||'';pick=null};
+  H[id]={steps:()=>Q.length*2-1,leave:stop,render(n){const qi=n>>1,rev=n%2;if(qi!==last||!rev&&pick!==null){draw(qi);last=qi}
+    const bs=$$('.qz-opt',root),q=Q[qi];
+    bs.forEach((b,i)=>{b.classList.toggle('ok',!!rev&&i===q.ok);b.classList.toggle('no',!!rev&&i===pick&&i!==q.ok);b.classList.toggle('fade',!!rev&&i!==q.ok&&i!==pick)});
+    $('.qz-why',root).classList.toggle('on',!!rev);
+    if(rev){stop();T.textContent='✓';setPose($('.algo',root),pick===null||pick===q.ok?'happy':'confused')}else{pick=null;start();setPose($('.algo',root),'think')}}};
+}
+
+/* ===== fluxograma: o Algo anda de bloco em bloco =====
+   flow(el, {w,h,nodes:{id:{t:'ini|proc|dec|io',x,y,w,h,txt}}, edges:[[from,to,label,pathOverride]]}) desenha o SVG.
+   Devolve {walk(id,pose)} para posicionar o Algo ao lado do bloco. */
+const FCOL={ini:['#0d2a44','#fff'],proc:['#fff','#0d2a44'],dec:['#ffb26b','#0d2a44'],io:['#bdf0e0','#0d2a44']};
+function flow(el,F){
+  const sh=(n)=>{const {x,y,w,h}=n,c=FCOL[n.t];
+    if(n.t==='ini')return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${h/2}" fill="${c[0]}"/>`;
+    if(n.t==='dec')return `<path d="M${x+w/2} ${y} L${x+w} ${y+h/2} L${x+w/2} ${y+h} L${x} ${y+h/2}Z" fill="${c[0]}" stroke="#0d2a44" stroke-width="3"/>`;
+    if(n.t==='io')return `<path d="M${x+22} ${y} L${x+w} ${y} L${x+w-22} ${y+h} L${x} ${y+h}Z" fill="${c[0]}" stroke="#0d2a44" stroke-width="3"/>`;
+    return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="${c[0]}" stroke="#0d2a44" stroke-width="3"/>`};
+  const lab=(n)=>{const ls=n.txt.split('\n'),c=FCOL[n.t][1],fs=n.fs||24;return `<text x="${n.x+n.w/2}" y="${n.y+n.h/2-(ls.length-1)*fs*0.6+fs*0.35}" font-family="Nunito" font-weight="800" font-size="${fs}" fill="${c}" text-anchor="middle">${ls.map((l,i)=>`<tspan x="${n.x+n.w/2}" dy="${i?fs*1.2:0}">${l.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</tspan>`).join('')}</text>`};
+  const N=F.nodes,cx=n=>N[n].x+N[n].w/2,cy=n=>N[n].y+N[n].h/2;
+  const edge=([a,b,label,d])=>{const A=N[a],Bn=N[b];let path=d;
+    if(!path){path=Math.abs(cx(a)-cx(b))<4?`M${cx(a)} ${A.y+A.h} L${cx(b)} ${Bn.y-4}`:`M${A.x+A.w} ${cy(a)} L${cx(b)} ${cy(a)} L${cx(b)} ${Bn.y-4}`}
+    const m=path.match(/[\d.]+ [\d.]+/g)||[];const p0=m[0]?.split(' ').map(Number)||[0,0],p1=m[1]?.split(' ').map(Number)||p0;
+    return `<path d="${path}" fill="none" stroke="#3c5a74" stroke-width="4" marker-end="url(#ah-${el.id})"/>`+(label?`<text x="${(p0[0]+p1[0])/2+(p0[0]===p1[0]?16:0)}" y="${(p0[1]+p1[1])/2-(p0[1]===p1[1]?10:0)}" font-family="Fredoka" font-weight="600" font-size="22" fill="#17a398">${label}</text>`:'')};
+  el.innerHTML=`<svg viewBox="0 0 ${F.w} ${F.h}" width="${F.w}" height="${F.h}" aria-label="Fluxograma"><defs><marker id="ah-${el.id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#3c5a74"/></marker></defs>${F.edges.map(edge).join('')}${Object.entries(N).map(([k,n])=>`<g data-node="${k}" class="fnode">${sh(n)}${lab(n)}</g>`).join('')}</svg><div class="algo walker" data-pose="neutral"></div>`;
+  mount(el);const a=$('.walker',el);
+  return{walk(id,pose){const n=N[id];a.style.transform=`translate(${n.x-(F.algoGap||96)}px,${n.y+n.h/2-62}px)`;$$('.fnode',el).forEach(g=>g.classList.toggle('cur',g.dataset.node===id));
+    clearTimeout(a._t);setPose(a,'walk');a._t=setTimeout(()=>setPose(a,pose||'neutral'),650)}};
+}
+
+/* ===== mini-Python 2: um pedacinho de Python de verdade, sem internet =====
+   Entende: int, float, str, bool, None, listas; contas (+ - * / // % **), comparações, and/or/not,
+   f-strings com formatação (:.2f, :,.2f, :>8), print(sep, end), input(), int(), float(), str(), bool(),
+   type(), round(), abs(), len(), max(), min(), métodos de texto, if/elif/else, while, for com range.
+   pyRun(src, {inputs:[...], onLine(l, vars, out)}) devolve {out, err, errLine, need, vars}.
+   Se o programa pedir mais input do que tem na lista, para e devolve need:{prompt}. */
+const PyE=(t,m)=>{const e=new Error(m);e.py=t;return e};
+const PV={
+ int:v=>({t:'int',v}),float:v=>({t:'float',v}),str:v=>({t:'str',v}),bool:v=>({t:'bool',v}),none:{t:'NoneType',v:null},
+ list:v=>({t:'list',v}),
+};
+function pyRepr(x,inner){switch(x.t){
+ case 'int':return String(x.v);
+ case 'float':{const v=x.v;if(!isFinite(v))return v>0?'inf':v<0?'-inf':'nan';if(Number.isInteger(v)&&Math.abs(v)<1e16)return v.toFixed(1);let s=Math.abs(v)>=1e16?v.toExponential():String(v);if(s.includes('e')){s=s.replace(/e([+-])(\d)$/,'e$10$2')}return s}
+ case 'str':return inner?"'"+x.v.replace(/\\/g,'\\\\').replace(/'/g,"\\'").replace(/\n/g,'\\n')+"'":x.v;
+ case 'bool':return x.v?'True':'False';
+ case 'NoneType':return 'None';
+ case 'list':return '['+x.v.map(y=>pyRepr(y,true)).join(', ')+']';
+ case 'range':return 'range('+x.a+', '+x.b+(x.s!==1?', '+x.s:'')+')';
+ case 'type':return "<class '"+x.v+"'>";
+ case 'fn':return '<built-in function '+x.name+'>';
+ case 'ufn':return '<function '+x.name+'>';
+ case 'file':return "<arquivo '"+x.name+"' modo '"+x.mode+"'>";
+ default:return '?'}}
+const pyStr=x=>pyRepr(x,false);
+const isNum=x=>x.t==='int'||x.t==='float'||x.t==='bool';
+const numV=x=>x.t==='bool'?(x.v?1:0):x.v;
+const truthy=x=>{switch(x.t){case 'bool':return x.v;case 'int':case 'float':return x.v!==0;case 'str':return x.v.length>0;case 'list':return x.v.length>0;case 'NoneType':return false;case 'range':return rangeLen(x)>0;default:return true}};
+const rangeLen=r=>Math.max(0,Math.ceil((r.b-r.a)/r.s));
+const tn=x=>x.t;
+
+/* ---------- tokens ---------- */
+const KW=new Set(['if','elif','else','while','for','in','and','or','not','True','False','None','pass','break','continue','is','def','return','assert','with','as']);
+function tokLine(s,ln){const T=[];let i=0;
+ while(i<s.length){const c=s[i];
+  if(c===' '||c==='\t'){i++;continue}
+  if(c==='#')break;
+  let m;
+  if((m=/^(?:\d+\.\d*|\.\d+|\d+)(?:[eE][+-]?\d+)?/.exec(s.slice(i)))&&/[\d.]/.test(c)){T.push({k:'num',v:m[0]});i+=m[0].length;continue}
+  if((m=/^([fFrR]?)(["'])/.exec(s.slice(i)))&&(m[1]||c==='"'||c==="'")){const q=m[2];let j=i+m[0].length,out='';
+   while(j<s.length&&s[j]!==q){if(s[j]==='\\'&&j+1<s.length&&!/[rR]/.test(m[1])){const n=s[j+1];out+=n==='n'?'\n':n==='t'?'\t':n;j+=2;continue}out+=s[j++]}
+   if(j>=s.length)throw PyE('SyntaxError','unterminated string literal (detected at line '+ln+')');
+   T.push({k:/[fF]/.test(m[1])?'fstr':'str',v:out});i=j+1;continue}
+  if((m=/^[A-Za-z_À-ÿ][\wÀ-ÿ]*/.exec(s.slice(i)))){T.push({k:KW.has(m[0])?'kw':'name',v:m[0]});i+=m[0].length;continue}
+  if((m=/^(\*\*=|\/\/=|\*\*|\/\/|==|!=|<=|>=|\+=|-=|\*=|\/=|%=|[-+*/%<>=()\[\],:.{}])/.exec(s.slice(i)))){T.push({k:'op',v:m[0]});i+=m[0].length;continue}
+  throw PyE('SyntaxError',"invalid character '"+c+"'")}
+ return T}
+
+/* ---------- expressões ---------- */
+function parseExpr(T,ln){let p=0;
+ const pk=(v,k)=>p<T.length&&(v===undefined||T[p].v===v)&&(k===undefined||T[p].k===k);
+ const eat=(v,k)=>{if(pk(v,k))return T[p++];return null};
+ const need=v=>{if(!eat(v)){if(v===')'&&p>=T.length)throw PyE('SyntaxError',"'(' was never closed");throw PyE('SyntaxError','invalid syntax')}};
+ function orE(){let a=andE();while(eat('or','kw')){const b=andE();a={k:'or',a,b}}return a}
+ function andE(){let a=notE();while(eat('and','kw')){const b=notE();a={k:'and',a,b}}return a}
+ function notE(){if(eat('not','kw'))return{k:'not',a:notE()};return cmpE()}
+ function cmpE(){const a=addE();const ops=[],xs=[a];
+  for(;;){let op=null;if(pk(undefined,'op')&&['==','!=','<','>','<=','>='].includes(T[p].v))op=T[p++].v;
+   else if(pk('in','kw')){p++;op='in'}else if(pk('not','kw')&&T[p+1]&&T[p+1].v==='in'){p+=2;op='not in'}
+   else if(pk('is','kw')){p++;op=eat('not','kw')?'is not':'is'}
+   if(!op)break;ops.push(op);xs.push(addE())}
+  return ops.length?{k:'cmp',ops,xs}:a}
+ function addE(){let a=mulE();while(pk('+','op')||pk('-','op')){const op=T[p++].v;a={k:'bin',op,a,b:mulE()}}return a}
+ function mulE(){let a=unE();while(pk(undefined,'op')&&['*','/','//','%'].includes(T[p].v)){const op=T[p++].v;a={k:'bin',op,a,b:unE()}}return a}
+ function unE(){if(pk('-','op')||pk('+','op')){const op=T[p++].v;return{k:'un',op,a:unE()}}return powE()}
+ function powE(){const a=post();if(eat('**','op'))return{k:'bin',op:'**',a,b:unE()};return a}
+ function post(){let a=atom();
+  for(;;){if(eat('(','op')){const args=[],kw={};while(!pk(')','op')){if(p>=T.length)throw PyE('SyntaxError',"'(' was never closed");
+     if(pk(undefined,'name')&&T[p+1]&&T[p+1].v==='='){const n=T[p].v;p+=2;kw[n]=orE()}else args.push(orE());if(!eat(',','op'))break}
+    need(')');a={k:'call',f:a,args,kw};continue}
+   if(eat('.','op')){const n=eat(undefined,'name');if(!n)throw PyE('SyntaxError','invalid syntax');a={k:'attr',o:a,n:n.v};continue}
+   if(eat('[','op')){let i=null,j=null,st=null,sl=false;if(!pk(':','op'))i=orE();if(eat(':','op')){sl=true;if(!pk(']','op')&&!pk(':','op'))j=orE();if(eat(':','op')&&!pk(']','op'))st=orE()}need(']');a={k:'idx',o:a,i,j,st,sl};continue}
+   break}
+  return a}
+ function atom(){if(p>=T.length)throw PyE('SyntaxError','invalid syntax');const t=T[p++];
+  if(t.k==='num')return{k:'lit',v:/[.eE]/.test(t.v)?PV.float(parseFloat(t.v)):PV.int(parseInt(t.v,10))};
+  if(t.k==='str'){let v=t.v;while(pk(undefined,'str'))v+=T[p++].v;return{k:'lit',v:PV.str(v)}}
+  if(t.k==='fstr')return{k:'fstr',parts:parseF(t.v,ln)};
+  if(t.k==='kw'){if(t.v==='True')return{k:'lit',v:PV.bool(true)};if(t.v==='False')return{k:'lit',v:PV.bool(false)};if(t.v==='None')return{k:'lit',v:PV.none};throw PyE('SyntaxError','invalid syntax')}
+  if(t.k==='name')return{k:'name',n:t.v};
+  if(t.v==='('){const e=orE();need(')');return e}
+  if(t.v==='['){const xs=[];while(!pk(']','op')){xs.push(orE());if(!eat(',','op'))break}need(']');return{k:'list',xs}}
+  throw PyE('SyntaxError','invalid syntax')}
+ const e=orE();if(p<T.length){if(T[p].v==='=')throw PyE('SyntaxError','invalid syntax. Maybe you meant \'==\' or \':=\' instead of \'=\'?');throw PyE('SyntaxError','invalid syntax')}return e}
+function parseF(s,ln){const parts=[];let i=0,lit='';
+ while(i<s.length){const c=s[i];
+  if(c==='{'&&s[i+1]==='{'){lit+='{';i+=2;continue}if(c==='}'&&s[i+1]==='}'){lit+='}';i+=2;continue}
+  if(c==='{'){if(lit)parts.push(lit),lit='';let d=1,j=i+1;while(j<s.length&&d){if(s[j]==='{')d++;if(s[j]==='}')d--;if(d)j++}
+   if(d)throw PyE('SyntaxError',"f-string: expecting '}'");const inner=s.slice(i+1,j);let ex=inner,spec='';
+   let dd=0,q=null;for(let k=0;k<inner.length;k++){const ch=inner[k];if(q){if(ch===q)q=null;continue}if(ch==='"'||ch==="'"){q=ch;continue}if('([{'.includes(ch))dd++;if(')]}'.includes(ch))dd--;if(ch===':'&&dd===0){ex=inner.slice(0,k);spec=inner.slice(k+1);break}}
+   if(!ex.trim())throw PyE('SyntaxError','f-string: valid expression required before \'}\'');
+   parts.push({e:parseExpr(tokLine(ex,ln),ln),spec});i=j+1;continue}
+  lit+=c;i++}
+ if(lit)parts.push(lit);return parts}
+const toFixedPy=(v,d)=>{let s=v.toFixed(d);const ex=v.toFixed(Math.min(100,d+60)),tail=ex.slice(ex.indexOf('.')+1+d);
+ if(/^50*$/.test(tail)){const f=Math.pow(10,d),lo=Math.trunc(v*f+1e-9*0);const even=lo%2===0?lo:lo+1;s=(even/f).toFixed(d)}return s};
+function fmtSpec(x,spec){if(!spec)return pyStr(x);
+ const m=/^(?:(.)?([<>^=]))?([+\- ])?(0)?(\d+)?([,_])?(?:\.(\d+))?([bcdeEfFgGnosxX%])?$/.exec(spec);if(!m)throw PyE('ValueError',"Invalid format specifier '"+spec+"'");
+ let [,fill,al,sign,zero,w,grp,pr,ty]=m;let s;
+ const groupI=(str,g)=>str.replace(/\B(?=(\d{3})+(?!\d))/g,g);
+ if(ty&&'fFeE%dgn'.includes(ty)||pr!==undefined&&x.t!=='str'||grp){
+  if(!isNum(x))throw PyE('ValueError',"Unknown format code '"+(ty||'f')+"' for object of type '"+x.t+"'");
+  let v=numV(x);
+  if(ty==='d'){if(x.t==='float')throw PyE('ValueError',"Unknown format code 'd' for object of type 'float'");s=String(Math.abs(v))}
+  else if(ty==='%'){s=toFixedPy(Math.abs(v)*100,pr===undefined?6:+pr)+'%'}
+  else if(ty==='e'||ty==='E'){s=Math.abs(v).toExponential(pr===undefined?6:+pr).replace(/e([+-])(\d)$/,'e$10$2');if(ty==='E')s=s.toUpperCase()}
+  else if(ty==='f'||ty==='F'||pr!==undefined){s=toFixedPy(Math.abs(v),pr===undefined?6:+pr)}
+  else s=pyStr({t:x.t,v:Math.abs(v)});
+  if(grp){const [a,b]=s.split('.');s=groupI(a,grp)+(b!==undefined?'.'+b:'')}
+  if(v<0||Object.is(v,-0)&&ty)s='-'+s;else if(sign==='+')s='+'+s;else if(sign===' ')s=' '+s;
+  if(zero&&w&&!al){al='=';fill='0'}
+ }else s=pyStr(x);
+ if(w&&s.length<+w){const f=fill||' ',n=+w-s.length,a=al||(isNum(x)?'>':'<');
+  if(a==='<')s=s+f.repeat(n);else if(a==='>')s=f.repeat(n)+s;else if(a==='^')s=f.repeat(n>>1)+s+f.repeat(n-(n>>1));
+  else{const sg=/^[+\- ]/.test(s)?s[0]:'';s=sg+f.repeat(n)+s.slice(sg.length)}}
+ return s}
+
+/* ---------- blocos (indentação) ---------- */
+function parseProg(src){src=src.replace(/\r/g,'').replace(/("""|''')([\s\S]*?)\1/g,(m,q,body)=>'"'+body.replace(/\\/g,'\\\\').replace(/"/g,'\\"').replace(/\n/g,'\\n')+'"'+'\n'.repeat((body.match(/\n/g)||[]).length));const raw=src.split('\n');const L=[];
+ raw.forEach((s,i)=>{const t=s.replace(/\t/g,'    ');if(!t.trim()||t.trim().startsWith('#'))return;L.push({ind:t.length-t.trimStart().length,s:t.trim(),ln:i+1})});
+ let p=0;
+ function block(ind){const out=[];
+  while(p<L.length){const l=L[p];if(l.ind<ind)break;if(l.ind>ind)throw Object.assign(PyE('IndentationError','unexpected indent'),{ln:l.ln});
+   p++;out.push(stmt(l))}
+  return out}
+ function sub(l){if(p>=L.length||L[p].ind<=l.ind)throw Object.assign(PyE('IndentationError',"expected an indented block after '"+l.s.split(/[\s(:]/)[0]+"' statement on line "+l.ln),{ln:(L[p]||l).ln});return block(L[p].ind)}
+ function stmt(l){try{return stmt0(l)}catch(e){if(e.ln===undefined)e.ln=l.ln;throw e}}
+ function head(l,kw){let s=l.s.slice(kw.length);if(!s.endsWith(':'))throw PyE('SyntaxError',"expected ':'");s=s.slice(0,-1);if(!s.trim())throw PyE('SyntaxError','invalid syntax');return parseExpr(tokLine(s,l.ln),l.ln)}
+ function stmt0(l){const s=l.s,ln=l.ln;
+  if(/^if\b/.test(s)){const st={k:'if',ln,arms:[{ln,c:head(l,'if'),b:sub(l)}],els:null};
+   while(p<L.length&&L[p].ind===l.ind&&/^(elif\b|else\s*:)/.test(L[p].s)){const e=L[p++];
+    if(/^elif\b/.test(e.s)){try{st.arms.push({ln:e.ln,c:head(e,'elif'),b:sub(e)})}catch(x){if(x.ln===undefined)x.ln=e.ln;throw x}}
+    else{st.els={ln:e.ln,b:sub(e)};break}}
+   return st}
+  if(/^(elif\b|else\b)/.test(s))throw PyE('SyntaxError','invalid syntax');
+  if(/^while\b/.test(s))return{k:'while',ln,c:head(l,'while'),b:sub(l)};
+  if(/^for\b/.test(s)){const m=/^for\s+([A-Za-z_]\w*)\s+in\s+(.+):$/.exec(s);if(!m)throw PyE('SyntaxError',s.endsWith(':')?'invalid syntax':"expected ':'");return{k:'for',ln,v:m[1],it:parseExpr(tokLine(m[2],ln),ln),b:sub(l)}}
+  if(/^def\b/.test(s)){const m=/^def\s+([A-Za-z_À-ÿ][\wÀ-ÿ]*)\s*\(([^)]*)\)\s*:$/.exec(s);if(!m)throw PyE('SyntaxError',s.endsWith(':')?'invalid syntax':"expected ':'");const ps=m[2].split(',').map(x=>x.trim()).filter(Boolean);return{k:'def',ln,n:m[1],ps,b:sub(l)}}
+  if(/^return\b/.test(s)){const r=s.slice(6).trim();return{k:'ret',ln,e:r?parseExpr(tokLine(r,ln),ln):null}}
+  if(/^assert\b/.test(s)){const T=tokLine(s.slice(6),ln);let d=0,ci=-1;T.forEach((t,i)=>{if('([{'.includes(t.v)&&t.k==='op')d++;if(')]}'.includes(t.v)&&t.k==='op')d--;if(t.v===','&&t.k==='op'&&d===0&&ci<0)ci=i});
+   if(!T.length)throw PyE('SyntaxError','invalid syntax');return{k:'assert',ln,c:parseExpr(ci<0?T:T.slice(0,ci),ln),m:ci<0?null:parseExpr(T.slice(ci+1),ln)}}
+  if(/^with\b/.test(s)){const m=/^with\s+(.+)\s+as\s+([A-Za-z_]\w*)\s*:$/.exec(s);if(!m)throw PyE('SyntaxError',s.endsWith(':')?'invalid syntax':"expected ':'");return{k:'with',ln,e:parseExpr(tokLine(m[1],ln),ln),v:m[2],b:sub(l)}}
+  if(s==='pass')return{k:'pass',ln};if(s==='break')return{k:'break',ln};if(s==='continue')return{k:'continue',ln};
+  const T=tokLine(s,ln);
+  if(T.length>=2&&T[0].k==='name'&&T[1].k==='op'&&['=','+=','-=','*=','/=','//=','%=','**='].includes(T[1].v)){
+   if(T.length===2)throw PyE('SyntaxError','invalid syntax');return{k:'set',ln,n:T[0].v,op:T[1].v,e:parseExpr(T.slice(2),ln)}}
+  {let d=0,eqi=-1,comma=false;T.forEach((t,i)=>{if('([{'.includes(t.v)&&t.k==='op')d++;if(')]}'.includes(t.v)&&t.k==='op')d--;if(d===0&&t.k==='op'&&t.v===','&&eqi<0)comma=true;if(d===0&&t.v==='='&&t.k==='op'&&eqi<0)eqi=i});
+   if(comma&&eqi>0){const ns=[];for(let i=0;i<eqi;i+=2){if(T[i].k!=='name'||(i+1<eqi&&T[i+1].v!==','))throw PyE('SyntaxError','invalid syntax');ns.push(T[i].v)}if(eqi===T.length-1)throw PyE('SyntaxError','invalid syntax');
+    let rhs=T.slice(eqi+1),dd=0,rc=false;rhs.forEach(t=>{if('([{'.includes(t.v)&&t.k==='op')dd++;if(')]}'.includes(t.v)&&t.k==='op')dd--;if(dd===0&&t.v===','&&t.k==='op')rc=true});
+    if(rc)rhs=[{k:'op',v:'['}].concat(rhs,[{k:'op',v:']'}]);return{k:'mset',ln,ns,e:parseExpr(rhs,ln)}}}
+  {let d2=0;const ai=T.findIndex(t=>{if('([{'.includes(t.v)&&t.k==='op')d2++;if(')]}'.includes(t.v)&&t.k==='op')d2--;return d2===0&&t.k==='op'&&['=','+=','-=','*=','/=','//=','%=','**='].includes(t.v)});
+   if(ai>1&&T[ai-1].v===']'){let lx=null;try{lx=parseExpr(T.slice(0,ai),ln)}catch(e){}if(lx&&lx.k==='idx'&&!lx.sl){if(ai===T.length-1)throw PyE('SyntaxError','invalid syntax');return{k:'setidx',ln,o:lx.o,i:lx.i,op:T[ai].v,e:parseExpr(T.slice(ai+1),ln)}}}}
+  let dep=0;const eq=T.findIndex(t=>{if('([{'.includes(t.v)&&t.k==='op')dep++;if(')]}'.includes(t.v)&&t.k==='op')dep--;return t.v==='='&&dep===0});
+  if(eq>0){const lhs=T.slice(0,eq);   if(lhs.length===1&&lhs[0].k==='kw')throw PyE('SyntaxError','cannot assign to '+lhs[0].v);
+   if(lhs[0].k==='num'||lhs[0].k==='str')throw PyE('SyntaxError','cannot assign to literal here. Maybe you meant \'==\' instead of \'=\'?');
+   throw PyE('SyntaxError','cannot assign to expression here. Maybe you meant \'==\' instead of \'=\'?')}
+  if(T.length===2&&T[0].k==='name'&&T[1].k==='name')throw PyE('SyntaxError','invalid syntax');
+  if(T[0]&&T[0].k==='name'&&T[1]&&(T[1].k==='str'||T[1].k==='num'))throw PyE('SyntaxError','invalid syntax');
+  return{k:'expr',ln,e:parseExpr(T,ln)}}
+ return block(0)}
+
+/* ---------- execução ---------- */
+const BRK={},CNT={};
+function pyRun(src,o={}){
+ const FS=o.fs||PYFS;const inputs=(o.inputs||[]).slice(),G={},outArr=[''];let vars=G,depth=0;let steps=0,need=null,inUsed=0;
+ const write=s=>{const parts=s.split('\n');outArr[outArr.length-1]+=parts[0];for(let i=1;i<parts.length;i++)outArr.push(parts[i])};
+ const snap=()=>{const v={};for(const k in G)if(G[k].t!=='ufn')v[k]=G[k];if(vars!==G)for(const k in vars)v[k]=vars[k];return v};
+ let curLn=0;const tick=ln=>{curLn=ln;if(++steps>20000)throw Object.assign(PyE('TimeoutError','o programa rodou demais (laço infinito?)'),{ln});o.onLine&&o.onLine(ln,snap(),outArr.slice())};
+ const typeName=x=>x.t;
+ function binop(op,a,b){
+  if(op==='+'){if(isNum(a)&&isNum(b))return num(numV(a)+numV(b),a,b);if(a.t==='str'&&b.t==='str')return PV.str(a.v+b.v);if(a.t==='list'&&b.t==='list')return PV.list(a.v.concat(b.v));
+   if(a.t==='str')throw PyE('TypeError','can only concatenate str (not "'+b.t+'") to str');throw PyE('TypeError',"unsupported operand type(s) for +: '"+a.t+"' and '"+b.t+"'")}
+  if(op==='*'){if(isNum(a)&&isNum(b))return num(numV(a)*numV(b),a,b);
+   if(a.t==='str'&&(b.t==='int'||b.t==='bool'))return PV.str(a.v.repeat(Math.max(0,numV(b))));if(b.t==='str'&&(a.t==='int'||a.t==='bool'))return PV.str(b.v.repeat(Math.max(0,numV(a))));
+   if(a.t==='list'&&b.t==='int'){let r=[];for(let i=0;i<b.v;i++)r=r.concat(a.v);return PV.list(r)}
+   if(a.t==='str'&&b.t==='str')throw PyE('TypeError',"can't multiply sequence by non-int of type 'str'");
+   throw PyE('TypeError',(a.t==='str'||b.t==='str')?"can't multiply sequence by non-int of type 'float'":"unsupported operand type(s) for *: '"+a.t+"' and '"+b.t+"'")}
+  if(!isNum(a)||!isNum(b)){if(op==='%'&&a.t==='str')throw PyE('TypeError','not all arguments converted during string formatting');throw PyE('TypeError',"unsupported operand type(s) for "+op+": '"+a.t+"' and '"+b.t+"'")}
+  const x=numV(a),y=numV(b);
+  if(op==='-')return num(x-y,a,b);
+  if(op==='/'){if(y===0)throw PyE('ZeroDivisionError','division by zero');return PV.float(x/y)}
+  if(op==='//'){if(y===0)throw PyE('ZeroDivisionError','integer division or modulo by zero');return num(Math.floor(x/y),a,b)}
+  if(op==='%'){if(y===0)throw PyE('ZeroDivisionError','integer modulo by zero');return num(x-y*Math.floor(x/y),a,b)}
+  if(op==='**'){const r=Math.pow(x,y);return a.t!=='float'&&b.t!=='float'&&y>=0?PV.int(r):PV.float(r)}
+ }
+ const num=(v,a,b)=>a.t==='float'||b.t==='float'?PV.float(v):PV.int(v);
+ function eq(a,b){if(isNum(a)&&isNum(b))return numV(a)===numV(b);if(a.t!==b.t)return false;if(a.t==='list')return a.v.length===b.v.length&&a.v.every((x,i)=>eq(x,b.v[i]));return a.v===b.v}
+ function cmp(op,a,b){
+  if(op==='=='||op==='is')return eq(a,b);if(op==='!='||op==='is not')return !eq(a,b);
+  if(op==='in'||op==='not in'){let r;if(b.t==='str'){if(a.t!=='str')throw PyE('TypeError',"'in <string>' requires string as left operand, not "+a.t);r=b.v.includes(a.v)}
+   else if(b.t==='list')r=b.v.some(x=>eq(x,a));else if(b.t==='range')r=a.t==='int'&&iter(b).some(x=>x.v===a.v);else throw PyE('TypeError',"argument of type '"+b.t+"' is not iterable");return op==='in'?r:!r}
+  let x,y;if(isNum(a)&&isNum(b)){x=numV(a);y=numV(b)}else if(a.t==='str'&&b.t==='str'){x=a.v;y=b.v}else throw PyE('TypeError',"'"+op+"' not supported between instances of '"+a.t+"' and '"+b.t+"'");
+  return op==='<'?x<y:op==='>'?x>y:op==='<='?x<=y:x>=y}
+ function iter(x){if(x.t==='file'){fchk(x,'r');return flines(x).map(PV.str)}if(x.t==='list')return x.v.slice();if(x.t==='str')return [...x.v].map(PV.str);if(x.t==='range'){const r=[];for(let i=x.a;x.s>0?i<x.b:i>x.b;i+=x.s)r.push(PV.int(i));return r}throw PyE('TypeError',"'"+x.t+"' object is not iterable")}
+ const toInt=(x,base)=>{if(x.t==='int')return x;if(x.t==='bool')return PV.int(x.v?1:0);if(x.t==='float'){if(!isFinite(x.v))throw PyE('OverflowError','cannot convert float infinity to integer');return PV.int(Math.trunc(x.v))}
+  if(x.t==='str'){const s=x.v.trim().replace(/_/g,'');if(/^[+-]?\d+$/.test(s))return PV.int(parseInt(s,10));throw PyE('ValueError',"invalid literal for int() with base 10: "+pyRepr(x,true))}
+  throw PyE('TypeError',"int() argument must be a string, a bytes-like object or a real number, not '"+x.t+"'")};
+ const toFloat=x=>{if(isNum(x))return PV.float(numV(x));if(x.t==='str'){const s=x.v.trim().replace(/_/g,'');if(/^[+-]?(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?$/.test(s))return PV.float(parseFloat(s));if(/^[+-]?inf(inity)?$/i.test(s))return PV.float(s[0]==='-'?-Infinity:Infinity);throw PyE('ValueError',"could not convert string to float: "+pyRepr(x,true))}
+  throw PyE('TypeError',"float() argument must be a string or a real number, not '"+x.t+"'")};
+ function pyRound(x,n){if(!isNum(x))throw PyE('TypeError',"type "+x.t+" doesn't define __round__ method");const v=numV(x);
+  const d=n===undefined||n.t==='NoneType'?0:numV(n);
+  if(x.t!=='float'&&d>=0)return n===undefined?PV.int(v):x;
+  let r;if(d>=0&&d<=20){r=+v.toFixed(d);const ex=Math.abs(v).toFixed(Math.min(100,d+60)),tail=ex.slice(ex.indexOf('.')+1+d);
+   if(/^50*$/.test(tail)){const f=Math.pow(10,d),lo=Math.trunc(Math.abs(v)*f);const even=lo%2===0?lo:lo+1;r=Math.sign(v)*even/f}}
+  else{const f=Math.pow(10,-d);r=Math.round(v/f)*f}
+  return n===undefined||n.t==='NoneType'?PV.int(r):PV.float(r)}
+ const B={
+  print:(a,kw)=>{const sep=kw.sep?pyStr(kw.sep):' ',end=kw.end?pyStr(kw.end):'\n';write(a.map(pyStr).join(sep)+end);return PV.none},
+  input:(a)=>{const pr=a[0]?pyStr(a[0]):'';write(pr);if(!inputs.length){need={prompt:pr};throw NEED}const v=inputs.shift();inUsed++;write(v+'\n');return PV.str(v)},
+  int:a=>a.length?toInt(a[0]):PV.int(0),float:a=>a.length?toFloat(a[0]):PV.float(0),
+  str:a=>PV.str(a.length?pyStr(a[0]):''),bool:a=>PV.bool(a.length?truthy(a[0]):false),
+  type:a=>({t:'type',v:a[0].t}),round:a=>pyRound(a[0],a[1]),
+  abs:a=>{if(!isNum(a[0]))throw PyE('TypeError',"bad operand type for abs(): '"+a[0].t+"'");return a[0].t==='float'?PV.float(Math.abs(a[0].v)):PV.int(Math.abs(numV(a[0])))},
+  len:a=>{const x=a[0];if(x.t==='str'||x.t==='list')return PV.int(x.t==='str'?[...x.v].length:x.v.length);if(x.t==='range')return PV.int(rangeLen(x));throw PyE('TypeError',"object of type '"+x.t+"' has no len()")},
+  max:a=>{const xs=a.length===1?iter(a[0]):a;if(!xs.length)throw PyE('ValueError','max() arg is an empty sequence');return xs.reduce((m,x)=>cmp('>',x,m)?x:m)},
+  min:a=>{const xs=a.length===1?iter(a[0]):a;if(!xs.length)throw PyE('ValueError','min() arg is an empty sequence');return xs.reduce((m,x)=>cmp('<',x,m)?x:m)},
+  sum:a=>iter(a[0]).reduce((s,x)=>binop('+',s,x),PV.int(0)),
+  range:a=>{const n=a.map(x=>{if(x.t!=='int'&&x.t!=='bool')throw PyE('TypeError',"'"+x.t+"' object cannot be interpreted as an integer");return numV(x)});
+   if(n.length===1)return{t:'range',a:0,b:n[0],s:1};if(n[2]===0)throw PyE('ValueError','range() arg 3 must not be zero');return{t:'range',a:n[0],b:n[1],s:n[2]||1}},
+  list:a=>PV.list(a.length?iter(a[0]):[]),
+  ord:a=>{if(!a[0]||a[0].t!=='str'||[...a[0].v].length!==1)throw PyE('TypeError','ord() expected a character');return PV.int(a[0].v.codePointAt(0))},
+  chr:a=>{if(!a[0]||a[0].t!=='int')throw PyE('TypeError','chr() requires an int');return PV.str(String.fromCodePoint(a[0].v))},
+  open:(a,kw)=>{if(!a.length)throw PyE('TypeError',"open() missing required argument 'file'");const n=pyStr(a[0]),md=a[1]?pyStr(a[1]):kw.mode?pyStr(kw.mode):'r';
+   if(!['r','w','a'].includes(md))throw PyE('ValueError',"invalid mode: '"+md+"'");
+   if(md==='r'&&!(n in FS))throw PyE('FileNotFoundError',"[Errno 2] No such file or directory: '"+n+"'");
+   if(md==='w')FS[n]='';if(md==='a'&&!(n in FS))FS[n]='';return{t:'file',name:n,mode:md,pos:0,closed:false}},
+ };
+ const NEED={};
+ const SM={upper:s=>PV.str(s.toUpperCase()),lower:s=>PV.str(s.toLowerCase()),strip:s=>PV.str(s.trim()),title:s=>PV.str(s.toLowerCase().replace(/(^|[^\wÀ-ÿ])([\wÀ-ÿ])/g,(m,a,b)=>a+b.toUpperCase())),
+  capitalize:s=>PV.str(s.charAt(0).toUpperCase()+s.slice(1).toLowerCase()),isdigit:s=>PV.bool(/^\d+$/.test(s)),isalpha:s=>PV.bool(/^[A-Za-zÀ-ÿ]+$/.test(s)),
+  replace:(s,a)=>PV.str(s.split(pyStr(a[0])).join(pyStr(a[1]))),count:(s,a)=>PV.int(s.split(pyStr(a[0])).length-1),startswith:(s,a)=>PV.bool(s.startsWith(pyStr(a[0]))),endswith:(s,a)=>PV.bool(s.endsWith(pyStr(a[0]))),
+  join:(s,a)=>PV.str(iter(a[0]).map(x=>{if(x.t!=='str')throw PyE('TypeError','sequence item 0: expected str instance, '+x.t+' found');return x.v}).join(s)),
+  split:(s,a)=>PV.list((a[0]&&a[0].t!=='NoneType'?s.split(pyStr(a[0])):s.trim().split(/\s+/).filter(Boolean)).map(PV.str)),
+  find:(s,a)=>PV.int(s.indexOf(pyStr(a[0]),a[1]?numV(a[1]):0)),
+  index:(s,a)=>{const i=s.indexOf(pyStr(a[0]));if(i<0)throw PyE('ValueError','substring not found');return PV.int(i)},
+  lstrip:(s,a)=>PV.str(a[0]?s.replace(new RegExp('^['+pyStr(a[0]).replace(/[\]\\^-]/g,'\\$&')+']+'),''):s.replace(/^\s+/,'')),
+  rstrip:(s,a)=>PV.str(a[0]?s.replace(new RegExp('['+pyStr(a[0]).replace(/[\]\\^-]/g,'\\$&')+']+$'),''):s.replace(/\s+$/,'')),
+  isupper:s=>PV.bool(/[A-ZÀ-Þ]/.test(s)&&s===s.toUpperCase()),islower:s=>PV.bool(/[a-zß-ÿ]/.test(s)&&s===s.toLowerCase()),
+  isnumeric:s=>PV.bool(/^\d+$/.test(s)),isalnum:s=>PV.bool(/^[A-Za-zÀ-ÿ0-9]+$/.test(s)),swapcase:s=>PV.str([...s].map(c=>c===c.toUpperCase()?c.toLowerCase():c.toUpperCase()).join('')),
+  zfill:(s,a)=>PV.str(s.padStart(numV(a[0]),'0')),center:(s,a)=>{const w=numV(a[0]),f=a[1]?pyStr(a[1]):' ',n=Math.max(0,w-s.length);return PV.str(f.repeat(n>>1)+s+f.repeat(n-(n>>1)))},
+  ljust:(s,a)=>PV.str(s.padEnd(numV(a[0]),a[1]?pyStr(a[1]):' ')),rjust:(s,a)=>PV.str(s.padStart(numV(a[0]),a[1]?pyStr(a[1]):' '))};
+ SM.strip=(s,a)=>PV.str(a&&a[0]?SM.rstrip(SM.lstrip(s,a).v,a).v:s.trim());
+ const fchk=(f,m)=>{if(f.closed)throw PyE('ValueError','I/O operation on closed file.');if(m==='r'&&f.mode!=='r')throw PyE('UnsupportedOperation','not readable');if(m==='w'&&f.mode==='r')throw PyE('UnsupportedOperation','not writable')};
+ const flines=f=>{const t=FS[f.name].slice(f.pos);f.pos=FS[f.name].length;return t.match(/[^\n]*\n|[^\n]+$/g)||[]};
+ const FM={read:f=>{fchk(f,'r');const t=FS[f.name].slice(f.pos);f.pos=FS[f.name].length;return PV.str(t)},
+  readline:f=>{fchk(f,'r');const t=FS[f.name],i=t.indexOf('\n',f.pos),e=i<0?t.length:i+1;const r=t.slice(f.pos,e);f.pos=e;return PV.str(r)},
+  readlines:f=>{fchk(f,'r');return PV.list(flines(f).map(PV.str))},
+  write:(f,a)=>{fchk(f,'w');if(!a[0]||a[0].t!=='str')throw PyE('TypeError','write() argument must be str, not '+(a[0]?a[0].t:'nothing'));FS[f.name]+=a[0].v;return PV.int(a[0].v.length)},
+  close:f=>{f.closed=true;return PV.none}};
+ const srt=(xs,rev)=>{const r=xs.slice().sort((a,b)=>cmp('<',a,b)?-1:cmp('<',b,a)?1:0);if(rev)r.reverse();return r};
+ const LM={append:(v,a)=>{v.push(a[0]);return PV.none},
+  pop:(v,a)=>{if(!v.length)throw PyE('IndexError','pop from empty list');let i=a.length?numV(a[0]):v.length-1;if(i<0)i+=v.length;if(i<0||i>=v.length)throw PyE('IndexError','pop index out of range');return v.splice(i,1)[0]},
+  insert:(v,a)=>{let i=numV(a[0]);if(i<0)i=Math.max(0,i+v.length);v.splice(Math.min(i,v.length),0,a[1]);return PV.none},
+  remove:(v,a)=>{const i=v.findIndex(x=>eq(x,a[0]));if(i<0)throw PyE('ValueError','list.remove(x): x not in list');v.splice(i,1);return PV.none},
+  index:(v,a)=>{const i=v.findIndex(x=>eq(x,a[0]));if(i<0)throw PyE('ValueError',pyRepr(a[0],true)+' is not in list');return PV.int(i)},
+  count:(v,a)=>PV.int(v.filter(x=>eq(x,a[0])).length),
+  sort:(v,a,kw)=>{const r=srt(v,kw&&kw.reverse&&truthy(kw.reverse));v.splice(0,v.length,...r);return PV.none},
+  reverse:v=>{v.reverse();return PV.none}};
+ B.sorted=(a,kw)=>PV.list(srt(iter(a[0]),kw&&kw.reverse&&truthy(kw.reverse)));
+ const RET={};
+ function callU(f,a){if(a.length!==f.ps.length)throw PyE('TypeError',f.name+'() takes '+f.ps.length+' positional argument'+(f.ps.length===1?'':'s')+' but '+a.length+(a.length===1?' was':' were')+' given');
+  if(++depth>150)throw PyE('RecursionError','maximum recursion depth exceeded');
+  const saved=vars,sLn=curLn;vars={};f.ps.forEach((n,i)=>vars[n]=a[i]);let r=PV.none;
+  try{exec(f.b)}catch(x){if(x===RET)r=RET.v;else{vars=saved;depth--;throw x}}
+  vars=saved;depth--;curLn=sLn;return r}
+ function ev(e){switch(e.k){
+  case 'lit':return e.v;
+  case 'name':if(e.n in vars)return vars[e.n];if(vars!==G&&e.n in G)return G[e.n];if(B[e.n])return{t:'fn',name:e.n};throw PyE('NameError',"name '"+e.n+"' is not defined");
+  case 'fstr':return PV.str(e.parts.map(p=>typeof p==='string'?p:fmtSpec(ev(p.e),p.spec)).join(''));
+  case 'list':return PV.list(e.xs.map(ev));
+  case 'un':{const a=ev(e.a);if(!isNum(a))throw PyE('TypeError',"bad operand type for unary "+e.op+": '"+a.t+"'");return e.op==='-'?(a.t==='float'?PV.float(-a.v):PV.int(-numV(a))):a}
+  case 'bin':return binop(e.op,ev(e.a),ev(e.b));
+  case 'not':return PV.bool(!truthy(ev(e.a)));
+  case 'and':{const a=ev(e.a);return truthy(a)?ev(e.b):a}
+  case 'or':{const a=ev(e.a);return truthy(a)?a:ev(e.b)}
+  case 'cmp':{let a=ev(e.xs[0]);for(let i=0;i<e.ops.length;i++){const b=ev(e.xs[i+1]);if(!cmp(e.ops[i],a,b))return PV.bool(false);a=b}return PV.bool(true)}
+  case 'idx':{const o=ev(e.o);if(o.t!=='str'&&o.t!=='list')throw PyE('TypeError',"'"+o.t+"' object is not subscriptable");const arr=o.t==='str'?[...o.v]:o.v;
+   if(e.sl){const n=arr.length;const st=e.st?numV(ev(e.st)):1;if(st===0)throw PyE('ValueError','slice step cannot be zero');if(st!==1){let i=e.i?numV(ev(e.i)):(st>0?0:n-1),j=e.j?numV(ev(e.j)):(st>0?n:-n-1);if(e.i&&i<0)i+=n;if(e.j&&j<0)j+=n;const r=[];for(let k=i;st>0?k<Math.min(j,n):k>Math.max(j,-1);k+=st)if(k>=0&&k<n)r.push(arr[k]);return o.t==='str'?PV.str(r.join('')):PV.list(r)}let i=e.i?numV(ev(e.i)):0,j=e.j?numV(ev(e.j)):n;if(i<0)i+=n;if(j<0)j+=n;const r=arr.slice(Math.max(0,i),Math.max(0,j));return o.t==='str'?PV.str(r.join('')):PV.list(r)}
+   const iv=ev(e.i);if(iv.t!=='int')throw PyE('TypeError',(o.t==='str'?'string':'list')+' indices must be integers, not '+iv.t);let i=iv.v;if(i<0)i+=arr.length;
+   if(i<0||i>=arr.length)throw PyE('IndexError',(o.t==='str'?'string':'list')+' index out of range');return o.t==='str'?PV.str(arr[i]):arr[i]}
+  case 'attr':{const o=ev(e.o);if(o.t==='str'&&SM[e.n])return{t:'meth',f:a=>SM[e.n](o.v,a)};if(o.t==='list'&&LM[e.n])return{t:'meth',f:a=>LM[e.n](o.v,a)};if(o.t==='file'&&FM[e.n])return{t:'meth',f:a=>FM[e.n](o,a)};
+   throw PyE('AttributeError',"'"+o.t+"' object has no attribute '"+e.n+"'")}
+  case 'call':{const f=ev(e.f);const a=e.args.map(ev),kw={};for(const k in e.kw)kw[k]=ev(e.kw[k]);
+   if(f.t==='meth')return f.f(a,kw);if(f.t==='ufn')return callU(f,a);if(f.t==='fn')return B[f.name](a,kw);if(f.t==='type')return B[f.v]?B[f.v](a,kw):PV.none;
+   throw PyE('TypeError',"'"+f.t+"' object is not callable")}
+ }}
+ function exec(b){for(const s of b)run1(s)}
+ function run1(s){
+  switch(s.k){
+   case 'expr':tick(s.ln);ev(s.e);break;
+   case 'set':{tick(s.ln);let v=ev(s.e);if(s.op!=='='){if(!(s.n in vars))throw PyE('NameError',"name '"+s.n+"' is not defined");v=binop(s.op.slice(0,-1),vars[s.n],v)}vars[s.n]=v;break}
+   case 'setidx':{tick(s.ln);const o=ev(s.o),i=ev(s.i);let v=ev(s.e);if(o.t!=='list')throw PyE('TypeError',"'"+o.t+"' object does not support item assignment");if(i.t!=='int')throw PyE('TypeError','list indices must be integers, not '+i.t);let k=i.v;if(k<0)k+=o.v.length;if(k<0||k>=o.v.length)throw PyE('IndexError','list assignment index out of range');if(s.op!=='=')v=binop(s.op.slice(0,-1),o.v[k],v);o.v[k]=v;break}
+   case 'def':tick(s.ln);vars[s.n]={t:'ufn',name:s.n,ps:s.ps,b:s.b};break;
+   case 'ret':{tick(s.ln);if(vars===G)throw PyE('SyntaxError',"'return' outside function");RET.v=s.e?ev(s.e):PV.none;throw RET}
+   case 'pass':tick(s.ln);break;
+   case 'assert':{tick(s.ln);if(!truthy(ev(s.c)))throw PyE('AssertionError',s.m?pyStr(ev(s.m)):'');break}
+   case 'mset':{tick(s.ln);const v=ev(s.e);const xs=iter(v);if(xs.length!==s.ns.length)throw PyE('ValueError',xs.length>s.ns.length?'too many values to unpack (expected '+s.ns.length+')':'not enough values to unpack (expected '+s.ns.length+', got '+xs.length+')');s.ns.forEach((n,i)=>vars[n]=xs[i]);break}
+   case 'with':{tick(s.ln);const f=ev(s.e);vars[s.v]=f;try{exec(s.b)}finally{if(f.t==='file')f.closed=true}break}
+   case 'break':tick(s.ln);throw BRK;
+   case 'continue':tick(s.ln);throw CNT;
+   case 'if':{for(const arm of s.arms){tick(arm.ln);let c;try{c=ev(arm.c)}catch(x){x.ln=arm.ln;throw x}if(truthy(c)){exec(arm.b);return}}if(s.els){tick(s.els.ln);exec(s.els.b)}break}
+   case 'while':for(;;){tick(s.ln);let c;try{c=ev(s.c)}catch(x){x.ln=s.ln;throw x}if(!truthy(c))break;try{exec(s.b)}catch(x){if(x===BRK)break;if(x===CNT)continue;throw x}}break;
+   case 'for':{curLn=s.ln;let xs;try{xs=iter(ev(s.it))}catch(x){x.ln=s.ln;throw x}let brk=false;for(const x of xs){vars[s.v]=x;tick(s.ln);try{exec(s.b)}catch(y){if(y===BRK){brk=true;break}if(y===CNT)continue;throw y}}if(!brk)tick(s.ln);break}
+  }}
+ try{
+  const prog=parseProg(src);
+  for(const st of prog){try{run1(st)}catch(x){if(x&&x.py&&x.ln===undefined)x.ln=curLn;throw x}}
+ }catch(x){
+  if(x===NEED){return{out:outArr,need,vars:snap(),used:inUsed}}
+  if(x===BRK||x===CNT)return{out:outArr,err:'SyntaxError: \'break\' outside loop',etype:'SyntaxError',vars:snap()};
+  if(x&&x.py)return{out:outArr,err:x.py+(x.message?': '+x.message:''),etype:x.py,errLine:x.ln,vars:snap()};
+  return{out:outArr,err:'Erro: '+x.message,etype:'Error',vars:snap()}}
+ if(outArr.length>1&&outArr[outArr.length-1]==='')outArr.pop();
+ return{out:outArr,vars:snap(),used:inUsed}}
+
+/* mostra variáveis do jeito do tracer: textos com aspas */
+const pyShowVars=v=>{const r={};for(const k in v)r[k]=v[k].t==='str'?'"'+v[k].v.replace(/\n/g,'\\n')+'"':v[k].t==='file'?'arquivo '+v[k].name:pyRepr(v[k],true);return r};
+/* arquivos de mentirinha, guardados na memória da página (como o disco do Colab) */
+const PYFS={};
+
+/* gera os passos do tracer rodando o código de verdade.
+   notes: lista de narrações (texto ou [texto,pose]) na ordem dos passos; o que faltar fica vazio. */
+function autoTrace(code,inputs,notes,files){const T=[];let prevOut=[];const fs0=files||{};
+ const r=pyRun(code.join('\n'),{inputs,fs:Object.assign({},fs0),onLine(l,v){T.push({l:l-1,v:pyShowVars(v),o:null})}});
+ /* a saída de cada passo é a saída antes do próximo passo */
+ const outs=[],fss=[],fs2=Object.assign({},fs0);pyRun(code.join('\n'),{inputs,fs:fs2,onLine(l,v,out){outs.push(out.slice());fss.push(Object.assign({},fs2))}});
+ T.forEach((t,i)=>{const o=i+1<outs.length?outs[i+1]:r.out;t.o=o.filter((x,j)=>x!==''||j<o.length-1);t.f=i+1<fss.length?fss[i+1]:Object.assign({},fs2);
+   const vNext=i+1<T.length?T[i+1].v:pyShowVars(r.vars);t.v=vNext;
+   const n=notes&&notes[i];t.n=Array.isArray(n)?n[0]:(n||'');t.p=Array.isArray(n)?n[1]:(i===T.length-1?'happy':'neutral')});
+ if(r.err&&T.length){const t=T[T.length-1];t.o=t.o.concat(['❌ '+r.err]);t.p='confused'}
+ return T}
+
+/* encolhe a fonte do código quando alguma linha é comprida demais para o quadro */
+setTimeout(()=>$$('.tr-body .code[data-code]').forEach(c=>{const n=Math.max(...$$('.ln',c).map(l=>l.textContent.length-String($('.no',l)?.textContent||'').length));
+ const fs=Math.min(31,Math.floor(678/(n*0.6)));if(fs<31)c.style.fontSize=Math.max(20,fs)+'px';const nl=$$('.ln',c).length;if(nl>=8){c._lh=nl>=9?46:52;c.style.lineHeight=c._lh+'px'}}),0);
+
+/* ===== ajudantes genéricos =====
+   .ans[data-r=n]: resposta que aparece no passo n (antes mostra "?").
+   .algo[data-poses="0:think,2:happy"]: pose do Algo em cada passo do slide. */
+slides.forEach(s=>{const ans=$$('.ans[data-r]',s),al=$$('.algo[data-poses]',s);if(!ans.length&&!al.length)return;
+ ans.forEach(a=>a.dataset.t=a.innerHTML);
+ const mx=Math.max(0,...ans.map(a=>+a.dataset.r),...$$('[data-at]',s).map(e=>+e.dataset.at));
+ const h=H[s.id]||(H[s.id]={});const or=h.render;if(!h.steps&&ans.length)h.steps=()=>mx;
+ h.render=n=>{ans.forEach(a=>{const on=n>=+a.dataset.r;a.classList.toggle('on',on);a.innerHTML=on?a.dataset.t:'?'});
+  al.forEach(a=>{let p='neutral';a.dataset.poses.split(',').forEach(x=>{const [k,v]=x.split(':');if(n>=+k)p=v});if(a.dataset.pose!==p)setPose(a,p)});or&&or(n)}});
+
+/* ===== semana 30, aula 4 ===== */
+const DS=['nomes = ["Ana", "Beto"]','notas = [8, 5]','with open("boletim.csv", "w") as arq:','    arq.write("nome,nota\\n")','    for i in range(2):','        arq.write(f"{nomes[i]},{notas[i]}\\n")','print("CSV pronto!")'];
+tracer({id:'desafio',code:()=>DS,trace:()=>autoTrace(DS,[],[
+ 'Os nomes numa lista.',
+ 'As notas em outra, na mesma ordem.',
+ ['Abre com "w": a planilha nasce vazia.','think'],
+ ['Primeiro o cabeçalho, com o nome das colunas.','happy'],
+ ['O for anda pelas posições 0 e 1.','think'],
+ ['Posição 0: "Ana,8". A f-string junta nome, vírgula e nota.','happy'],
+ ['Posição 1.','think'],
+ '"Beto,5" entra embaixo.',
+ ['Acabou o range. O with fecha o arquivo.','think'],
+ ['Pronto! Esse boletim.csv abre direto no Google Planilhas.','happy']],{})});
+
+/* ===== cronômetro da Tarefa (ids tb, tb-go, tb-m, tb-p, tb-r, tb-algo) ===== */
+{const MIN=+($('#tb').dataset.min||40);let tbS=MIN*60,tbI=null;
+const tbD=()=>{$('#tb').textContent=String(Math.floor(tbS/60)).padStart(2,'0')+':'+String(tbS%60).padStart(2,'0');$('#tb').classList.toggle('low',tbS<=300)};
+const tbStop=()=>{clearInterval(tbI);tbI=null;$('#tb-go').textContent='Continuar'};
+$('#tb-go').onclick=()=>{if(tbI)return tbStop();$('#tb-go').textContent='Pausar';setPose($('#tb-algo'),'think');tbI=setInterval(()=>{if(tbS<=0){tbStop();setPose($('#tb-algo'),'happy');return}tbS--;tbD()},1000)};
+$('#tb-m').onclick=()=>{tbS=Math.max(0,tbS-300);tbD()};$('#tb-p').onclick=()=>{tbS+=300;tbD()};
+$('#tb-r').onclick=()=>{tbStop();tbS=MIN*60;tbD();$('#tb-go').textContent='Começar';setPose($('#tb-algo'),'neutral')};tbD();}
+
+/* início */
+const m=location.hash.match(/^#slide-(\d+)$/);
+const start=m?Math.min(slides.length,+m[1])-1:0;cur=start;H[slides[cur].id]?.enter?.();render();
+addEventListener('hashchange',()=>{const h=location.hash.match(/^#slide-(\d+)$/);if(h&&+h[1]-1!==cur)go(+h[1]-1)});
+}
+</script>
+</body>
+</html>

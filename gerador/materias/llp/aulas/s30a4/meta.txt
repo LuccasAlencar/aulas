@@ -1,0 +1,2 @@
+Semana 30, aula 4: revisão e Tarefa
+Revisão rápida de escrever arquivos e ler CSV, um passo a passo montando uma planilha do zero e o cronômetro para a Tarefa da semana, com o pinguim Algo. Navega com setas como um deck de slides.

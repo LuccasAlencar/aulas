@@ -1,0 +1,138 @@
+<!-- 1 CAPA -->
+<section class="slide cover" id="capa">
+  <div class="berg" style="left:900px;bottom:0;width:420px;height:300px"></div>
+  <div class="berg" style="left:1250px;bottom:0;width:300px;height:420px;background:#c6e3ee"></div>
+  <div class="kicker">Semana 30 · Aula 1</div>
+  <h1 style="max-width:1000px">Planilhas que viram texto</h1>
+  <p class="big">Semana passada seus programas aprenderam a ler. Hoje eles aprendem a escrever: relatórios que ficam salvos e planilhas no formato CSV, a língua que praticamente todo sistema do mundo entende.</p>
+  <div class="floe"></div>
+  <div class="algo" data-pose="wave"></div>
+</section>
+
+<!-- 2 HISTÓRIA -->
+<section class="slide" id="historia">
+  <div class="kicker">Por dentro: como os sistemas trocam tabelas</div>
+  <h2>Da primeira planilha ao CSV</h2>
+  <div class="tl-card" style="height:auto;grid-template-columns:560px 1fr">
+    <div class="tl-art" style="height:520px"><svg viewBox="0 0 560 520" aria-label="Um computador antigo mostrando uma planilha, e uma seta que transforma a tabela em linhas de texto separadas por vírgulas">
+      <rect width="560" height="520" fill="#e6f3f8"/>
+      <rect x="40" y="40" width="250" height="190" rx="14" fill="#d8cfb8" stroke="#0d2a44" stroke-width="4"/>
+      <rect x="60" y="58" width="210" height="140" rx="6" fill="#0b3d1f"/>
+      <g font-family="JetBrains Mono" font-size="15" fill="#7dff9a"><text x="70" y="82">  A     B</text><text x="70" y="106">1 Ana   8.5</text><text x="70" y="130">2 Beto  5.0</text><text x="70" y="154">3 Cris  7.0</text><text x="70" y="182">B4: =MÉDIA</text></g>
+      <rect x="20" y="238" width="290" height="40" rx="8" fill="#c4b99c" stroke="#0d2a44" stroke-width="4"/>
+      <text x="165" y="310" text-anchor="middle" font-family="Fredoka" font-size="22" font-weight="700" fill="#0d2a44">1979: VisiCalc</text>
+      <path d="M320 140h70" stroke="#ff8a2a" stroke-width="8" stroke-linecap="round"/><path d="M380 120l26 20-26 20" fill="none" stroke="#ff8a2a" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="415" y="60" width="125" height="160" rx="10" fill="#fffaf0" stroke="#ff8a2a" stroke-width="4" stroke-dasharray="8 6"/>
+      <g font-family="JetBrains Mono" font-size="16" fill="#0d2a44"><text x="425" y="95">nome,nota</text><text x="425" y="125">Ana,8.5</text><text x="425" y="155">Beto,5.0</text><text x="425" y="185">Cris,7.0</text></g>
+      <text x="478" y="250" text-anchor="middle" font-family="Fredoka" font-size="22" font-weight="700" fill="#0d2a44">turma.csv</text>
+      <rect x="40" y="350" width="480" height="140" rx="18" fill="#0d2a44"/>
+      <text x="280" y="395" text-anchor="middle" font-family="Nunito" font-size="22" font-weight="800" fill="#fff">CSV = Comma-Separated Values</text>
+      <text x="280" y="430" text-anchor="middle" font-family="Nunito" font-size="20" fill="#cfe8f1">valores separados por vírgula</text>
+      <text x="280" y="465" text-anchor="middle" font-family="Nunito" font-size="20" fill="#ffb877">abre no Excel, no Sheets e no Python</text>
+    </svg></div>
+    <div class="tl-txt">
+      <div class="yr">1979</div><h3>O programa que vendia computadores</h3>
+      <p>Em 1979, dois estudantes, Dan Bricklin e Bob Frankston, criaram o <b>VisiCalc</b>, a primeira planilha eletrônica, para o computador Apple II. Era tão útil que tinha gente comprando o computador só para usar a planilha! Depois vieram o Lotus, o Excel e o Google Planilhas.</p>
+      <p style="margin-top:12px" data-at="1">Só que cada programa salvava do seu jeito. Como passar uma tabela de um sistema para outro? A solução mais simples venceu: <b>texto puro</b>, uma linha por linha da tabela e uma <b>vírgula</b> entre as colunas. Isso é o CSV. Já se usava nos anos 70 e só ganhou uma descrição oficial em 2005.</p>
+      <p class="why" data-at="2">Hoje o banco exporta seu extrato em CSV, a escola exporta a lista de chamada em CSV e o Google Planilhas tem "Fazer download, CSV". Curiosidade: no Brasil o Excel costuma usar <b>ponto e vírgula</b>, porque a nossa vírgula já é a dos números decimais!</p>
+    </div>
+  </div>
+</section>
+
+<!-- 3 PLANILHA X TEXTO -->
+<section class="slide alt" id="planilha">
+  <div class="kicker">Vamos ver na prática</div>
+  <h2>A mesma tabela, de dois jeitos</h2>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:36px;max-width:1360px;align-items:start">
+    <div class="kcard"><h3>📊 No Google Planilhas</h3><table id="pl-tab" style="border-collapse:collapse;margin-top:12px;font:600 28px Nunito"></table></div>
+    <div class="kcard"><h3>📄 turma.csv (texto puro)</h3><div id="pl-txt" style="margin-top:12px;background:#fffaf0;border:3px dashed #ff8a2a;border-radius:16px;padding:16px 22px;font:500 32px/52px JetBrains Mono;white-space:pre"></div></div>
+  </div>
+  <p class="big" id="pl-msg" style="margin-top:22px;font-size:28px;max-width:1300px">Clica em qualquer célula da planilha e vê onde ela mora no texto.</p>
+  <div class="algo" id="pl-algo" data-pose="think" style="position:absolute;right:40px;bottom:20px;width:120px"></div>
+</section>
+
+<!-- 4 ESCREVER: W X A -->
+<section class="slide" id="escrever">
+  <div class="kicker">Escrevendo num arquivo</div>
+  <h2>"w" apaga e escreve. "a" acrescenta no fim.</h2>
+  <div style="display:grid;grid-template-columns:760px 1fr;gap:36px;max-width:1420px;align-items:start">
+    <div>
+      <div class="code" id="es-code" style="padding:18px 26px;font-size:28px;line-height:44px;white-space:pre"></div>
+      <div style="display:flex;gap:12px;margin-top:18px;flex-wrap:wrap"><button class="btn main" data-es="w">▶ Rodar com "w"</button><button class="btn main" data-es="a">▶ Rodar com "a"</button><button class="btn" data-es="nl">Tirar o \n</button><button class="btn" data-es="del">🗑 Apagar arquivo</button></div>
+      <p class="big" id="es-msg" style="margin-top:16px;font-size:26px">Roda várias vezes com cada modo e compara.</p>
+    </div>
+    <div><div style="font:700 24px Nunito;margin-bottom:8px">📄 diario.txt</div><div id="es-file" style="background:#fffaf0;border:3px dashed #ff8a2a;border-radius:16px;padding:16px 20px;font:500 26px/40px JetBrains Mono;white-space:pre;min-height:260px"></div></div>
+  </div>
+  <div class="algo" id="es-algo" data-pose="neutral" style="position:absolute;right:40px;bottom:20px;width:110px"></div>
+</section>
+
+<!-- 5 TRACER RELATÓRIO -->
+<section class="slide alt" id="trel">
+  <div class="kicker">Gerando um relatório</div>
+  <h2>O boletim que fica salvo</h2>
+  <div class="tr-body">
+    <div class="code" data-code></div>
+    <div class="side compact">
+      <div class="panel fpan" style="flex:none"><pre data-fs></pre></div>
+      <div class="panel"><h3>Memória</h3><div class="vars" data-vars></div></div>
+      <div class="panel" style="flex:1"><h3>Tela</h3><div class="term" data-term></div></div>
+    </div>
+  </div>
+  <div class="foot"><div class="narr" data-narr></div><div class="btns">
+    <button class="btn" data-act="back" aria-label="Passo anterior">‹</button>
+    <button class="btn main" data-act="next">Próximo passo</button>
+    <button class="btn" data-act="reset" aria-label="Recomeçar">↺</button></div></div>
+</section>
+
+<!-- 6 DESMONTANDO UMA LINHA -->
+<section class="slide" id="desmonta">
+  <div class="kicker">Lendo CSV: desmontando uma linha</div>
+  <h2>strip, split e duas variáveis de uma vez</h2>
+  <div style="display:flex;gap:14px;align-items:center;margin-bottom:18px"><span style="font:700 26px Nunito">Linha do arquivo:</span><input id="dm-in" value="Ana,8.5" aria-label="Linha do CSV" style="font:600 28px JetBrains Mono;padding:10px 16px;border:3px solid #0d2a44;border-radius:14px;width:420px"><button class="btn main" id="dm-go">Desmontar</button></div>
+  <div class="steps" id="dm-steps" style="max-width:1300px">
+    <div class="stp"><div class="n">1</div><div><h3>O que vem do arquivo</h3><p class="mono" id="dm-1"></p></div></div>
+    <div class="stp"><div class="n">2</div><div><h3>.strip() tira o \n do final</h3><p class="mono" id="dm-2"></p></div></div>
+    <div class="stp"><div class="n">3</div><div><h3>.split(",") corta em cada vírgula</h3><p class="mono" id="dm-3"></p></div></div>
+    <div class="stp"><div class="n">4</div><div><h3>nome, nota = ... guarda cada pedaço numa variável</h3><p class="mono" id="dm-4"></p></div></div>
+  </div>
+  <div class="algo" id="dm-algo" data-pose="think" style="position:absolute;right:40px;bottom:20px;width:120px"></div>
+</section>
+
+<!-- 7 TRACER LER CSV -->
+<section class="slide alt" id="tcsv">
+  <div class="kicker">Lendo a planilha da turma</div>
+  <h2>Quem passou de ano?</h2>
+  <div class="tr-body">
+    <div class="code" data-code></div>
+    <div class="side compact">
+      <div class="panel fpan" style="flex:none"><pre data-fs></pre></div>
+      <div class="panel"><h3>Memória</h3><div class="vars" data-vars></div></div>
+      <div class="panel" style="flex:1"><h3>Tela</h3><div class="term" data-term></div></div>
+    </div>
+  </div>
+  <div class="foot"><div class="narr" data-narr></div><div class="btns">
+    <button class="btn" data-act="back" aria-label="Passo anterior">‹</button>
+    <button class="btn main" data-act="next">Próximo passo</button>
+    <button class="btn" data-act="reset" aria-label="Recomeçar">↺</button></div></div>
+</section>
+
+<!-- 8 CUIDADOS -->
+<section class="slide hot" id="cuidados">
+  <div class="kicker">Três pegadinhas que todo mundo cai</div>
+  <h2>Antes de escrever, lembra disso</h2>
+  <div class="steps" style="max-width:1250px">
+    <div class="stp" data-at="1"><div class="n">1</div><div><h3>write não pula linha sozinho</h3><p>Diferente do print, o write escreve exatamente o que você mandar. Esqueceu o <span class="mono">\n</span>? Fica tudo grudado numa linha só.</p></div></div>
+    <div class="stp" data-at="2"><div class="n">2</div><div><h3>write só aceita texto</h3><p><span class="mono">arq.write(8)</span> dá TypeError. Usa f-string: <span class="mono">arq.write(f"{nota}\n")</span>.</p></div></div>
+    <div class="stp" data-at="3"><div class="n">3</div><div><h3>"w" num arquivo importante = adeus</h3><p>Abriu a planilha da turma com "w" sem querer? Apagou tudo. Na dúvida, salva com outro nome.</p></div></div>
+  </div>
+  <div class="algo" data-pose="think" data-poses="0:think,1:oops,3:happy" style="position:absolute;right:60px;bottom:30px;width:150px"></div>
+</section>
+
+<!-- 9 FIM -->
+<section class="slide cover" id="fim">
+  <div class="kicker">Pra fechar</div>
+  <h2 style="font-size:58px;max-width:1000px">Ler, escrever e trocar tabelas: seus programas agora conversam com outros sistemas.</h2>
+  <p class="big" style="margin-top:30px;max-width:900px">Na próxima aula tem quiz de "como fica o arquivo depois deste código?" e a gente vai gerar relatórios e mexer na planilha da turma.</p>
+  <div class="floe"></div>
+  <div class="algo" data-pose="wave"></div>
+</section>

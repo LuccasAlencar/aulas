@@ -1,0 +1,121 @@
+<!-- CAPA -->
+<section class="slide cover" id="capa">
+  <div class="berg" style="left:900px;bottom:0;width:420px;height:300px"></div>
+  <div class="berg" style="left:1250px;bottom:0;width:300px;height:420px;background:#c6e3ee"></div>
+  <div class="kicker">Semana 30 · Aulas 2 e 3</div>
+  <h1 style="max-width:1000px">Como fica o arquivo?</h1>
+  <p class="big">Tem "w", tem "a", tem \n esquecido: o quiz de hoje é adivinhar o que sobrou no arquivo. Depois a gente gera relatórios de verdade a partir da planilha da turma.</p>
+  <div class="floe"></div>
+  <div class="algo" data-pose="wave"></div>
+</section>
+
+<!-- REGRAS -->
+<section class="slide hot" id="regras">
+  <div class="kicker">Como funciona o quiz</div>
+  <h2>Desenha o arquivo no caderno!</h2>
+  <div class="steps">
+    <div class="stp" data-at="1"><div class="n">1</div><div><h3>Começa pelo arquivo antes</h3><p>Anota o que já tinha no arquivo antes do código rodar. Às vezes ele nem existe!</p></div></div>
+    <div class="stp" data-at="2"><div class="n">2</div><div><h3>Olha o modo primeiro</h3><p>"w" zera tudo, "a" vai para o final. Isso já elimina metade das alternativas.</p></div></div>
+    <div class="stp" data-at="3"><div class="n">3</div><div><h3>Caça o \n</h3><p>Cada write sem \n gruda o próximo texto na mesma linha.</p></div></div>
+  </div>
+  <div class="algo" data-pose="think" data-poses="0:think,3:happy" style="position:absolute;right:110px;bottom:70px;width:210px"></div>
+</section>
+
+<!-- QUIZ -->
+<section class="slide" id="quiz30"></section>
+
+<!-- PRÁTICA -->
+<section class="slide alt" id="pratica">
+  <div class="kicker">Agora é hora da prática</div>
+  <h2 style="max-width:1150px">O que a gente vai escrever hoje</h2>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:1300px">
+    <div class="kcard" data-at="1"><h3>Placar que cresce</h3><p>Cada partida nova entra no final do arquivo com "a". Ninguém perde o recorde antigo.</p></div>
+    <div class="kcard" data-at="2"><h3>Cadastro em CSV</h3><p>O usuário digita nome e nota, e o programa grava uma linha nova na planilha.</p></div>
+    <div class="kcard" data-at="3"><h3>Relatório da turma</h3><p>Lê o CSV, calcula a média e escreve um relatorio.txt bonitinho.</p></div>
+    <div class="kcard" data-at="4"><h3>Separar aprovados</h3><p>Lê uma planilha e escreve outra só com quem passou.</p></div>
+  </div>
+  <div class="algo" data-pose="think" data-poses="0:think,3:happy" style="position:absolute;right:60px;bottom:30px;width:150px"></div>
+</section>
+
+<section class="slide" id="tplacar">
+  <div class="kicker">Exemplo resolvido 1</div>
+  <h2>Mais uma partida no placar</h2>
+  <div class="tr-body">
+    <div class="code" data-code></div>
+    <div class="side compact">
+      <div class="panel fpan" style="flex:none"><pre data-fs></pre></div>
+      <div class="panel"><h3>Memória</h3><div class="vars" data-vars></div></div>
+      <div class="panel" style="flex:1"><h3>Tela</h3><div class="term" data-term></div></div>
+    </div>
+  </div>
+  <div class="foot"><div class="narr" data-narr></div><div class="btns">
+    <button class="btn" data-act="back" aria-label="Passo anterior">‹</button>
+    <button class="btn main" data-act="next">Próximo passo</button>
+    <button class="btn" data-act="reset" aria-label="Recomeçar">↺</button></div></div>
+</section>
+
+<section class="slide alt" id="trelat">
+  <div class="kicker">Exemplo resolvido 2</div>
+  <h2>Do CSV para o relatório</h2>
+  <div class="tr-body">
+    <div class="code" data-code></div>
+    <div class="side compact">
+      <div class="panel fpan" style="flex:none"><pre data-fs></pre></div>
+      <div class="panel"><h3>Memória</h3><div class="vars" data-vars></div></div>
+      <div class="panel" style="flex:1"><h3>Tela</h3><div class="term" data-term></div></div>
+    </div>
+  </div>
+  <div class="foot"><div class="narr" data-narr></div><div class="btns">
+    <button class="btn" data-act="back" aria-label="Passo anterior">‹</button>
+    <button class="btn main" data-act="next">Próximo passo</button>
+    <button class="btn" data-act="reset" aria-label="Recomeçar">↺</button></div></div>
+</section>
+
+<!-- LAB -->
+<section class="slide" id="lab">
+  <div class="kicker">Agora no Colab de verdade</div>
+  <h2>Escrevendo arquivos de verdade</h2>
+  <div class="lab2-grid">
+    <div class="nb" data-lab data-files="{&quot;turma.csv&quot;: &quot;nome,nota\nAna,8.5\nBeto,5\nCris,7\nDudu,9\nEli,4.5\n&quot;}" style="align-self:start;width:100%">
+      <div class="nb-tools"><span>+ Código</span><span>+ Texto</span><span style="margin-left:auto;background:none;color:var(--ink2)">Shift + Enter executa · Tab recua</span></div>
+      <div class="nb-body"><div class="cell-c"><button class="run" aria-label="Executar">▶</button>
+        <textarea class="lab-area" spellcheck="false" aria-label="Célula de código" style="min-height:330px">with open("teste.txt", "w") as arq:
+    arq.write("Oi, arquivo!\n")
+
+with open("teste.txt") as arq:
+    print(arq.read())</textarea>
+        <div class="outp"></div></div></div>
+    </div>
+    <div class="chal">
+      <p class="small">O arquivo turma.csv já está aqui. Clica para ver uma resposta possível:</p>
+      <div data-code="recado = input(&quot;Recado de hoje: &quot;)&#10;with open(&quot;diario.txt&quot;, &quot;a&quot;) as arq:&#10;    arq.write(recado + &quot;\n&quot;)&#10;&#10;with open(&quot;diario.txt&quot;) as arq:&#10;    print(arq.read())">1. Diário com "a"</div>
+      <div data-code="nome = input(&quot;Nome: &quot;)&#10;nota = input(&quot;Nota: &quot;)&#10;with open(&quot;turma.csv&quot;, &quot;a&quot;) as arq:&#10;    arq.write(f&quot;{nome},{nota}\n&quot;)&#10;&#10;with open(&quot;turma.csv&quot;) as arq:&#10;    print(arq.read())">2. Cadastrar aluno</div>
+      <div data-code="total = 0&#10;qtd = 0&#10;with open(&quot;turma.csv&quot;) as arq:&#10;    arq.readline()&#10;    for linha in arq:&#10;        nome, nota = linha.strip().split(&quot;,&quot;)&#10;        total = total + float(nota)&#10;        qtd = qtd + 1&#10;print(f&quot;Média: {total / qtd:.1f}&quot;)">3. Média da turma</div>
+      <div data-code="with open(&quot;turma.csv&quot;) as arq:&#10;    arq.readline()&#10;    with open(&quot;relatorio.txt&quot;, &quot;w&quot;) as saida:&#10;        saida.write(&quot;RELATÓRIO DA TURMA\n&quot;)&#10;        for linha in arq:&#10;            nome, nota = linha.strip().split(&quot;,&quot;)&#10;            saida.write(f&quot;{nome:&lt;6} {float(nota):&gt;5.1f}\n&quot;)&#10;print(&quot;Pronto! Olha o relatorio.txt&quot;)">4. Relatório em arquivo</div>
+      <div data-code="with open(&quot;turma.csv&quot;) as arq:&#10;    cabecalho = arq.readline()&#10;    with open(&quot;aprovados.csv&quot;, &quot;w&quot;) as saida:&#10;        saida.write(cabecalho)&#10;        for linha in arq:&#10;            nome, nota = linha.strip().split(&quot;,&quot;)&#10;            if float(nota) &gt;= 6:&#10;                saida.write(linha)&#10;print(&quot;aprovados.csv criado!&quot;)">5. Só os aprovados</div>
+    </div>
+  </div>
+  <div class="bubble lab-bub" style="right:250px;bottom:150px;opacity:0"></div>
+  <div class="algo lab-algo" data-pose="neutral" style="position:absolute;right:70px;bottom:40px;width:150px"></div>
+</section>
+
+<!-- DESAFIO -->
+<section class="slide hot" id="desafio">
+  <div class="kicker">Terminou tudo? Desafio extra</div>
+  <h2 style="max-width:1150px">Escritores avançados</h2>
+  <div class="steps" style="max-width:1100px">
+    <div class="stp" data-at="1"><div class="n">1</div><div><h3>Situação na planilha</h3><p>Cria situacao.csv com três colunas: nome, nota e "aprovado" ou "recuperação".</p></div></div>
+    <div class="stp" data-at="2"><div class="n">2</div><div><h3>Maior e menor</h3><p>Escreve no relatório quem tirou a maior e quem tirou a menor nota.</p></div></div>
+    <div class="stp" data-at="3"><div class="n">3</div><div><h3>Ponto e vírgula</h3><p>Gera uma versão da planilha com ; no lugar da vírgula, do jeito que o Excel brasileiro gosta.</p></div></div>
+  </div>
+  <div class="algo" data-pose="think" data-poses="0:think,3:happy" style="position:absolute;right:110px;bottom:70px;width:200px"></div>
+</section>
+
+<!-- FIM -->
+<section class="slide cover" id="fim">
+  <div class="kicker">Pra fechar</div>
+  <h2 style="font-size:58px;max-width:1000px">Seus programas agora deixam rastro: relatórios e planilhas que ficam salvos!</h2>
+  <p class="big" style="margin-top:30px;max-width:900px">Na próxima aula tem revisão rapidinha e depois a Tarefa da semana, lá na Sala do Futuro.</p>
+  <div class="floe"></div>
+  <div class="algo" data-pose="wave"></div>
+</section>

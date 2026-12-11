@@ -1,0 +1,2 @@
+Semana 30, aula 1: planilhas que viram texto
+Do VisiCalc ao CSV, a mesma tabela como planilha e como texto, escrever com w e a, um desmontador de linhas CSV e passo a passo gerando relatório e lendo a planilha da turma, com o pinguim Algo. Navega com setas como um deck de slides.

@@ -323,8 +323,8 @@ const PYFS={};
 function autoTrace(code,inputs,notes,files){const T=[];let prevOut=[];const fs0=files||{};
  const r=pyRun(code.join('\n'),{inputs,fs:Object.assign({},fs0),onLine(l,v){T.push({l:l-1,v:pyShowVars(v),o:null})}});
  /* a saída de cada passo é a saída antes do próximo passo */
- const outs=[];pyRun(code.join('\n'),{inputs,fs:Object.assign({},fs0),onLine(l,v,out){outs.push(out.slice())}});
- T.forEach((t,i)=>{const o=i+1<outs.length?outs[i+1]:r.out;t.o=o.filter((x,j)=>x!==''||j<o.length-1);
+ const outs=[],fss=[],fs2=Object.assign({},fs0);pyRun(code.join('\n'),{inputs,fs:fs2,onLine(l,v,out){outs.push(out.slice());fss.push(Object.assign({},fs2))}});
+ T.forEach((t,i)=>{const o=i+1<outs.length?outs[i+1]:r.out;t.o=o.filter((x,j)=>x!==''||j<o.length-1);t.f=i+1<fss.length?fss[i+1]:Object.assign({},fs2);
    const vNext=i+1<T.length?T[i+1].v:pyShowVars(r.vars);t.v=vNext;
    const n=notes&&notes[i];t.n=Array.isArray(n)?n[0]:(n||'');t.p=Array.isArray(n)?n[1]:(i===T.length-1?'happy':'neutral')});
  if(r.err&&T.length){const t=T[T.length-1];t.o=t.o.concat(['❌ '+r.err]);t.p='confused'}

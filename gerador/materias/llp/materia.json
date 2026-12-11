@@ -591,6 +591,26 @@
     "Revisão e Tarefa",
     "O recorde do placar e o tempo da Tarefa"
    ]
+  ],
+  "30": [
+   [
+    "s30a1",
+    "Aula 1",
+    "Planilhas que viram texto",
+    "Do VisiCalc ao CSV, escrever com w e a e ler a planilha da turma"
+   ],
+   [
+    "s30a2",
+    "Aulas 2 e 3",
+    "Como fica o arquivo?",
+    "Quiz de arquivos, placar, cadastro em CSV e relatório da turma"
+   ],
+   [
+    "s30a4",
+    "Aula 4",
+    "Revisão e Tarefa",
+    "Uma planilha montada do zero e o tempo da Tarefa"
+   ]
   ]
  }
 }

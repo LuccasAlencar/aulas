@@ -1,0 +1,2 @@
+Semana 30, aulas 2 e 3: como fica o arquivo?
+Quiz de adivinhar o arquivo depois do código e prática com placar, cadastro em CSV, média e relatório da turma, com passo a passo e laboratório guiados pelo pinguim Algo. Navega com setas como um deck de slides.

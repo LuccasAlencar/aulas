@@ -314,7 +314,9 @@ b{font-weight:800}
 .side.compact .var.long .vv{font-size:16px;line-height:40px}
 .side.compact .var.xlong .vv{font-size:14px;line-height:34px}
 .side.compact .term{font-size:21px;min-height:60px;padding:8px 16px}
-.fpan pre{margin:0;font:500 16px/22px "JetBrains Mono",monospace}
+.fpan pre{margin:0;font:500 16px/22px "JetBrains Mono",monospace;display:flex;gap:30px;flex-wrap:wrap}
+.side.compact .var{min-width:90px}
+.side.compact .var .vv{font-size:26px}
 </style>
 </head>
 <body>
@@ -337,8 +339,7 @@ b{font-weight:800}
   <div class="steps" style="max-width:1100px">
     <div class="stp"><div class="n">1</div><div><h3>open com with</h3><p>with open("arquivo.txt") as arq: abre para ler e fecha sozinho quando o bloco acaba. Sem modo, é "r".</p></div></div>
     <div class="stp" data-at="1"><div class="n">2</div><div><h3>Três jeitos de ler</h3><p>read traz tudo num texto só, readline traz uma linha por vez e readlines traz uma lista com todas.</p></div></div>
-    <div class="stp" data-at="2"><div class="n">3</div><div><h3>for linha in arq</h3><p>O jeito mais comum: uma volta por linha. Lembra do 
- no final e usa strip, int ou float quando precisar.</p></div></div>
+    <div class="stp" data-at="2"><div class="n">3</div><div><h3>for linha in arq</h3><p>O jeito mais comum: uma volta por linha. Lembra do \n no final e usa strip, int ou float quando precisar.</p></div></div>
   </div>
   <div class="algo" data-pose="think" data-poses="0:think,2:happy" style="position:absolute;right:110px;bottom:70px;width:200px"></div>
 </section>
@@ -350,10 +351,7 @@ b{font-weight:800}
   <div class="tr-body">
     <div class="code" data-code></div>
     <div class="side compact">
-      <div class="panel fpan" style="flex:none"><pre><b style="font-family:Nunito">📄 placar.txt</b>
-12
-30
-25</pre></div>
+      <div class="panel fpan" style="flex:none"><pre data-fs></pre></div>
       <div class="panel"><h3>Memória</h3><div class="vars" data-vars></div></div>
       <div class="panel" style="flex:1"><h3>Tela</h3><div class="term" data-term></div></div>
     </div>
@@ -461,6 +459,7 @@ function tracer(cfg){
     const vb=$('[data-vars]',root);if(vb){vb.innerHTML=Object.entries(t.v).map(([k,v])=>'<div class="var'+(prevVars[k]!==v?' chg':'')+(String(v).length>9?' long':'')+(String(v).length>24?' xlong':'')+'" title="'+String(v).replace(/"/g,'&quot;')+'"><div class="vn">'+k+'</div><div class="vv">'+v+'</div></div>').join('');prevVars=t.v}
     $('[data-term]',root).innerHTML=t.o.map(x=>'<div><span class="pr">&gt; </span>'+esc(x)+'</div>').join('');
     const lp=$('[data-laps]',root);if(lp)lp.innerHTML=Array.from({length:t.c},(_,i)=>'<div><div class="algo" data-pose="'+(i===t.c-1&&t.p==='happy'?'happy':'neutral')+'"></div><div class="lapno">'+(i+1)+'ª</div></div>').join(''),mount(lp);
+    const fb=$('[data-fs]',root);if(fb&&t.f)fb.innerHTML=Object.entries(t.f).map(([k,v])=>'<div><b style="font-family:Nunito">📄 '+esc(k)+'</b>\n'+(v===''?'<span style="color:#9ab">(vazio)</span>':esc(v.replace(/\n$/,'')))+'</div>').join('')||'<span style="color:#9ab">(nenhum arquivo ainda)</span>';
     $('[data-narr]',root).innerHTML=t.n;
     $('[data-act=next]',root).textContent=n>=T.length-1?'Fim! ↺':'Próximo passo';
   };
@@ -869,8 +868,8 @@ const PYFS={};
 function autoTrace(code,inputs,notes,files){const T=[];let prevOut=[];const fs0=files||{};
  const r=pyRun(code.join('\n'),{inputs,fs:Object.assign({},fs0),onLine(l,v){T.push({l:l-1,v:pyShowVars(v),o:null})}});
  /* a saída de cada passo é a saída antes do próximo passo */
- const outs=[];pyRun(code.join('\n'),{inputs,fs:Object.assign({},fs0),onLine(l,v,out){outs.push(out.slice())}});
- T.forEach((t,i)=>{const o=i+1<outs.length?outs[i+1]:r.out;t.o=o.filter((x,j)=>x!==''||j<o.length-1);
+ const outs=[],fss=[],fs2=Object.assign({},fs0);pyRun(code.join('\n'),{inputs,fs:fs2,onLine(l,v,out){outs.push(out.slice());fss.push(Object.assign({},fs2))}});
+ T.forEach((t,i)=>{const o=i+1<outs.length?outs[i+1]:r.out;t.o=o.filter((x,j)=>x!==''||j<o.length-1);t.f=i+1<fss.length?fss[i+1]:Object.assign({},fs2);
    const vNext=i+1<T.length?T[i+1].v:pyShowVars(r.vars);t.v=vNext;
    const n=notes&&notes[i];t.n=Array.isArray(n)?n[0]:(n||'');t.p=Array.isArray(n)?n[1]:(i===T.length-1?'happy':'neutral')});
  if(r.err&&T.length){const t=T[T.length-1];t.o=t.o.concat(['❌ '+r.err]);t.p='confused'}

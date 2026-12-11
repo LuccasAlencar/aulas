@@ -314,7 +314,9 @@ b{font-weight:800}
 .side.compact .var.long .vv{font-size:16px;line-height:40px}
 .side.compact .var.xlong .vv{font-size:14px;line-height:34px}
 .side.compact .term{font-size:21px;min-height:60px;padding:8px 16px}
-.fpan pre{margin:0;font:500 16px/22px "JetBrains Mono",monospace}
+.fpan pre{margin:0;font:500 16px/22px "JetBrains Mono",monospace;display:flex;gap:30px;flex-wrap:wrap}
+.side.compact .var{min-width:90px}
+.side.compact .var .vv{font-size:26px}
 </style>
 </head>
 <body>
@@ -538,6 +540,7 @@ function tracer(cfg){
     const vb=$('[data-vars]',root);if(vb){vb.innerHTML=Object.entries(t.v).map(([k,v])=>'<div class="var'+(prevVars[k]!==v?' chg':'')+(String(v).length>9?' long':'')+(String(v).length>24?' xlong':'')+'" title="'+String(v).replace(/"/g,'&quot;')+'"><div class="vn">'+k+'</div><div class="vv">'+v+'</div></div>').join('');prevVars=t.v}
     $('[data-term]',root).innerHTML=t.o.map(x=>'<div><span class="pr">&gt; </span>'+esc(x)+'</div>').join('');
     const lp=$('[data-laps]',root);if(lp)lp.innerHTML=Array.from({length:t.c},(_,i)=>'<div><div class="algo" data-pose="'+(i===t.c-1&&t.p==='happy'?'happy':'neutral')+'"></div><div class="lapno">'+(i+1)+'ª</div></div>').join(''),mount(lp);
+    const fb=$('[data-fs]',root);if(fb&&t.f)fb.innerHTML=Object.entries(t.f).map(([k,v])=>'<div><b style="font-family:Nunito">📄 '+esc(k)+'</b>\n'+(v===''?'<span style="color:#9ab">(vazio)</span>':esc(v.replace(/\n$/,'')))+'</div>').join('')||'<span style="color:#9ab">(nenhum arquivo ainda)</span>';
     $('[data-narr]',root).innerHTML=t.n;
     $('[data-act=next]',root).textContent=n>=T.length-1?'Fim! ↺':'Próximo passo';
   };
