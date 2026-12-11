@@ -1,0 +1,2 @@
+Semana 32, aulas 2 e 3: gincana do 3º bimestre
+Gincana em times sobre funções, testes, strings e arquivos e uma lista de revisão com um exercício de cada tema no laboratório, com o pinguim Algo. Navega com setas como um deck de slides.

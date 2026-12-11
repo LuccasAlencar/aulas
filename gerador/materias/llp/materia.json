@@ -631,6 +631,26 @@
     "Mostra o seu Diário!",
     "Apresentação em 1 minuto, um bug clássico e a Tarefa"
    ]
+  ],
+  "32": [
+   [
+    "s32a1",
+    "Aula 1",
+    "Hoje quem ensina é você",
+    "Sorteio de temas, a turma explica e o mapa do bimestre"
+   ],
+   [
+    "s32a2",
+    "Aulas 2 e 3",
+    "Gincana do 3º bimestre",
+    "Disputa em times e a lista de revisão com um exercício de cada tema"
+   ],
+   [
+    "s32a4",
+    "Aula 4",
+    "Avaliação do 3º bimestre",
+    "Combinados, dicas e o cronômetro da prova"
+   ]
   ]
  }
 }

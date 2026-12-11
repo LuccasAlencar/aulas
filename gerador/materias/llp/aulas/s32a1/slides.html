@@ -1,0 +1,77 @@
+<!-- 1 CAPA -->
+<section class="slide cover" id="capa">
+  <div class="berg" style="left:900px;bottom:0;width:420px;height:300px"></div>
+  <div class="berg" style="left:1250px;bottom:0;width:300px;height:420px;background:#c6e3ee"></div>
+  <div class="kicker">Semana 32 · Aula 1</div>
+  <h1 style="max-width:1000px">Hoje quem ensina é você</h1>
+  <p class="big">Semana de avaliação. Mas hoje o professor senta e a turma explica: cada grupo sorteia um tema do bimestre e tem 3 minutos para ensinar para todo mundo. Quem explica, aprende duas vezes!</p>
+  <div class="floe"></div>
+  <div class="algo" data-pose="wave"></div>
+</section>
+
+<!-- 2 COMO FUNCIONA -->
+<section class="slide hot" id="regras">
+  <div class="kicker">Como funciona</div>
+  <h2>Três minutos, três partes</h2>
+  <div class="steps" style="max-width:1200px">
+    <div class="stp" data-at="1"><div class="n">1</div><div><h3>O que é, com as suas palavras</h3><p>Nada de decorar definição. Explica como se fosse para um colega que faltou na aula.</p></div></div>
+    <div class="stp" data-at="2"><div class="n">2</div><div><h3>Um exemplo no quadro</h3><p>Três ou quatro linhas de código e o que aparece na tela. Faz o teste de mesa junto com a turma.</p></div></div>
+    <div class="stp" data-at="3"><div class="n">3</div><div><h3>A pegadinha</h3><p>Qual é o erro que todo mundo comete nesse tema? Avisa a turma antes da prova!</p></div></div>
+  </div>
+  <div class="algo" data-pose="think" data-poses="0:think,3:happy" style="position:absolute;right:90px;bottom:60px;width:190px"></div>
+</section>
+
+<!-- 3 SORTEIO -->
+<section class="slide alt" id="sorteio">
+  <div class="kicker">Sorteio dos temas</div>
+  <h2>Qual tema o seu grupo vai explicar?</h2>
+  <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap" id="so-chips"></div>
+  <div style="display:grid;grid-template-columns:1fr 600px;gap:30px;margin-top:22px;max-width:1420px">
+    <div class="kcard" style="min-height:330px"><h3 id="so-tema" style="font-size:40px">Aperta em sortear!</h3><p id="so-guia" style="font-size:26px;margin-top:10px">Cada tema sai uma vez só.</p></div>
+    <div class="code" id="so-code" style="padding:18px 24px;font-size:24px;line-height:38px;white-space:pre;min-height:330px"></div>
+  </div>
+  <div style="display:flex;gap:14px;margin-top:20px"><button class="btn main" id="so-go">🎲 Sortear tema</button><button class="btn" id="so-reset">↺ Recomeçar</button></div>
+  <div class="algo" id="so-algo" data-pose="think" style="position:absolute;right:40px;bottom:20px;width:110px"></div>
+</section>
+
+<!-- 4 MAPA -->
+<section class="slide" id="mapa">
+  <div class="kicker">Monta com a turma: o mapa do 3º bimestre</div>
+  <h2>Uma pergunta de cada tema</h2>
+  <div class="g3" style="max-width:1400px">
+    <div class="kcard"><h3>1. Funções</h3><p>Sem return, a função devolve o quê?</p><div class="ex"><span class="ans" data-r="1">None. print mostra, return devolve.</span></div></div>
+    <div class="kcard"><h3>2. Código limpo</h3><p>Repetiu o mesmo código 3 vezes. E agora?</p><div class="ex"><span class="ans" data-r="2">Vira uma função com nome claro (DRY).</span></div></div>
+    <div class="kcard"><h3>3. Testes</h3><p>O que o assert faz quando passa?</p><div class="ex"><span class="ans" data-r="3">Nada! Só reclama quando é falso.</span></div></div>
+    <div class="kcard"><h3>4. Strings</h3><p>"Oi".upper() muda a variável?</p><div class="ex"><span class="ans" data-r="4">Não: texto é imutável, devolve um novo.</span></div></div>
+    <div class="kcard"><h3>5. Fatias</h3><p>"pinguim"[2:5] dá o quê?</p><div class="ex"><span class="ans" data-r="5">"ngu". O 5 não entra.</span></div></div>
+    <div class="kcard"><h3>6. Arquivos</h3><p>Qual a diferença entre "w" e "a"?</p><div class="ex"><span class="ans" data-r="6">"w" apaga tudo, "a" escreve no fim.</span></div></div>
+  </div>
+  <div class="algo" data-pose="think" data-poses="0:think,6:happy" style="position:absolute;right:40px;bottom:15px;width:120px"></div>
+</section>
+
+<!-- 5 TRACER TUDO JUNTO -->
+<section class="slide alt" id="tjunto">
+  <div class="kicker">Um código, três temas</div>
+  <h2>Função, texto e arquivo de uma vez</h2>
+  <div class="tr-body">
+    <div class="code" data-code></div>
+    <div class="side compact">
+      <div class="panel fpan" style="flex:none"><pre data-fs></pre></div>
+      <div class="panel"><h3>Memória</h3><div class="vars" data-vars></div></div>
+      <div class="panel" style="flex:1"><h3>Tela</h3><div class="term" data-term></div></div>
+    </div>
+  </div>
+  <div class="foot"><div class="narr" data-narr></div><div class="btns">
+    <button class="btn" data-act="back" aria-label="Passo anterior">‹</button>
+    <button class="btn main" data-act="next">Próximo passo</button>
+    <button class="btn" data-act="reset" aria-label="Recomeçar">↺</button></div></div>
+</section>
+
+<!-- 6 FIM -->
+<section class="slide cover" id="fim">
+  <div class="kicker">Pra fechar</div>
+  <h2 style="font-size:58px;max-width:1000px">Se você conseguiu explicar, você aprendeu de verdade.</h2>
+  <p class="big" style="margin-top:30px;max-width:900px">Na próxima aula tem gincana em times e uma lista de revisão com um exercício de cada tema. A avaliação é na aula 4!</p>
+  <div class="floe"></div>
+  <div class="algo" data-pose="wave"></div>
+</section>

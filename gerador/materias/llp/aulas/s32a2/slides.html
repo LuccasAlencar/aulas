@@ -1,0 +1,72 @@
+<!-- 1 CAPA -->
+<section class="slide cover" id="capa">
+  <div class="berg" style="left:900px;bottom:0;width:420px;height:300px"></div>
+  <div class="berg" style="left:1250px;bottom:0;width:300px;height:420px;background:#c6e3ee"></div>
+  <div class="kicker">Semana 32 · Aulas 2 e 3</div>
+  <h1 style="max-width:1000px">Gincana do 3º bimestre</h1>
+  <p class="big">Time A contra Time B: funções, testes, textos e arquivos. Depois, uma lista de revisão com um exercício de cada tema para chegar afiado na avaliação.</p>
+  <div class="floe"></div>
+  <div class="algo" data-pose="wave"></div>
+</section>
+
+<!-- 2 REGRAS -->
+<section class="slide hot" id="regras">
+  <div class="kicker">Como funciona a gincana</div>
+  <h2>Regras da disputa</h2>
+  <div class="steps">
+    <div class="stp" data-at="1"><div class="n">1</div><div><h3>Dois times, metade da sala cada</h3><p>Cada time escolhe um porta-voz por rodada. Ninguém responde duas vezes seguidas!</p></div></div>
+    <div class="stp" data-at="2"><div class="n">2</div><div><h3>20 segundos para o time combinar</h3><p>Quando o tempo acaba, o porta-voz fala a letra. Valeu a primeira resposta.</p></div></div>
+    <div class="stp" data-at="3"><div class="n">3</div><div><h3>Acertou? Ponto e explicação</h3><p>O time que acertou explica o porquê. Explicou bem, todo mundo aprende junto.</p></div></div>
+  </div>
+  <div class="algo" data-pose="think" data-poses="0:think,3:happy" style="position:absolute;right:110px;bottom:70px;width:210px"></div>
+</section>
+
+<!-- 3 GINCANA -->
+<section class="slide" id="gincana"></section>
+
+<!-- 4 LISTA -->
+<section class="slide alt" id="lista">
+  <div class="kicker">Agora a lista de revisão</div>
+  <h2 style="max-width:1150px">Como usar a lista de revisão</h2>
+  <div class="steps" style="max-width:1150px">
+    <div class="stp" data-at="1"><div class="n">1</div><div><h3>Começa pelo tema em que você errou</h3><p>Olha o caderno: quais temas você anotou no quiz da semana passada e na gincana de hoje? Começa por eles.</p></div></div>
+    <div class="stp" data-at="2"><div class="n">2</div><div><h3>Tenta antes de espiar</h3><p>Escreve a sua versão no Colab primeiro. Só depois clica na resposta e compara: o seu jeito pode ser diferente e estar certo!</p></div></div>
+    <div class="stp" data-at="3"><div class="n">3</div><div><h3>Explica para o colega do lado</h3><p>Conseguiu? Explica em voz alta para alguém. Se você consegue explicar, está pronto para a prova.</p></div></div>
+  </div>
+  <div class="algo" data-pose="think" data-poses="0:think,3:happy" style="position:absolute;right:110px;bottom:70px;width:200px"></div>
+</section>
+
+<!-- 5 LAB -->
+<section class="slide" id="lab">
+  <div class="kicker">Lista de revisão</div>
+  <h2>Um exercício de cada tema</h2>
+  <div class="lab2-grid">
+    <div class="nb" data-lab data-files="{&quot;vendas.csv&quot;: &quot;produto,valor\npeixe,12.50\ngelo,3\nsorvete,8.75\n&quot;}" style="align-self:start;width:100%">
+      <div class="nb-tools"><span>+ Código</span><span>+ Texto</span><span style="margin-left:auto;background:none;color:var(--ink2)">Shift + Enter executa · Tab recua</span></div>
+      <div class="nb-body"><div class="cell-c"><button class="run" aria-label="Executar">▶</button>
+        <textarea class="lab-area" spellcheck="false" aria-label="Célula de código" style="min-height:330px">with open("vendas.csv") as arq:
+    print(arq.read())</textarea>
+        <div class="outp"></div></div></div>
+    </div>
+    <div class="chal">
+      <p class="small">O vendas.csv já está aqui. Clica para ver uma resposta possível:</p>
+      <div data-code="def maior(a, b):&#10;    if a &gt; b:&#10;        return a&#10;    return b&#10;&#10;assert maior(3, 9) == 9&#10;assert maior(7, 2) == 7&#10;print(&quot;Testes ok!&quot;)">1. Função com teste</div>
+      <div data-code="nome = input(&quot;Nome: &quot;)&#10;nome = nome.strip().title()&#10;print(f&quot;Olá, {nome}! Seu nome tem {len(nome)} letras.&quot;)">2. Limpar um nome</div>
+      <div data-code="nome = input(&quot;Nome completo: &quot;)&#10;iniciais = &quot;&quot;&#10;for parte in nome.split():&#10;    iniciais = iniciais + parte[0].upper()&#10;print(iniciais)">3. Iniciais</div>
+      <div data-code="data = input(&quot;Data (dd/mm/aaaa): &quot;)&#10;print(f&quot;Dia {data[:2]}, mês {data[3:5]}, ano {data[6:]}&quot;)">4. Data por partes</div>
+      <div data-code="total = 0&#10;with open(&quot;vendas.csv&quot;) as arq:&#10;    arq.readline()&#10;    for linha in arq:&#10;        produto, valor = linha.strip().split(&quot;,&quot;)&#10;        total = total + float(valor)&#10;print(f&quot;Total vendido: R$ {total:.2f}&quot;)">5. Contar vendas do CSV</div>
+      <div data-code="with open(&quot;vendas.csv&quot;) as arq:&#10;    arq.readline()&#10;    with open(&quot;relatorio.txt&quot;, &quot;w&quot;) as saida:&#10;        for linha in arq:&#10;            produto, valor = linha.strip().split(&quot;,&quot;)&#10;            saida.write(f&quot;{produto:&lt;10}R$ {float(valor):&gt;6.2f}\n&quot;)&#10;print(&quot;relatorio.txt criado!&quot;)">6. Relatório de vendas</div>
+    </div>
+  </div>
+  <div class="bubble lab-bub" style="right:250px;bottom:150px;opacity:0"></div>
+  <div class="algo lab-algo" data-pose="neutral" style="position:absolute;right:70px;bottom:40px;width:150px"></div>
+</section>
+
+<!-- 6 FIM -->
+<section class="slide cover" id="fim">
+  <div class="kicker">Pra fechar</div>
+  <h2 style="font-size:60px;max-width:980px">Funções, testes, textos e arquivos: olha quanta coisa você aprendeu neste bimestre!</h2>
+  <p class="big" style="margin-top:30px;max-width:900px">Na próxima aula é a avaliação do 3º bimestre. Revisa o caderno e dorme bem!</p>
+  <div class="floe"></div>
+  <div class="algo" data-pose="wave"></div>
+</section>
