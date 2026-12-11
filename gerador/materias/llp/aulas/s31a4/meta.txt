@@ -1,0 +1,2 @@
+Semana 31, aula 4: apresentação do projeto e Tarefa
+Roteiro de apresentação em 1 minuto do Diário de Classe do Algo, um bug clássico de texto contra número no passo a passo e o cronômetro para a Tarefa da semana, com o pinguim Algo. Navega com setas como um deck de slides.

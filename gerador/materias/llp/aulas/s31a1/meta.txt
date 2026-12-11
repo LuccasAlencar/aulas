@@ -1,0 +1,2 @@
+Semana 31, aula 1: sistemas grandes, peças pequenas
+Margaret Hamilton e o software da Apollo 11, revisão interativa das peças do bimestre, o projeto Diário de Classe do Algo e um passo a passo juntando arquivo, texto e função, com o pinguim Algo. Navega com setas como um deck de slides.

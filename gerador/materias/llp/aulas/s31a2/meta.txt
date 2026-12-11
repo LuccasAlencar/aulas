@@ -1,0 +1,2 @@
+Semana 31, aulas 2 e 3: montando o Diário de Classe
+Quiz misturando funções, testes, strings e arquivos e o miniprojeto Diário de Classe do Algo construído em etapas, com passo a passo e laboratório guiados pelo pinguim Algo. Navega com setas como um deck de slides.

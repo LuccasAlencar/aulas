@@ -1,0 +1,117 @@
+<!-- CAPA -->
+<section class="slide cover" id="capa">
+  <div class="berg" style="left:900px;bottom:0;width:420px;height:300px"></div>
+  <div class="berg" style="left:1250px;bottom:0;width:300px;height:420px;background:#c6e3ee"></div>
+  <div class="kicker">Semana 31 · Aulas 2 e 3</div>
+  <h1 style="max-width:1000px">Montando o Diário de Classe</h1>
+  <p class="big">Primeiro um quiz misturando tudo do bimestre: funções, textos e arquivos. Depois a gente constrói o sistema da professora do Algo, uma peça de cada vez, testando tudo no caminho.</p>
+  <div class="floe"></div>
+  <div class="algo" data-pose="wave"></div>
+</section>
+
+<!-- REGRAS -->
+<section class="slide hot" id="regras">
+  <div class="kicker">Como funciona o quiz</div>
+  <h2>Quiz de tudo um pouco!</h2>
+  <div class="steps">
+    <div class="stp" data-at="1"><div class="n">1</div><div><h3>Cada pergunta é de um tema</h3><p>Funções, nomes, testes, strings, fatias e arquivos. Anota no caderno os temas em que você errou.</p></div></div>
+    <div class="stp" data-at="2"><div class="n">2</div><div><h3>Lê o código de cima para baixo</h3><p>Igual ao Algo: uma linha por vez, sem pular.</p></div></div>
+    <div class="stp" data-at="3"><div class="n">3</div><div><h3>Errou? Ótimo!</h3><p>Esse é o tema para revisar antes da avaliação da semana que vem.</p></div></div>
+  </div>
+  <div class="algo" data-pose="think" data-poses="0:think,3:happy" style="position:absolute;right:110px;bottom:70px;width:210px"></div>
+</section>
+
+<!-- QUIZ -->
+<section class="slide" id="quiz31"></section>
+
+<!-- PRÁTICA -->
+<section class="slide alt" id="pratica">
+  <div class="kicker">Agora é hora da prática</div>
+  <h2 style="max-width:1150px">O projeto em quatro etapas</h2>
+  <div class="steps" style="max-width:1300px">
+    <div class="stp" data-at="1"><div class="n">1</div><div><h3>Ler a planilha</h3><p>Abrir notas.csv, pular o cabeçalho e mostrar cada aluno.</p></div></div>
+    <div class="stp" data-at="2"><div class="n">2</div><div><h3>As peças media e situacao</h3><p>Duas funções pequenas, cada uma com seus asserts.</p></div></div>
+    <div class="stp" data-at="3"><div class="n">3</div><div><h3>Escrever o relatório</h3><p>Uma linha bonita por aluno, com f-string, dentro do relatorio.txt.</p></div></div>
+    <div class="stp" data-at="4"><div class="n">4</div><div><h3>Juntar tudo</h3><p>O programa principal só chama as peças. Quem terminar, ganha os desafios extras!</p></div></div>
+  </div>
+  <div class="algo" data-pose="think" data-poses="0:think,3:happy" style="position:absolute;right:60px;bottom:30px;width:150px"></div>
+</section>
+
+<section class="slide" id="tmedia">
+  <div class="kicker">Etapa 2: a peça testada</div>
+  <h2>Testando a função media</h2>
+  <div class="tr-body">
+    <div class="code" data-code></div>
+    <div class="side">
+      <div class="panel"><h3>Memória</h3><div class="vars" data-vars></div></div>
+      <div class="panel" style="flex:1"><h3>Tela</h3><div class="term" data-term></div></div>
+    </div>
+  </div>
+  <div class="foot"><div class="narr" data-narr></div><div class="btns">
+    <button class="btn" data-act="back" aria-label="Passo anterior">‹</button>
+    <button class="btn main" data-act="next">Próximo passo</button>
+    <button class="btn" data-act="reset" aria-label="Recomeçar">↺</button></div></div>
+</section>
+
+<section class="slide alt" id="tlinha">
+  <div class="kicker">Etapa 3: escrevendo o relatório</div>
+  <h2>Uma linha bonita por aluno</h2>
+  <div class="tr-body">
+    <div class="code" data-code></div>
+    <div class="side compact">
+      <div class="panel fpan" style="flex:none"><pre data-fs></pre></div>
+      <div class="panel"><h3>Memória</h3><div class="vars" data-vars></div></div>
+      <div class="panel" style="flex:1"><h3>Tela</h3><div class="term" data-term></div></div>
+    </div>
+  </div>
+  <div class="foot"><div class="narr" data-narr></div><div class="btns">
+    <button class="btn" data-act="back" aria-label="Passo anterior">‹</button>
+    <button class="btn main" data-act="next">Próximo passo</button>
+    <button class="btn" data-act="reset" aria-label="Recomeçar">↺</button></div></div>
+</section>
+
+<!-- LAB -->
+<section class="slide" id="lab">
+  <div class="kicker">Agora no Colab de verdade</div>
+  <h2>Construindo o Diário de Classe</h2>
+  <div class="lab2-grid">
+    <div class="nb" data-lab data-files="{&quot;notas.csv&quot;: &quot;nome,n1,n2\nAna,8,7\nBeto,4,6\nCris,9,8\nDudu,5,4\n&quot;}" style="align-self:start;width:100%">
+      <div class="nb-tools"><span>+ Código</span><span>+ Texto</span><span style="margin-left:auto;background:none;color:var(--ink2)">Shift + Enter executa · Tab recua</span></div>
+      <div class="nb-body"><div class="cell-c"><button class="run" aria-label="Executar">▶</button>
+        <textarea class="lab-area" spellcheck="false" aria-label="Célula de código" style="min-height:330px">with open("notas.csv") as arq:
+    print(arq.read())</textarea>
+        <div class="outp"></div></div></div>
+    </div>
+    <div class="chal">
+      <p class="small">O notas.csv já está aqui. Cada etapa continua a anterior. Clica para ver uma resposta possível:</p>
+      <div data-code="with open(&quot;notas.csv&quot;) as arq:&#10;    arq.readline()&#10;    for linha in arq:&#10;        nome, n1, n2 = linha.strip().split(&quot;,&quot;)&#10;        print(nome, n1, n2)">Etapa 1. Ler a planilha</div>
+      <div data-code="def media(n1, n2):&#10;    return (n1 + n2) / 2&#10;&#10;def situacao(m):&#10;    if m &gt;= 6:&#10;        return &quot;aprovado&quot;&#10;    return &quot;recuperação&quot;&#10;&#10;assert media(8, 7) == 7.5&#10;assert situacao(7.5) == &quot;aprovado&quot;&#10;assert situacao(5) == &quot;recuperação&quot;&#10;print(&quot;Todos os testes passaram!&quot;)">Etapa 2. Peças e testes</div>
+      <div data-code="def media(n1, n2):&#10;    return (n1 + n2) / 2&#10;&#10;def situacao(m):&#10;    if m &gt;= 6:&#10;        return &quot;aprovado&quot;&#10;    return &quot;recuperação&quot;&#10;&#10;def linha_relatorio(nome, m):&#10;    return f&quot;{nome:&lt;6} {m:&gt;5.1f}  {situacao(m)}\n&quot;&#10;&#10;print(linha_relatorio(&quot;Ana&quot;, media(8, 7)))">Etapa 3. Uma linha do relatório</div>
+      <div data-code="def media(n1, n2):&#10;    return (n1 + n2) / 2&#10;&#10;def situacao(m):&#10;    if m &gt;= 6:&#10;        return &quot;aprovado&quot;&#10;    return &quot;recuperação&quot;&#10;&#10;def linha_relatorio(nome, m):&#10;    return f&quot;{nome:&lt;6} {m:&gt;5.1f}  {situacao(m)}\n&quot;&#10;&#10;with open(&quot;notas.csv&quot;) as arq:&#10;    arq.readline()&#10;    with open(&quot;relatorio.txt&quot;, &quot;w&quot;) as saida:&#10;        saida.write(&quot;DIÁRIO DE CLASSE DO ALGO\n&quot;)&#10;        for linha in arq:&#10;            nome, n1, n2 = linha.strip().split(&quot;,&quot;)&#10;            m = media(float(n1), float(n2))&#10;            saida.write(linha_relatorio(nome, m))&#10;print(&quot;Relatório pronto!&quot;)">Etapa 4. O sistema completo</div>
+      <div data-code="total = 0&#10;qtd = 0&#10;with open(&quot;notas.csv&quot;) as arq:&#10;    arq.readline()&#10;    for linha in arq:&#10;        nome, n1, n2 = linha.strip().split(&quot;,&quot;)&#10;        total = total + (float(n1) + float(n2)) / 2&#10;        qtd = qtd + 1&#10;print(f&quot;Média da turma: {total / qtd:.1f}&quot;)">Extra. Média da turma</div>
+    </div>
+  </div>
+  <div class="bubble lab-bub" style="right:250px;bottom:150px;opacity:0"></div>
+  <div class="algo lab-algo" data-pose="neutral" style="position:absolute;right:70px;bottom:40px;width:150px"></div>
+</section>
+
+<!-- DESAFIO -->
+<section class="slide hot" id="desafio">
+  <div class="kicker">Terminou tudo? Desafio extra</div>
+  <h2 style="max-width:1150px">Deixa o Diário ainda melhor</h2>
+  <div class="steps" style="max-width:1100px">
+    <div class="stp" data-at="1"><div class="n">1</div><div><h3>Contador no final</h3><p>Escreve no fim do relatório quantos alunos foram aprovados e quantos estão de recuperação.</p></div></div>
+    <div class="stp" data-at="2"><div class="n">2</div><div><h3>Cadastro pelo teclado</h3><p>Uma opção para digitar nome e duas notas e acrescentar no notas.csv com "a".</p></div></div>
+    <div class="stp" data-at="3"><div class="n">3</div><div><h3>Nota inválida</h3><p>Se alguém digitar uma nota maior que 10, o sistema avisa em vez de calcular.</p></div></div>
+  </div>
+  <div class="algo" data-pose="think" data-poses="0:think,3:happy" style="position:absolute;right:110px;bottom:70px;width:200px"></div>
+</section>
+
+<!-- FIM -->
+<section class="slide cover" id="fim">
+  <div class="kicker">Pra fechar</div>
+  <h2 style="font-size:58px;max-width:1000px">Você acabou de construir um sistema de verdade, peça por peça!</h2>
+  <p class="big" style="margin-top:30px;max-width:900px">Na próxima aula cada dupla mostra o seu Diário de Classe e depois tem a Tarefa da semana, lá na Sala do Futuro.</p>
+  <div class="floe"></div>
+  <div class="algo" data-pose="wave"></div>
+</section>

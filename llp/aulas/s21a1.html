@@ -603,7 +603,7 @@ const hl=src=>esc(src).replace(/(f?"[^"]*")|(#.*$)|\b(for|in|if|else|elif|while|
 const LH=60,TOP=30;
 function tracer(cfg){
   const root=$('#'+cfg.id),code=$('[data-code]',root);let auto=null,prevVars={};
-  const draw=()=>{code.innerHTML=cfg.code().map((l,i)=>'<div class="ln"><span class="no">'+(i+1)+'</span>'+hl(l)+'</div>').join('')+'<div class="algo walker" data-pose="neutral"></div>'+(cfg.ghosts||[]).map(()=>'<div class="algo ghost" data-pose="think"></div>').join('');mount(code)};
+  const draw=()=>{code.innerHTML=cfg.code().map((l,i)=>'<div class="ln"><span class="no">'+(i+1)+'</span>'+(l.trim()?hl(l):'&nbsp;')+'</div>').join('')+'<div class="algo walker" data-pose="neutral"></div>'+(cfg.ghosts||[]).map(()=>'<div class="algo ghost" data-pose="think"></div>').join('');mount(code)};
   draw();
   const stopAuto=()=>{clearInterval(auto);auto=null;const b=$('[data-act=auto]',root);if(b)b.textContent='Auto'};
   const show=n=>{
